@@ -2,6 +2,18 @@
 
 Every release is generated from the public Crossly OpenAPI specs; each entry lists what changed in them.
 
+## 0.3.3 (2026-11-29)
+
+Generated from the Crossly API specs: seller `2f82b76a9`, buyer `db3c48c10`.
+
+### seller
+
+No API changes (regenerated).
+
+### buyer
+
+No API changes (regenerated).
+
 ## 0.3.2 (2026-11-29)
 
 Generated from the Crossly API specs: seller `2f82b76a9`, buyer `db3c48c10`.
