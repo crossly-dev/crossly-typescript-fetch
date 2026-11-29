@@ -151,7 +151,7 @@ jobs:
         run: |
           npm install -g npm@11
           for f in dist/*.tgz; do
-            npm publish "$f" --access public --provenance
+            npm publish "./$f" --access public --provenance
           done
       - name: GitHub Release
         env:
