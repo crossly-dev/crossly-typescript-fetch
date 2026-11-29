@@ -2729,6 +2729,8 @@ export * from './listing/GetListingManagementResponseData';
 export * from './listing/GetListingOfferFloorResponse';
 export * from './listing/GetListingPlatformRecloneResponse';
 export * from './listing/GetListingPlatformRecloneResponseData';
+export * from './listing/GetListingReadinessResponse';
+export * from './listing/GetListingReadinessResponsePlatforms';
 export * from './listing/GetListingResponse';
 export * from './listing/GetListingResponsePlatformListings';
 export * from './listing/GetListingResponsePlatformListingsUnmatchedSale';

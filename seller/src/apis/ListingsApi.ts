@@ -198,6 +198,9 @@ import {
     GetListingFacetResponse,
     GetListingFacetResponseFromJSON,
     GetListingFacetResponseToJSON,
+    GetListingReadinessResponse,
+    GetListingReadinessResponseFromJSON,
+    GetListingReadinessResponseToJSON,
     GetListingResponse,
     GetListingResponseFromJSON,
     GetListingResponseToJSON,
@@ -580,6 +583,11 @@ export interface GetEventAnalyticRequest {
 
 export interface GetListingRequest {
     id: string;
+}
+
+export interface GetListingReadinessRequest {
+    id: string;
+    platforms?: string;
 }
 
 export interface GetListingSkuExistRequest {
@@ -2949,6 +2957,48 @@ export class ListingsApi extends runtime.BaseAPI {
      */
     async getListingFacet(initOverrides?: RequestInit): Promise<GetListingFacetResponse> {
         const response = await this.getListingFacetRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Check whether a listing has everything each marketplace requires before publishing.
+     */
+    async getListingReadinessRaw(requestParameters: GetListingReadinessRequest, initOverrides?: RequestInit): Promise<runtime.ApiResponse<GetListingReadinessResponse>> {
+        if (requestParameters.id === null || requestParameters.id === undefined) {
+            throw new runtime.RequiredError('id','Required parameter requestParameters.id was null or undefined when calling getListingReadiness.');
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters.platforms !== undefined) {
+            queryParameters['platforms'] = requestParameters.platforms;
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("PersonalAccessToken", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        const response = await this.request({
+            path: `/v1/listings/{id}/readiness`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters.id))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => GetListingReadinessResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Check whether a listing has everything each marketplace requires before publishing.
+     */
+    async getListingReadiness(requestParameters: GetListingReadinessRequest, initOverrides?: RequestInit): Promise<GetListingReadinessResponse> {
+        const response = await this.getListingReadinessRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

@@ -2836,6 +2836,8 @@ src/models/GetListingManagementResponseData.ts
 src/models/GetListingOfferFloorResponse.ts
 src/models/GetListingPlatformRecloneResponse.ts
 src/models/GetListingPlatformRecloneResponseData.ts
+src/models/GetListingReadinessResponse.ts
+src/models/GetListingReadinessResponsePlatforms.ts
 src/models/GetListingResponse.ts
 src/models/GetListingResponsePlatformListings.ts
 src/models/GetListingResponsePlatformListingsUnmatchedSale.ts

@@ -78,7 +78,7 @@ export interface GetActionLogExportDownloadResponse {
      * @type {{ [key: string]: any; }}
      * @memberof GetActionLogExportDownloadResponse
      */
-    asyncIterator5986: { [key: string]: any; };
+    asyncIterator5980: { [key: string]: any; };
 }
 
 export function GetActionLogExportDownloadResponseFromJSON(json: any): GetActionLogExportDownloadResponse {
@@ -98,7 +98,7 @@ export function GetActionLogExportDownloadResponseFromJSONTyped(json: any, ignor
         'pipeTo': json['pipeTo'],
         'tee': json['tee'],
         'values': json['values'],
-        'asyncIterator5986': json['__@asyncIterator@5986'],
+        'asyncIterator5980': json['__@asyncIterator@5980'],
     };
 }
 
@@ -118,7 +118,7 @@ export function GetActionLogExportDownloadResponseToJSON(value?: GetActionLogExp
         'pipeTo': value.pipeTo,
         'tee': value.tee,
         'values': value.values,
-        '__@asyncIterator@5986': value.asyncIterator5986,
+        '__@asyncIterator@5980': value.asyncIterator5980,
     };
 }
 
