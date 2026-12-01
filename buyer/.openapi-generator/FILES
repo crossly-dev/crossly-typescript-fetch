@@ -752,6 +752,8 @@ src/models/ListBuyerSizeMemoryPromptsItem.ts
 src/models/ListBuyerSizeMemoryPromptsResponse.ts
 src/models/ListBuyerSizeMemorySizesItem.ts
 src/models/ListBuyerSizeMemorySizesResponse.ts
+src/models/ListBuyerStoreCreditItem.ts
+src/models/ListBuyerStoreCreditResponse.ts
 src/models/ListBuyerStoreListingsItem.ts
 src/models/ListBuyerStoreListingsResponse.ts
 src/models/ListBuyerSubscriptionsItem.ts

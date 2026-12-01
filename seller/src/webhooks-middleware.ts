@@ -4,7 +4,7 @@
  *
  * Hand-written, vendored by codegen: edit it in the Crossly monorepo (tools/sdk-repo/extras/typescript-fetch/).
  */
-import { verifyWebhook, VerifyOptions, WebhookEvent, WebhookVerificationError } from './webhooks';
+import { verifyWebhook, VerifyOptions, WebhookEvent, WebhookVerificationError } from './webhooks.ts';
 
 /** Deliveries larger than this (bytes) are refused with a 413. */
 export const MAX_WEBHOOK_BYTES = 1024 * 1024;
@@ -90,7 +90,10 @@ export const HONO_EVENT_KEY = 'crosslyEvent';
  *       return c.body(null, 204);
  *     });
  */
-export function honoWebhook(secret: string, options?: VerifyOptions) {
+export function honoWebhook(
+  secret: string,
+  options?: VerifyOptions,
+): (c: HonoLikeContext, next: () => Promise<void>) => Promise<Response | void> {
   return async (c: HonoLikeContext, next: () => Promise<void>): Promise<Response | void> => {
     let event: WebhookEvent;
     try {

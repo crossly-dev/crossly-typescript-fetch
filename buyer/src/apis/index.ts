@@ -1,8 +1,8 @@
 /* tslint:disable */
 /* eslint-disable */
-export * from './BuyerApi';
-export * from './BuyerAgentApi';
-export * from './BuyerCatalogApi';
-export * from './BuyerCheckoutApi';
-export * from './BuyerMonitorsApi';
-export * from './DropsApi';
+export * from './BuyerApi.ts';
+export * from './BuyerAgentApi.ts';
+export * from './BuyerCatalogApi.ts';
+export * from './BuyerCheckoutApi.ts';
+export * from './BuyerMonitorsApi.ts';
+export * from './DropsApi.ts';

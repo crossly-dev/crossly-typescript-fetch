@@ -1,0 +1,13 @@
+{
+  "name": "@crossly/fetch-buyer",
+  "version": "0.4.0",
+  "license": "MIT",
+  "exports": "./src/index.ts",
+  "publish": {
+    "include": [
+      "src/**/*.ts",
+      "README.md",
+      "LICENSE"
+    ]
+  }
+}

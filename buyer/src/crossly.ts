@@ -6,11 +6,11 @@
  *
  * Hand-written, vendored by codegen: edit it in the Crossly monorepo (tools/sdk-repo/extras/typescript-fetch/).
  */
-import { Configuration, ConfigurationParameters, FetchAPI } from './runtime';
-import { SDK_VERSION } from './version';
+import { Configuration, ConfigurationParameters, FetchAPI } from './runtime.ts';
+import { SDK_VERSION } from './version.ts';
 
 /** Sent as User-Agent where the runtime allows it (browsers drop it silently). */
-export const USER_AGENT = `crossly-typescript-fetch/${SDK_VERSION}`;
+export const USER_AGENT: string = `crossly-typescript-fetch/${SDK_VERSION}`;
 
 export interface RetryOptions {
   /** Retries after the first attempt. Default 3; 0 disables retrying. */
