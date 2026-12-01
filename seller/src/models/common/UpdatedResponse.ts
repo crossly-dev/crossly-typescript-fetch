@@ -1,32 +1,18 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface UpdatedResponse {
-  updated: number;
+	updated: number;
 }
-
 export function UpdatedResponseFromJSON(json: any): UpdatedResponse {
-  return UpdatedResponseFromJSONTyped(json, false);
+	return UpdatedResponseFromJSONTyped(json, false);
 }
-
 export function UpdatedResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpdatedResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'updated': json['updated'],
-  };
+	if (json == null) return json;
+	return {
+		'updated': json['updated'],
+	};
 }
-
 export function UpdatedResponseToJSON(value?: UpdatedResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'updated': value.updated,
-  };
+	if (value == null) return value;
+	return {
+		'updated': value.updated,
+	};
 }
-

@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  GetStorefrontProfileResponseData,
-  GetStorefrontProfileResponseDataFromJSON,
-  GetStorefrontProfileResponseDataFromJSONTyped,
-  GetStorefrontProfileResponseDataToJSON,
-} from './GetStorefrontProfileResponseData.ts';
-
+import { GetStorefrontProfileResponseData, GetStorefrontProfileResponseDataFromJSON, GetStorefrontProfileResponseDataToJSON } from './GetStorefrontProfileResponseData.ts';
 export interface GetStorefrontProfileResponse {
-  data: GetStorefrontProfileResponseData;
+	data: GetStorefrontProfileResponseData;
 }
-
 export function GetStorefrontProfileResponseFromJSON(json: any): GetStorefrontProfileResponse {
-  return GetStorefrontProfileResponseFromJSONTyped(json, false);
+	return GetStorefrontProfileResponseFromJSONTyped(json, false);
 }
-
 export function GetStorefrontProfileResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetStorefrontProfileResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': GetStorefrontProfileResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': GetStorefrontProfileResponseDataFromJSON(json['data']),
+	};
 }
-
 export function GetStorefrontProfileResponseToJSON(value?: GetStorefrontProfileResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': GetStorefrontProfileResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': GetStorefrontProfileResponseDataToJSON(value.data),
+	};
 }
-

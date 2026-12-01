@@ -1,32 +1,18 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface UpdateWorldQuestPinResponseData {
-  wearing?: string | null;
+	wearing?: string | null;
 }
-
 export function UpdateWorldQuestPinResponseDataFromJSON(json: any): UpdateWorldQuestPinResponseData {
-  return UpdateWorldQuestPinResponseDataFromJSONTyped(json, false);
+	return UpdateWorldQuestPinResponseDataFromJSONTyped(json, false);
 }
-
 export function UpdateWorldQuestPinResponseDataFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpdateWorldQuestPinResponseData {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'wearing': !exists(json, 'wearing') ? undefined : json['wearing'],
-  };
+	if (json == null) return json;
+	return {
+		'wearing': json['wearing'] ?? undefined,
+	};
 }
-
 export function UpdateWorldQuestPinResponseDataToJSON(value?: UpdateWorldQuestPinResponseData | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'wearing': value.wearing,
-  };
+	if (value == null) return value;
+	return {
+		'wearing': value.wearing,
+	};
 }
-

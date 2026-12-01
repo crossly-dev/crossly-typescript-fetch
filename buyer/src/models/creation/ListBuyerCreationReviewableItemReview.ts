@@ -1,38 +1,24 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface ListBuyerCreationReviewableItemReview {
-  id: string;
-  rating: number;
-  body?: string | null;
+	id: string;
+	rating: number;
+	body?: string | null;
 }
-
 export function ListBuyerCreationReviewableItemReviewFromJSON(json: any): ListBuyerCreationReviewableItemReview {
-  return ListBuyerCreationReviewableItemReviewFromJSONTyped(json, false);
+	return ListBuyerCreationReviewableItemReviewFromJSONTyped(json, false);
 }
-
 export function ListBuyerCreationReviewableItemReviewFromJSONTyped(json: any, ignoreDiscriminator: boolean): ListBuyerCreationReviewableItemReview {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'id': json['id'],
-    'rating': json['rating'],
-    'body': !exists(json, 'body') ? undefined : json['body'],
-  };
+	if (json == null) return json;
+	return {
+		'id': json['id'],
+		'rating': json['rating'],
+		'body': json['body'] ?? undefined,
+	};
 }
-
 export function ListBuyerCreationReviewableItemReviewToJSON(value?: ListBuyerCreationReviewableItemReview | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'id': value.id,
-    'rating': value.rating,
-    'body': value.body,
-  };
+	if (value == null) return value;
+	return {
+		'id': value.id,
+		'rating': value.rating,
+		'body': value.body,
+	};
 }
-

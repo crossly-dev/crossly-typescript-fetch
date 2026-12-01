@@ -1,35 +1,21 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateListingCommandFailRequest {
-  reason: string;
-  permanent?: boolean;
+	reason: string;
+	permanent?: boolean;
 }
-
 export function CreateListingCommandFailRequestFromJSON(json: any): CreateListingCommandFailRequest {
-  return CreateListingCommandFailRequestFromJSONTyped(json, false);
+	return CreateListingCommandFailRequestFromJSONTyped(json, false);
 }
-
 export function CreateListingCommandFailRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateListingCommandFailRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'reason': json['reason'],
-    'permanent': !exists(json, 'permanent') ? undefined : json['permanent'],
-  };
+	if (json == null) return json;
+	return {
+		'reason': json['reason'],
+		'permanent': json['permanent'] ?? undefined,
+	};
 }
-
 export function CreateListingCommandFailRequestToJSON(value?: CreateListingCommandFailRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'reason': value.reason,
-    'permanent': value.permanent,
-  };
+	if (value == null) return value;
+	return {
+		'reason': value.reason,
+		'permanent': value.permanent,
+	};
 }
-

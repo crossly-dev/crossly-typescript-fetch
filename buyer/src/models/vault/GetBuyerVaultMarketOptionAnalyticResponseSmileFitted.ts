@@ -1,35 +1,21 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface GetBuyerVaultMarketOptionAnalyticResponseSmileFitted {
-  strikeCents: number;
-  iv?: number | null;
+	strikeCents: number;
+	iv?: number | null;
 }
-
 export function GetBuyerVaultMarketOptionAnalyticResponseSmileFittedFromJSON(json: any): GetBuyerVaultMarketOptionAnalyticResponseSmileFitted {
-  return GetBuyerVaultMarketOptionAnalyticResponseSmileFittedFromJSONTyped(json, false);
+	return GetBuyerVaultMarketOptionAnalyticResponseSmileFittedFromJSONTyped(json, false);
 }
-
 export function GetBuyerVaultMarketOptionAnalyticResponseSmileFittedFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetBuyerVaultMarketOptionAnalyticResponseSmileFitted {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'strikeCents': json['strikeCents'],
-    'iv': !exists(json, 'iv') ? undefined : json['iv'],
-  };
+	if (json == null) return json;
+	return {
+		'strikeCents': json['strikeCents'],
+		'iv': json['iv'] ?? undefined,
+	};
 }
-
 export function GetBuyerVaultMarketOptionAnalyticResponseSmileFittedToJSON(value?: GetBuyerVaultMarketOptionAnalyticResponseSmileFitted | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'strikeCents': value.strikeCents,
-    'iv': value.iv,
-  };
+	if (value == null) return value;
+	return {
+		'strikeCents': value.strikeCents,
+		'iv': value.iv,
+	};
 }
-

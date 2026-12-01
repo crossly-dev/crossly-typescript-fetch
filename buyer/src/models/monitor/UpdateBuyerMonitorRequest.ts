@@ -1,35 +1,21 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface UpdateBuyerMonitorRequest {
-  name?: string;
-  active?: boolean;
+	name?: string;
+	active?: boolean;
 }
-
 export function UpdateBuyerMonitorRequestFromJSON(json: any): UpdateBuyerMonitorRequest {
-  return UpdateBuyerMonitorRequestFromJSONTyped(json, false);
+	return UpdateBuyerMonitorRequestFromJSONTyped(json, false);
 }
-
 export function UpdateBuyerMonitorRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpdateBuyerMonitorRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'name': !exists(json, 'name') ? undefined : json['name'],
-    'active': !exists(json, 'active') ? undefined : json['active'],
-  };
+	if (json == null) return json;
+	return {
+		'name': json['name'] ?? undefined,
+		'active': json['active'] ?? undefined,
+	};
 }
-
 export function UpdateBuyerMonitorRequestToJSON(value?: UpdateBuyerMonitorRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'name': value.name,
-    'active': value.active,
-  };
+	if (value == null) return value;
+	return {
+		'name': value.name,
+		'active': value.active,
+	};
 }
-

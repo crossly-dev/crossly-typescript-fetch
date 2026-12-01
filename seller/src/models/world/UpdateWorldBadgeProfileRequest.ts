@@ -1,32 +1,18 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface UpdateWorldBadgeProfileRequest {
-  show: boolean;
+	show: boolean;
 }
-
 export function UpdateWorldBadgeProfileRequestFromJSON(json: any): UpdateWorldBadgeProfileRequest {
-  return UpdateWorldBadgeProfileRequestFromJSONTyped(json, false);
+	return UpdateWorldBadgeProfileRequestFromJSONTyped(json, false);
 }
-
 export function UpdateWorldBadgeProfileRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpdateWorldBadgeProfileRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'show': json['show'],
-  };
+	if (json == null) return json;
+	return {
+		'show': json['show'],
+	};
 }
-
 export function UpdateWorldBadgeProfileRequestToJSON(value?: UpdateWorldBadgeProfileRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'show': value.show,
-  };
+	if (value == null) return value;
+	return {
+		'show': value.show,
+	};
 }
-

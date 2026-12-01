@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  GetRentalCalendarResponseData,
-  GetRentalCalendarResponseDataFromJSON,
-  GetRentalCalendarResponseDataFromJSONTyped,
-  GetRentalCalendarResponseDataToJSON,
-} from './GetRentalCalendarResponseData.ts';
-
+import { GetRentalCalendarResponseData, GetRentalCalendarResponseDataFromJSON, GetRentalCalendarResponseDataToJSON } from './GetRentalCalendarResponseData.ts';
 export interface GetRentalCalendarResponse {
-  data: GetRentalCalendarResponseData;
+	data: GetRentalCalendarResponseData;
 }
-
 export function GetRentalCalendarResponseFromJSON(json: any): GetRentalCalendarResponse {
-  return GetRentalCalendarResponseFromJSONTyped(json, false);
+	return GetRentalCalendarResponseFromJSONTyped(json, false);
 }
-
 export function GetRentalCalendarResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetRentalCalendarResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': GetRentalCalendarResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': GetRentalCalendarResponseDataFromJSON(json['data']),
+	};
 }
-
 export function GetRentalCalendarResponseToJSON(value?: GetRentalCalendarResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': GetRentalCalendarResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': GetRentalCalendarResponseDataToJSON(value.data),
+	};
 }
-

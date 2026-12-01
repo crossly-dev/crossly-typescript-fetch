@@ -1,35 +1,21 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface GetVaultMarketOptionAnalyticResponseHistoricalVolWindows {
-  days: number;
-  vol?: number | null;
+	days: number;
+	vol?: number | null;
 }
-
 export function GetVaultMarketOptionAnalyticResponseHistoricalVolWindowsFromJSON(json: any): GetVaultMarketOptionAnalyticResponseHistoricalVolWindows {
-  return GetVaultMarketOptionAnalyticResponseHistoricalVolWindowsFromJSONTyped(json, false);
+	return GetVaultMarketOptionAnalyticResponseHistoricalVolWindowsFromJSONTyped(json, false);
 }
-
 export function GetVaultMarketOptionAnalyticResponseHistoricalVolWindowsFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetVaultMarketOptionAnalyticResponseHistoricalVolWindows {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'days': json['days'],
-    'vol': !exists(json, 'vol') ? undefined : json['vol'],
-  };
+	if (json == null) return json;
+	return {
+		'days': json['days'],
+		'vol': json['vol'] ?? undefined,
+	};
 }
-
 export function GetVaultMarketOptionAnalyticResponseHistoricalVolWindowsToJSON(value?: GetVaultMarketOptionAnalyticResponseHistoricalVolWindows | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'days': value.days,
-    'vol': value.vol,
-  };
+	if (value == null) return value;
+	return {
+		'days': value.days,
+		'vol': value.vol,
+	};
 }
-

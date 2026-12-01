@@ -1,38 +1,23 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface GetWorldPlaceShopPetResponse {
-  data?: GetWorldPlaceShopPetResponseDataEnum;
+	data?: GetWorldPlaceShopPetResponseDataEnum;
 }
-
 export enum GetWorldPlaceShopPetResponseDataEnum {
-  Cat = 'cat',
-  Dog = 'dog',
-  SlabBot = 'slab_bot'
+	Cat = 'cat',
+	Dog = 'dog',
+	SlabBot = 'slab_bot'
 }
-
 export function GetWorldPlaceShopPetResponseFromJSON(json: any): GetWorldPlaceShopPetResponse {
-  return GetWorldPlaceShopPetResponseFromJSONTyped(json, false);
+	return GetWorldPlaceShopPetResponseFromJSONTyped(json, false);
 }
-
 export function GetWorldPlaceShopPetResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetWorldPlaceShopPetResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': !exists(json, 'data') ? undefined : json['data'],
-  };
+	if (json == null) return json;
+	return {
+		'data': json['data'] ?? undefined,
+	};
 }
-
 export function GetWorldPlaceShopPetResponseToJSON(value?: GetWorldPlaceShopPetResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': value.data,
-  };
+	if (value == null) return value;
+	return {
+		'data': value.data,
+	};
 }
-

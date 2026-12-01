@@ -1,40 +1,23 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateInventoryHoldReleaseRequest {
-  /**
-   * `released` (default): freed early. `cancelled`: the program it was held for fell through.
-   */
-  reason?: CreateInventoryHoldReleaseRequestReasonEnum;
+	/** `released` (default): freed early. `cancelled`: the program it was held for fell through. */
+	reason?: CreateInventoryHoldReleaseRequestReasonEnum;
 }
-
 export enum CreateInventoryHoldReleaseRequestReasonEnum {
-  Cancelled = 'cancelled',
-  Released = 'released'
+	Cancelled = 'cancelled',
+	Released = 'released'
 }
-
 export function CreateInventoryHoldReleaseRequestFromJSON(json: any): CreateInventoryHoldReleaseRequest {
-  return CreateInventoryHoldReleaseRequestFromJSONTyped(json, false);
+	return CreateInventoryHoldReleaseRequestFromJSONTyped(json, false);
 }
-
 export function CreateInventoryHoldReleaseRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateInventoryHoldReleaseRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'reason': !exists(json, 'reason') ? undefined : json['reason'],
-  };
+	if (json == null) return json;
+	return {
+		'reason': json['reason'] ?? undefined,
+	};
 }
-
 export function CreateInventoryHoldReleaseRequestToJSON(value?: CreateInventoryHoldReleaseRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'reason': value.reason,
-  };
+	if (value == null) return value;
+	return {
+		'reason': value.reason,
+	};
 }
-

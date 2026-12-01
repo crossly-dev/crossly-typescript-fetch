@@ -1,32 +1,18 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface DeleteCosmPegRequest {
-  sellerUserId: string;
+	sellerUserId: string;
 }
-
 export function DeleteCosmPegRequestFromJSON(json: any): DeleteCosmPegRequest {
-  return DeleteCosmPegRequestFromJSONTyped(json, false);
+	return DeleteCosmPegRequestFromJSONTyped(json, false);
 }
-
 export function DeleteCosmPegRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): DeleteCosmPegRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'sellerUserId': json['sellerUserId'],
-  };
+	if (json == null) return json;
+	return {
+		'sellerUserId': json['sellerUserId'],
+	};
 }
-
 export function DeleteCosmPegRequestToJSON(value?: DeleteCosmPegRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'sellerUserId': value.sellerUserId,
-  };
+	if (value == null) return value;
+	return {
+		'sellerUserId': value.sellerUserId,
+	};
 }
-

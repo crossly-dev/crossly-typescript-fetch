@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  CreateVariationGroupResponseData,
-  CreateVariationGroupResponseDataFromJSON,
-  CreateVariationGroupResponseDataFromJSONTyped,
-  CreateVariationGroupResponseDataToJSON,
-} from './CreateVariationGroupResponseData.ts';
-
+import { CreateVariationGroupResponseData, CreateVariationGroupResponseDataFromJSON, CreateVariationGroupResponseDataToJSON } from './CreateVariationGroupResponseData.ts';
 export interface CreateVariationGroupResponse {
-  data: CreateVariationGroupResponseData;
+	data: CreateVariationGroupResponseData;
 }
-
 export function CreateVariationGroupResponseFromJSON(json: any): CreateVariationGroupResponse {
-  return CreateVariationGroupResponseFromJSONTyped(json, false);
+	return CreateVariationGroupResponseFromJSONTyped(json, false);
 }
-
 export function CreateVariationGroupResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateVariationGroupResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': CreateVariationGroupResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': CreateVariationGroupResponseDataFromJSON(json['data']),
+	};
 }
-
 export function CreateVariationGroupResponseToJSON(value?: CreateVariationGroupResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': CreateVariationGroupResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': CreateVariationGroupResponseDataToJSON(value.data),
+	};
 }
-

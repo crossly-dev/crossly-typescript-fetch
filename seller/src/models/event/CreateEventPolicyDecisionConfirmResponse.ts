@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  CreateEventPolicyDecisionConfirmResponseData,
-  CreateEventPolicyDecisionConfirmResponseDataFromJSON,
-  CreateEventPolicyDecisionConfirmResponseDataFromJSONTyped,
-  CreateEventPolicyDecisionConfirmResponseDataToJSON,
-} from './CreateEventPolicyDecisionConfirmResponseData.ts';
-
+import { CreateEventPolicyDecisionConfirmResponseData, CreateEventPolicyDecisionConfirmResponseDataFromJSON, CreateEventPolicyDecisionConfirmResponseDataToJSON } from './CreateEventPolicyDecisionConfirmResponseData.ts';
 export interface CreateEventPolicyDecisionConfirmResponse {
-  data: CreateEventPolicyDecisionConfirmResponseData;
+	data: CreateEventPolicyDecisionConfirmResponseData;
 }
-
 export function CreateEventPolicyDecisionConfirmResponseFromJSON(json: any): CreateEventPolicyDecisionConfirmResponse {
-  return CreateEventPolicyDecisionConfirmResponseFromJSONTyped(json, false);
+	return CreateEventPolicyDecisionConfirmResponseFromJSONTyped(json, false);
 }
-
 export function CreateEventPolicyDecisionConfirmResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateEventPolicyDecisionConfirmResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': CreateEventPolicyDecisionConfirmResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': CreateEventPolicyDecisionConfirmResponseDataFromJSON(json['data']),
+	};
 }
-
 export function CreateEventPolicyDecisionConfirmResponseToJSON(value?: CreateEventPolicyDecisionConfirmResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': CreateEventPolicyDecisionConfirmResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': CreateEventPolicyDecisionConfirmResponseDataToJSON(value.data),
+	};
 }
-

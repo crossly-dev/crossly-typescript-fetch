@@ -1,38 +1,23 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface UpdateBuyerHomePetActiveResponseData {
-  active?: UpdateBuyerHomePetActiveResponseDataActiveEnum;
+	active?: UpdateBuyerHomePetActiveResponseDataActiveEnum;
 }
-
 export enum UpdateBuyerHomePetActiveResponseDataActiveEnum {
-  Cat = 'cat',
-  Dog = 'dog',
-  SlabBot = 'slab_bot'
+	Cat = 'cat',
+	Dog = 'dog',
+	SlabBot = 'slab_bot'
 }
-
 export function UpdateBuyerHomePetActiveResponseDataFromJSON(json: any): UpdateBuyerHomePetActiveResponseData {
-  return UpdateBuyerHomePetActiveResponseDataFromJSONTyped(json, false);
+	return UpdateBuyerHomePetActiveResponseDataFromJSONTyped(json, false);
 }
-
 export function UpdateBuyerHomePetActiveResponseDataFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpdateBuyerHomePetActiveResponseData {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'active': !exists(json, 'active') ? undefined : json['active'],
-  };
+	if (json == null) return json;
+	return {
+		'active': json['active'] ?? undefined,
+	};
 }
-
 export function UpdateBuyerHomePetActiveResponseDataToJSON(value?: UpdateBuyerHomePetActiveResponseData | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'active': value.active,
-  };
+	if (value == null) return value;
+	return {
+		'active': value.active,
+	};
 }
-

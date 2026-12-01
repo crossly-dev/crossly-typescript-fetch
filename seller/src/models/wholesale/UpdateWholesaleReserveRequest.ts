@@ -1,32 +1,18 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface UpdateWholesaleReserveRequest {
-  units: number;
+	units: number;
 }
-
 export function UpdateWholesaleReserveRequestFromJSON(json: any): UpdateWholesaleReserveRequest {
-  return UpdateWholesaleReserveRequestFromJSONTyped(json, false);
+	return UpdateWholesaleReserveRequestFromJSONTyped(json, false);
 }
-
 export function UpdateWholesaleReserveRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpdateWholesaleReserveRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'units': json['units'],
-  };
+	if (json == null) return json;
+	return {
+		'units': json['units'],
+	};
 }
-
 export function UpdateWholesaleReserveRequestToJSON(value?: UpdateWholesaleReserveRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'units': value.units,
-  };
+	if (value == null) return value;
+	return {
+		'units': value.units,
+	};
 }
-

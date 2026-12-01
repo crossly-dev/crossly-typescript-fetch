@@ -1,35 +1,21 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface GetVaultMarketChannelResponseNudgesToday {
-  push: number;
-  telegram: number;
+	push: number;
+	telegram: number;
 }
-
 export function GetVaultMarketChannelResponseNudgesTodayFromJSON(json: any): GetVaultMarketChannelResponseNudgesToday {
-  return GetVaultMarketChannelResponseNudgesTodayFromJSONTyped(json, false);
+	return GetVaultMarketChannelResponseNudgesTodayFromJSONTyped(json, false);
 }
-
 export function GetVaultMarketChannelResponseNudgesTodayFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetVaultMarketChannelResponseNudgesToday {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'push': json['push'],
-    'telegram': json['telegram'],
-  };
+	if (json == null) return json;
+	return {
+		'push': json['push'],
+		'telegram': json['telegram'],
+	};
 }
-
 export function GetVaultMarketChannelResponseNudgesTodayToJSON(value?: GetVaultMarketChannelResponseNudgesToday | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'push': value.push,
-    'telegram': value.telegram,
-  };
+	if (value == null) return value;
+	return {
+		'push': value.push,
+		'telegram': value.telegram,
+	};
 }
-

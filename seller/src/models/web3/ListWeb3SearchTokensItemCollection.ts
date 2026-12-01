@@ -1,38 +1,24 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface ListWeb3SearchTokensItemCollection {
-  name?: string | null;
-  slug?: string | null;
-  verified: boolean;
+	name?: string | null;
+	slug?: string | null;
+	verified: boolean;
 }
-
 export function ListWeb3SearchTokensItemCollectionFromJSON(json: any): ListWeb3SearchTokensItemCollection {
-  return ListWeb3SearchTokensItemCollectionFromJSONTyped(json, false);
+	return ListWeb3SearchTokensItemCollectionFromJSONTyped(json, false);
 }
-
 export function ListWeb3SearchTokensItemCollectionFromJSONTyped(json: any, ignoreDiscriminator: boolean): ListWeb3SearchTokensItemCollection {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'name': !exists(json, 'name') ? undefined : json['name'],
-    'slug': !exists(json, 'slug') ? undefined : json['slug'],
-    'verified': json['verified'],
-  };
+	if (json == null) return json;
+	return {
+		'name': json['name'] ?? undefined,
+		'slug': json['slug'] ?? undefined,
+		'verified': json['verified'],
+	};
 }
-
 export function ListWeb3SearchTokensItemCollectionToJSON(value?: ListWeb3SearchTokensItemCollection | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'name': value.name,
-    'slug': value.slug,
-    'verified': value.verified,
-  };
+	if (value == null) return value;
+	return {
+		'name': value.name,
+		'slug': value.slug,
+		'verified': value.verified,
+	};
 }
-

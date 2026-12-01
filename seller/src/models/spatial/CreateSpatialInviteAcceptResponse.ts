@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  CreateSpatialInviteAcceptResponseData,
-  CreateSpatialInviteAcceptResponseDataFromJSON,
-  CreateSpatialInviteAcceptResponseDataFromJSONTyped,
-  CreateSpatialInviteAcceptResponseDataToJSON,
-} from './CreateSpatialInviteAcceptResponseData.ts';
-
+import { CreateSpatialInviteAcceptResponseData, CreateSpatialInviteAcceptResponseDataFromJSON, CreateSpatialInviteAcceptResponseDataToJSON } from './CreateSpatialInviteAcceptResponseData.ts';
 export interface CreateSpatialInviteAcceptResponse {
-  data: CreateSpatialInviteAcceptResponseData;
+	data: CreateSpatialInviteAcceptResponseData;
 }
-
 export function CreateSpatialInviteAcceptResponseFromJSON(json: any): CreateSpatialInviteAcceptResponse {
-  return CreateSpatialInviteAcceptResponseFromJSONTyped(json, false);
+	return CreateSpatialInviteAcceptResponseFromJSONTyped(json, false);
 }
-
 export function CreateSpatialInviteAcceptResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateSpatialInviteAcceptResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': CreateSpatialInviteAcceptResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': CreateSpatialInviteAcceptResponseDataFromJSON(json['data']),
+	};
 }
-
 export function CreateSpatialInviteAcceptResponseToJSON(value?: CreateSpatialInviteAcceptResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': CreateSpatialInviteAcceptResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': CreateSpatialInviteAcceptResponseDataToJSON(value.data),
+	};
 }
-

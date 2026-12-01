@@ -1,35 +1,21 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface GetStorefrontProfileResponseDataProfileAnnouncement {
-  enabled: boolean;
-  text: string;
+	enabled: boolean;
+	text: string;
 }
-
 export function GetStorefrontProfileResponseDataProfileAnnouncementFromJSON(json: any): GetStorefrontProfileResponseDataProfileAnnouncement {
-  return GetStorefrontProfileResponseDataProfileAnnouncementFromJSONTyped(json, false);
+	return GetStorefrontProfileResponseDataProfileAnnouncementFromJSONTyped(json, false);
 }
-
 export function GetStorefrontProfileResponseDataProfileAnnouncementFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetStorefrontProfileResponseDataProfileAnnouncement {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'enabled': json['enabled'],
-    'text': json['text'],
-  };
+	if (json == null) return json;
+	return {
+		'enabled': json['enabled'],
+		'text': json['text'],
+	};
 }
-
 export function GetStorefrontProfileResponseDataProfileAnnouncementToJSON(value?: GetStorefrontProfileResponseDataProfileAnnouncement | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'enabled': value.enabled,
-    'text': value.text,
-  };
+	if (value == null) return value;
+	return {
+		'enabled': value.enabled,
+		'text': value.text,
+	};
 }
-

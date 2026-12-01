@@ -1,38 +1,24 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface SpatialStreetAdmissionResponseData {
-  withdrawn?: boolean;
-  decided?: string;
-  address?: string;
+	withdrawn?: boolean;
+	decided?: string;
+	address?: string;
 }
-
 export function SpatialStreetAdmissionResponseDataFromJSON(json: any): SpatialStreetAdmissionResponseData {
-  return SpatialStreetAdmissionResponseDataFromJSONTyped(json, false);
+	return SpatialStreetAdmissionResponseDataFromJSONTyped(json, false);
 }
-
 export function SpatialStreetAdmissionResponseDataFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpatialStreetAdmissionResponseData {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'withdrawn': !exists(json, 'withdrawn') ? undefined : json['withdrawn'],
-    'decided': !exists(json, 'decided') ? undefined : json['decided'],
-    'address': !exists(json, 'address') ? undefined : json['address'],
-  };
+	if (json == null) return json;
+	return {
+		'withdrawn': json['withdrawn'] ?? undefined,
+		'decided': json['decided'] ?? undefined,
+		'address': json['address'] ?? undefined,
+	};
 }
-
 export function SpatialStreetAdmissionResponseDataToJSON(value?: SpatialStreetAdmissionResponseData | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'withdrawn': value.withdrawn,
-    'decided': value.decided,
-    'address': value.address,
-  };
+	if (value == null) return value;
+	return {
+		'withdrawn': value.withdrawn,
+		'decided': value.decided,
+		'address': value.address,
+	};
 }
-

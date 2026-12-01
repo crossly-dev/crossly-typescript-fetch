@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  DeleteCustomFieldResponseData,
-  DeleteCustomFieldResponseDataFromJSON,
-  DeleteCustomFieldResponseDataFromJSONTyped,
-  DeleteCustomFieldResponseDataToJSON,
-} from './DeleteCustomFieldResponseData.ts';
-
+import { DeleteCustomFieldResponseData, DeleteCustomFieldResponseDataFromJSON, DeleteCustomFieldResponseDataToJSON } from './DeleteCustomFieldResponseData.ts';
 export interface DeleteCustomFieldResponse {
-  data: DeleteCustomFieldResponseData;
+	data: DeleteCustomFieldResponseData;
 }
-
 export function DeleteCustomFieldResponseFromJSON(json: any): DeleteCustomFieldResponse {
-  return DeleteCustomFieldResponseFromJSONTyped(json, false);
+	return DeleteCustomFieldResponseFromJSONTyped(json, false);
 }
-
 export function DeleteCustomFieldResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): DeleteCustomFieldResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': DeleteCustomFieldResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': DeleteCustomFieldResponseDataFromJSON(json['data']),
+	};
 }
-
 export function DeleteCustomFieldResponseToJSON(value?: DeleteCustomFieldResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': DeleteCustomFieldResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': DeleteCustomFieldResponseDataToJSON(value.data),
+	};
 }
-

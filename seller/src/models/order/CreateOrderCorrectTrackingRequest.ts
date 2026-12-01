@@ -1,41 +1,25 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateOrderCorrectTrackingRequest {
-  trackingNumber: string;
-  carrier?: string;
-  /**
-   * Act over an acked managing-app command (409 app_command_in_flight asked).
-   */
-  confirm?: boolean;
+	trackingNumber: string;
+	carrier?: string;
+	/** Act over an acked managing-app command (409 app_command_in_flight asked). */
+	confirm?: boolean;
 }
-
 export function CreateOrderCorrectTrackingRequestFromJSON(json: any): CreateOrderCorrectTrackingRequest {
-  return CreateOrderCorrectTrackingRequestFromJSONTyped(json, false);
+	return CreateOrderCorrectTrackingRequestFromJSONTyped(json, false);
 }
-
 export function CreateOrderCorrectTrackingRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateOrderCorrectTrackingRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'trackingNumber': json['trackingNumber'],
-    'carrier': !exists(json, 'carrier') ? undefined : json['carrier'],
-    'confirm': !exists(json, 'confirm') ? undefined : json['confirm'],
-  };
+	if (json == null) return json;
+	return {
+		'trackingNumber': json['trackingNumber'],
+		'carrier': json['carrier'] ?? undefined,
+		'confirm': json['confirm'] ?? undefined,
+	};
 }
-
 export function CreateOrderCorrectTrackingRequestToJSON(value?: CreateOrderCorrectTrackingRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'trackingNumber': value.trackingNumber,
-    'carrier': value.carrier,
-    'confirm': value.confirm,
-  };
+	if (value == null) return value;
+	return {
+		'trackingNumber': value.trackingNumber,
+		'carrier': value.carrier,
+		'confirm': value.confirm,
+	};
 }
-

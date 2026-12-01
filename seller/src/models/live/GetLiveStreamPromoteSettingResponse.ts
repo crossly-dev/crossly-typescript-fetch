@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  GetLiveStreamPromoteSettingResponseData,
-  GetLiveStreamPromoteSettingResponseDataFromJSON,
-  GetLiveStreamPromoteSettingResponseDataFromJSONTyped,
-  GetLiveStreamPromoteSettingResponseDataToJSON,
-} from './GetLiveStreamPromoteSettingResponseData.ts';
-
+import { GetLiveStreamPromoteSettingResponseData, GetLiveStreamPromoteSettingResponseDataFromJSON, GetLiveStreamPromoteSettingResponseDataToJSON } from './GetLiveStreamPromoteSettingResponseData.ts';
 export interface GetLiveStreamPromoteSettingResponse {
-  data: GetLiveStreamPromoteSettingResponseData;
+	data: GetLiveStreamPromoteSettingResponseData;
 }
-
 export function GetLiveStreamPromoteSettingResponseFromJSON(json: any): GetLiveStreamPromoteSettingResponse {
-  return GetLiveStreamPromoteSettingResponseFromJSONTyped(json, false);
+	return GetLiveStreamPromoteSettingResponseFromJSONTyped(json, false);
 }
-
 export function GetLiveStreamPromoteSettingResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetLiveStreamPromoteSettingResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': GetLiveStreamPromoteSettingResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': GetLiveStreamPromoteSettingResponseDataFromJSON(json['data']),
+	};
 }
-
 export function GetLiveStreamPromoteSettingResponseToJSON(value?: GetLiveStreamPromoteSettingResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': GetLiveStreamPromoteSettingResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': GetLiveStreamPromoteSettingResponseDataToJSON(value.data),
+	};
 }
-

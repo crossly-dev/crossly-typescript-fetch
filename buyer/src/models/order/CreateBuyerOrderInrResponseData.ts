@@ -1,35 +1,21 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateBuyerOrderInrResponseData {
-  ok: boolean;
-  caseId?: string | null;
+	ok: boolean;
+	caseId?: string | null;
 }
-
 export function CreateBuyerOrderInrResponseDataFromJSON(json: any): CreateBuyerOrderInrResponseData {
-  return CreateBuyerOrderInrResponseDataFromJSONTyped(json, false);
+	return CreateBuyerOrderInrResponseDataFromJSONTyped(json, false);
 }
-
 export function CreateBuyerOrderInrResponseDataFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateBuyerOrderInrResponseData {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'ok': json['ok'],
-    'caseId': !exists(json, 'caseId') ? undefined : json['caseId'],
-  };
+	if (json == null) return json;
+	return {
+		'ok': json['ok'],
+		'caseId': json['caseId'] ?? undefined,
+	};
 }
-
 export function CreateBuyerOrderInrResponseDataToJSON(value?: CreateBuyerOrderInrResponseData | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'ok': value.ok,
-    'caseId': value.caseId,
-  };
+	if (value == null) return value;
+	return {
+		'ok': value.ok,
+		'caseId': value.caseId,
+	};
 }
-

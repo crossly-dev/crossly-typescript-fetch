@@ -1,57 +1,40 @@
-import { exists, mapValues } from '../../runtime.ts';
-/**
- * One marketplace's own price.
- */
+/** One marketplace's own price. */
 export interface CreateListingBulkUpdatePreviewRequestUpdatesPlatformPrice {
-  platform: string;
-  op: CreateListingBulkUpdatePreviewRequestUpdatesPlatformPriceOpEnum;
-  value?: number;
-  rounding?: CreateListingBulkUpdatePreviewRequestUpdatesPlatformPriceRoundingEnum;
+	platform: string;
+	op: CreateListingBulkUpdatePreviewRequestUpdatesPlatformPriceOpEnum;
+	value?: number;
+	rounding?: CreateListingBulkUpdatePreviewRequestUpdatesPlatformPriceRoundingEnum;
 }
-
 export enum CreateListingBulkUpdatePreviewRequestUpdatesPlatformPriceOpEnum {
-  Amount = 'amount',
-  Set = 'set',
-  Percent = 'percent',
-  FromRule = 'from_rule'
+	Amount = 'amount',
+	Set = 'set',
+	Percent = 'percent',
+	FromRule = 'from_rule'
 }/**
 */
 export enum CreateListingBulkUpdatePreviewRequestUpdatesPlatformPriceRoundingEnum {
-  None = 'none',
-  Up = 'up',
-  Down = 'down'
+	None = 'none',
+	Up = 'up',
+	Down = 'down'
 }
-
 export function CreateListingBulkUpdatePreviewRequestUpdatesPlatformPriceFromJSON(json: any): CreateListingBulkUpdatePreviewRequestUpdatesPlatformPrice {
-  return CreateListingBulkUpdatePreviewRequestUpdatesPlatformPriceFromJSONTyped(json, false);
+	return CreateListingBulkUpdatePreviewRequestUpdatesPlatformPriceFromJSONTyped(json, false);
 }
-
 export function CreateListingBulkUpdatePreviewRequestUpdatesPlatformPriceFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateListingBulkUpdatePreviewRequestUpdatesPlatformPrice {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'platform': json['platform'],
-    'op': json['op'],
-    'value': !exists(json, 'value') ? undefined : json['value'],
-    'rounding': !exists(json, 'rounding') ? undefined : json['rounding'],
-  };
+	if (json == null) return json;
+	return {
+		'platform': json['platform'],
+		'op': json['op'],
+		'value': json['value'] ?? undefined,
+		'rounding': json['rounding'] ?? undefined,
+	};
 }
-
 export function CreateListingBulkUpdatePreviewRequestUpdatesPlatformPriceToJSON(value?: CreateListingBulkUpdatePreviewRequestUpdatesPlatformPrice | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'platform': value.platform,
-    'op': value.op,
-    'value': value.value,
-    'rounding': value.rounding,
-  };
+	if (value == null) return value;
+	return {
+		'platform': value.platform,
+		'op': value.op,
+		'value': value.value,
+		'rounding': value.rounding,
+	};
 }
-

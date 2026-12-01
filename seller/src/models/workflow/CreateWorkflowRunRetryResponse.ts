@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  CreateWorkflowRunRetryResponseData,
-  CreateWorkflowRunRetryResponseDataFromJSON,
-  CreateWorkflowRunRetryResponseDataFromJSONTyped,
-  CreateWorkflowRunRetryResponseDataToJSON,
-} from './CreateWorkflowRunRetryResponseData.ts';
-
+import { CreateWorkflowRunRetryResponseData, CreateWorkflowRunRetryResponseDataFromJSON, CreateWorkflowRunRetryResponseDataToJSON } from './CreateWorkflowRunRetryResponseData.ts';
 export interface CreateWorkflowRunRetryResponse {
-  data: CreateWorkflowRunRetryResponseData;
+	data: CreateWorkflowRunRetryResponseData;
 }
-
 export function CreateWorkflowRunRetryResponseFromJSON(json: any): CreateWorkflowRunRetryResponse {
-  return CreateWorkflowRunRetryResponseFromJSONTyped(json, false);
+	return CreateWorkflowRunRetryResponseFromJSONTyped(json, false);
 }
-
 export function CreateWorkflowRunRetryResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateWorkflowRunRetryResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': CreateWorkflowRunRetryResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': CreateWorkflowRunRetryResponseDataFromJSON(json['data']),
+	};
 }
-
 export function CreateWorkflowRunRetryResponseToJSON(value?: CreateWorkflowRunRetryResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': CreateWorkflowRunRetryResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': CreateWorkflowRunRetryResponseDataToJSON(value.data),
+	};
 }
-

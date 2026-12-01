@@ -1,40 +1,25 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateWorldHallLoanRequest {
-  vaultItemId: string;
-  credit?: CreateWorldHallLoanRequestCreditEnum;
+	vaultItemId: string;
+	credit?: CreateWorldHallLoanRequestCreditEnum;
 }
-
 export enum CreateWorldHallLoanRequestCreditEnum {
-  nameOption = 'name',
-  anonymous = 'anonymous'
+	nameOption = 'name',
+	anonymous = 'anonymous'
 }
-
 export function CreateWorldHallLoanRequestFromJSON(json: any): CreateWorldHallLoanRequest {
-  return CreateWorldHallLoanRequestFromJSONTyped(json, false);
+	return CreateWorldHallLoanRequestFromJSONTyped(json, false);
 }
-
 export function CreateWorldHallLoanRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateWorldHallLoanRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'vaultItemId': json['vaultItemId'],
-    'credit': !exists(json, 'credit') ? undefined : json['credit'],
-  };
+	if (json == null) return json;
+	return {
+		'vaultItemId': json['vaultItemId'],
+		'credit': json['credit'] ?? undefined,
+	};
 }
-
 export function CreateWorldHallLoanRequestToJSON(value?: CreateWorldHallLoanRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'vaultItemId': value.vaultItemId,
-    'credit': value.credit,
-  };
+	if (value == null) return value;
+	return {
+		'vaultItemId': value.vaultItemId,
+		'credit': value.credit,
+	};
 }
-

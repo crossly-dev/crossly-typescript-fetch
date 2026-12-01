@@ -1,44 +1,28 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateAutomaticDiscountRequestStacking {
-  withAutomatic?: boolean;
-  withLoyalty?: boolean;
-  withOtherCodes?: boolean;
-  /**
-   * Lower runs first when two discounts compete (0..100).
-   */
-  priority?: number;
+	withAutomatic?: boolean;
+	withLoyalty?: boolean;
+	withOtherCodes?: boolean;
+	/** Lower runs first when two discounts compete (0..100). */
+	priority?: number;
 }
-
 export function CreateAutomaticDiscountRequestStackingFromJSON(json: any): CreateAutomaticDiscountRequestStacking {
-  return CreateAutomaticDiscountRequestStackingFromJSONTyped(json, false);
+	return CreateAutomaticDiscountRequestStackingFromJSONTyped(json, false);
 }
-
 export function CreateAutomaticDiscountRequestStackingFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateAutomaticDiscountRequestStacking {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'withAutomatic': !exists(json, 'withAutomatic') ? undefined : json['withAutomatic'],
-    'withLoyalty': !exists(json, 'withLoyalty') ? undefined : json['withLoyalty'],
-    'withOtherCodes': !exists(json, 'withOtherCodes') ? undefined : json['withOtherCodes'],
-    'priority': !exists(json, 'priority') ? undefined : json['priority'],
-  };
+	if (json == null) return json;
+	return {
+		'withAutomatic': json['withAutomatic'] ?? undefined,
+		'withLoyalty': json['withLoyalty'] ?? undefined,
+		'withOtherCodes': json['withOtherCodes'] ?? undefined,
+		'priority': json['priority'] ?? undefined,
+	};
 }
-
 export function CreateAutomaticDiscountRequestStackingToJSON(value?: CreateAutomaticDiscountRequestStacking | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'withAutomatic': value.withAutomatic,
-    'withLoyalty': value.withLoyalty,
-    'withOtherCodes': value.withOtherCodes,
-    'priority': value.priority,
-  };
+	if (value == null) return value;
+	return {
+		'withAutomatic': value.withAutomatic,
+		'withLoyalty': value.withLoyalty,
+		'withOtherCodes': value.withOtherCodes,
+		'priority': value.priority,
+	};
 }
-

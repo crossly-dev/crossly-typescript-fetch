@@ -1,45 +1,30 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface GetFundingControlResponseDataPool {
-  live: boolean;
-  reason?: GetFundingControlResponseDataPoolReasonEnum;
-  allowedUses?: Array<string> | null;
+	live: boolean;
+	reason?: GetFundingControlResponseDataPoolReasonEnum;
+	allowedUses?: Array<string> | null;
 }
-
 export enum GetFundingControlResponseDataPoolReasonEnum {
-  Mint = 'no_mint',
-  Pool = 'no_pool',
-  Price = 'no_price',
-  Capacity = 'no_capacity'
+	Mint = 'no_mint',
+	Pool = 'no_pool',
+	Price = 'no_price',
+	Capacity = 'no_capacity'
 }
-
 export function GetFundingControlResponseDataPoolFromJSON(json: any): GetFundingControlResponseDataPool {
-  return GetFundingControlResponseDataPoolFromJSONTyped(json, false);
+	return GetFundingControlResponseDataPoolFromJSONTyped(json, false);
 }
-
 export function GetFundingControlResponseDataPoolFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetFundingControlResponseDataPool {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'live': json['live'],
-    'reason': !exists(json, 'reason') ? undefined : json['reason'],
-    'allowedUses': !exists(json, 'allowedUses') ? undefined : json['allowedUses'],
-  };
+	if (json == null) return json;
+	return {
+		'live': json['live'],
+		'reason': json['reason'] ?? undefined,
+		'allowedUses': json['allowedUses'] ?? undefined,
+	};
 }
-
 export function GetFundingControlResponseDataPoolToJSON(value?: GetFundingControlResponseDataPool | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'live': value.live,
-    'reason': value.reason,
-    'allowedUses': value.allowedUses,
-  };
+	if (value == null) return value;
+	return {
+		'live': value.live,
+		'reason': value.reason,
+		'allowedUses': value.allowedUses,
+	};
 }
-

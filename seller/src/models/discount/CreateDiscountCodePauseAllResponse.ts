@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  CreateDiscountCodePauseAllResponseData,
-  CreateDiscountCodePauseAllResponseDataFromJSON,
-  CreateDiscountCodePauseAllResponseDataFromJSONTyped,
-  CreateDiscountCodePauseAllResponseDataToJSON,
-} from './CreateDiscountCodePauseAllResponseData.ts';
-
+import { CreateDiscountCodePauseAllResponseData, CreateDiscountCodePauseAllResponseDataFromJSON, CreateDiscountCodePauseAllResponseDataToJSON } from './CreateDiscountCodePauseAllResponseData.ts';
 export interface CreateDiscountCodePauseAllResponse {
-  data: CreateDiscountCodePauseAllResponseData;
+	data: CreateDiscountCodePauseAllResponseData;
 }
-
 export function CreateDiscountCodePauseAllResponseFromJSON(json: any): CreateDiscountCodePauseAllResponse {
-  return CreateDiscountCodePauseAllResponseFromJSONTyped(json, false);
+	return CreateDiscountCodePauseAllResponseFromJSONTyped(json, false);
 }
-
 export function CreateDiscountCodePauseAllResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateDiscountCodePauseAllResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': CreateDiscountCodePauseAllResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': CreateDiscountCodePauseAllResponseDataFromJSON(json['data']),
+	};
 }
-
 export function CreateDiscountCodePauseAllResponseToJSON(value?: CreateDiscountCodePauseAllResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': CreateDiscountCodePauseAllResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': CreateDiscountCodePauseAllResponseDataToJSON(value.data),
+	};
 }
-

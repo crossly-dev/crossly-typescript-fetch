@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  UpdateBuyerRegistryItemResponseData,
-  UpdateBuyerRegistryItemResponseDataFromJSON,
-  UpdateBuyerRegistryItemResponseDataFromJSONTyped,
-  UpdateBuyerRegistryItemResponseDataToJSON,
-} from './UpdateBuyerRegistryItemResponseData.ts';
-
+import { UpdateBuyerRegistryItemResponseData, UpdateBuyerRegistryItemResponseDataFromJSON, UpdateBuyerRegistryItemResponseDataToJSON } from './UpdateBuyerRegistryItemResponseData.ts';
 export interface UpdateBuyerRegistryItemResponse {
-  data: UpdateBuyerRegistryItemResponseData;
+	data: UpdateBuyerRegistryItemResponseData;
 }
-
 export function UpdateBuyerRegistryItemResponseFromJSON(json: any): UpdateBuyerRegistryItemResponse {
-  return UpdateBuyerRegistryItemResponseFromJSONTyped(json, false);
+	return UpdateBuyerRegistryItemResponseFromJSONTyped(json, false);
 }
-
 export function UpdateBuyerRegistryItemResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpdateBuyerRegistryItemResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': UpdateBuyerRegistryItemResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': UpdateBuyerRegistryItemResponseDataFromJSON(json['data']),
+	};
 }
-
 export function UpdateBuyerRegistryItemResponseToJSON(value?: UpdateBuyerRegistryItemResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': UpdateBuyerRegistryItemResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': UpdateBuyerRegistryItemResponseDataToJSON(value.data),
+	};
 }
-

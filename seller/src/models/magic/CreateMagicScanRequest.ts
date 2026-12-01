@@ -1,47 +1,32 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateMagicScanRequest {
-  imageUrls?: Array<string>;
-  hint?: string;
-  matchMode?: CreateMagicScanRequestMatchModeEnum;
-  imageUrl?: string;
+	imageUrls?: Array<string>;
+	hint?: string;
+	matchMode?: CreateMagicScanRequestMatchModeEnum;
+	imageUrl?: string;
 }
-
 export enum CreateMagicScanRequestMatchModeEnum {
-  Off = 'off',
-  Auto = 'auto',
-  ReviewAll = 'review_all'
+	Off = 'off',
+	Auto = 'auto',
+	ReviewAll = 'review_all'
 }
-
 export function CreateMagicScanRequestFromJSON(json: any): CreateMagicScanRequest {
-  return CreateMagicScanRequestFromJSONTyped(json, false);
+	return CreateMagicScanRequestFromJSONTyped(json, false);
 }
-
 export function CreateMagicScanRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateMagicScanRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'imageUrls': !exists(json, 'imageUrls') ? undefined : json['imageUrls'],
-    'hint': !exists(json, 'hint') ? undefined : json['hint'],
-    'matchMode': !exists(json, 'matchMode') ? undefined : json['matchMode'],
-    'imageUrl': !exists(json, 'imageUrl') ? undefined : json['imageUrl'],
-  };
+	if (json == null) return json;
+	return {
+		'imageUrls': json['imageUrls'] ?? undefined,
+		'hint': json['hint'] ?? undefined,
+		'matchMode': json['matchMode'] ?? undefined,
+		'imageUrl': json['imageUrl'] ?? undefined,
+	};
 }
-
 export function CreateMagicScanRequestToJSON(value?: CreateMagicScanRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'imageUrls': value.imageUrls,
-    'hint': value.hint,
-    'matchMode': value.matchMode,
-    'imageUrl': value.imageUrl,
-  };
+	if (value == null) return value;
+	return {
+		'imageUrls': value.imageUrls,
+		'hint': value.hint,
+		'matchMode': value.matchMode,
+		'imageUrl': value.imageUrl,
+	};
 }
-

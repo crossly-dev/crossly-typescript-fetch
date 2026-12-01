@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  GetCreatorItemTemplateResponseData,
-  GetCreatorItemTemplateResponseDataFromJSON,
-  GetCreatorItemTemplateResponseDataFromJSONTyped,
-  GetCreatorItemTemplateResponseDataToJSON,
-} from './GetCreatorItemTemplateResponseData.ts';
-
+import { GetCreatorItemTemplateResponseData, GetCreatorItemTemplateResponseDataFromJSON, GetCreatorItemTemplateResponseDataToJSON } from './GetCreatorItemTemplateResponseData.ts';
 export interface GetCreatorItemTemplateResponse {
-  data: GetCreatorItemTemplateResponseData;
+	data: GetCreatorItemTemplateResponseData;
 }
-
 export function GetCreatorItemTemplateResponseFromJSON(json: any): GetCreatorItemTemplateResponse {
-  return GetCreatorItemTemplateResponseFromJSONTyped(json, false);
+	return GetCreatorItemTemplateResponseFromJSONTyped(json, false);
 }
-
 export function GetCreatorItemTemplateResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetCreatorItemTemplateResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': GetCreatorItemTemplateResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': GetCreatorItemTemplateResponseDataFromJSON(json['data']),
+	};
 }
-
 export function GetCreatorItemTemplateResponseToJSON(value?: GetCreatorItemTemplateResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': GetCreatorItemTemplateResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': GetCreatorItemTemplateResponseDataToJSON(value.data),
+	};
 }
-

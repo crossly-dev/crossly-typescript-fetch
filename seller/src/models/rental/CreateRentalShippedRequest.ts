@@ -1,32 +1,18 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateRentalShippedRequest {
-  photos?: Array<string>;
+	photos?: Array<string>;
 }
-
 export function CreateRentalShippedRequestFromJSON(json: any): CreateRentalShippedRequest {
-  return CreateRentalShippedRequestFromJSONTyped(json, false);
+	return CreateRentalShippedRequestFromJSONTyped(json, false);
 }
-
 export function CreateRentalShippedRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateRentalShippedRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'photos': !exists(json, 'photos') ? undefined : json['photos'],
-  };
+	if (json == null) return json;
+	return {
+		'photos': json['photos'] ?? undefined,
+	};
 }
-
 export function CreateRentalShippedRequestToJSON(value?: CreateRentalShippedRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'photos': value.photos,
-  };
+	if (value == null) return value;
+	return {
+		'photos': value.photos,
+	};
 }
-

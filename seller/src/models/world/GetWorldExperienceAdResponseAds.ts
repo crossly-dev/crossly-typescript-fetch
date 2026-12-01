@@ -1,51 +1,31 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  GetWorldExperienceAdResponseAdsSlots,
-  GetWorldExperienceAdResponseAdsSlotsFromJSON,
-  GetWorldExperienceAdResponseAdsSlotsFromJSONTyped,
-  GetWorldExperienceAdResponseAdsSlotsToJSON,
-} from './GetWorldExperienceAdResponseAdsSlots.ts';
-
+import { GetWorldExperienceAdResponseAdsSlots, GetWorldExperienceAdResponseAdsSlotsFromJSON, GetWorldExperienceAdResponseAdsSlotsToJSON } from './GetWorldExperienceAdResponseAdsSlots.ts';
 export interface GetWorldExperienceAdResponseAds {
-  label: string;
-  eligible: boolean;
-  reason?: string | null;
-  refreshAfterMs: number;
-  slots: Array<GetWorldExperienceAdResponseAdsSlots>;
+	label: string;
+	eligible: boolean;
+	reason?: string | null;
+	refreshAfterMs: number;
+	slots: Array<GetWorldExperienceAdResponseAdsSlots>;
 }
-
 export function GetWorldExperienceAdResponseAdsFromJSON(json: any): GetWorldExperienceAdResponseAds {
-  return GetWorldExperienceAdResponseAdsFromJSONTyped(json, false);
+	return GetWorldExperienceAdResponseAdsFromJSONTyped(json, false);
 }
-
 export function GetWorldExperienceAdResponseAdsFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetWorldExperienceAdResponseAds {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'label': json['label'],
-    'eligible': json['eligible'],
-    'reason': !exists(json, 'reason') ? undefined : json['reason'],
-    'refreshAfterMs': json['refreshAfterMs'],
-    'slots': ((json['slots'] as Array<any>).map(GetWorldExperienceAdResponseAdsSlotsFromJSON)),
-  };
+	if (json == null) return json;
+	return {
+		'label': json['label'],
+		'eligible': json['eligible'],
+		'reason': json['reason'] ?? undefined,
+		'refreshAfterMs': json['refreshAfterMs'],
+		'slots': ((json['slots'] as Array<any>).map(GetWorldExperienceAdResponseAdsSlotsFromJSON)),
+	};
 }
-
 export function GetWorldExperienceAdResponseAdsToJSON(value?: GetWorldExperienceAdResponseAds | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'label': value.label,
-    'eligible': value.eligible,
-    'reason': value.reason,
-    'refreshAfterMs': value.refreshAfterMs,
-    'slots': ((value.slots as Array<any>).map(GetWorldExperienceAdResponseAdsSlotsToJSON)),
-  };
+	if (value == null) return value;
+	return {
+		'label': value.label,
+		'eligible': value.eligible,
+		'reason': value.reason,
+		'refreshAfterMs': value.refreshAfterMs,
+		'slots': ((value.slots as Array<any>).map(GetWorldExperienceAdResponseAdsSlotsToJSON)),
+	};
 }
-

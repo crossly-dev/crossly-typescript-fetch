@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  ListPayoutCompareItem,
-  ListPayoutCompareItemFromJSON,
-  ListPayoutCompareItemFromJSONTyped,
-  ListPayoutCompareItemToJSON,
-} from './ListPayoutCompareItem.ts';
-
+import { ListPayoutCompareItem, ListPayoutCompareItemFromJSON, ListPayoutCompareItemToJSON } from './ListPayoutCompareItem.ts';
 export interface GetPayoutEstimateResponse {
-  data: ListPayoutCompareItem;
+	data: ListPayoutCompareItem;
 }
-
 export function GetPayoutEstimateResponseFromJSON(json: any): GetPayoutEstimateResponse {
-  return GetPayoutEstimateResponseFromJSONTyped(json, false);
+	return GetPayoutEstimateResponseFromJSONTyped(json, false);
 }
-
 export function GetPayoutEstimateResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetPayoutEstimateResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': ListPayoutCompareItemFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': ListPayoutCompareItemFromJSON(json['data']),
+	};
 }
-
 export function GetPayoutEstimateResponseToJSON(value?: GetPayoutEstimateResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': ListPayoutCompareItemToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': ListPayoutCompareItemToJSON(value.data),
+	};
 }
-

@@ -1,44 +1,30 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface GetProductionPoReconcileResponseReconciliation {
-  estimateLandedCents?: number | null;
-  actualLandedCents?: number | null;
-  varianceCents?: number | null;
-  variancePct?: number | null;
-  overCollected?: boolean | null;
+	estimateLandedCents?: number | null;
+	actualLandedCents?: number | null;
+	varianceCents?: number | null;
+	variancePct?: number | null;
+	overCollected?: boolean | null;
 }
-
 export function GetProductionPoReconcileResponseReconciliationFromJSON(json: any): GetProductionPoReconcileResponseReconciliation {
-  return GetProductionPoReconcileResponseReconciliationFromJSONTyped(json, false);
+	return GetProductionPoReconcileResponseReconciliationFromJSONTyped(json, false);
 }
-
 export function GetProductionPoReconcileResponseReconciliationFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetProductionPoReconcileResponseReconciliation {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'estimateLandedCents': !exists(json, 'estimateLandedCents') ? undefined : json['estimateLandedCents'],
-    'actualLandedCents': !exists(json, 'actualLandedCents') ? undefined : json['actualLandedCents'],
-    'varianceCents': !exists(json, 'varianceCents') ? undefined : json['varianceCents'],
-    'variancePct': !exists(json, 'variancePct') ? undefined : json['variancePct'],
-    'overCollected': !exists(json, 'overCollected') ? undefined : json['overCollected'],
-  };
+	if (json == null) return json;
+	return {
+		'estimateLandedCents': json['estimateLandedCents'] ?? undefined,
+		'actualLandedCents': json['actualLandedCents'] ?? undefined,
+		'varianceCents': json['varianceCents'] ?? undefined,
+		'variancePct': json['variancePct'] ?? undefined,
+		'overCollected': json['overCollected'] ?? undefined,
+	};
 }
-
 export function GetProductionPoReconcileResponseReconciliationToJSON(value?: GetProductionPoReconcileResponseReconciliation | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'estimateLandedCents': value.estimateLandedCents,
-    'actualLandedCents': value.actualLandedCents,
-    'varianceCents': value.varianceCents,
-    'variancePct': value.variancePct,
-    'overCollected': value.overCollected,
-  };
+	if (value == null) return value;
+	return {
+		'estimateLandedCents': value.estimateLandedCents,
+		'actualLandedCents': value.actualLandedCents,
+		'varianceCents': value.varianceCents,
+		'variancePct': value.variancePct,
+		'overCollected': value.overCollected,
+	};
 }
-

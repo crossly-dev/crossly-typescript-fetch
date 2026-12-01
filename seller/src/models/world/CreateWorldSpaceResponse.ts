@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  CreateWorldSpaceResponseData,
-  CreateWorldSpaceResponseDataFromJSON,
-  CreateWorldSpaceResponseDataFromJSONTyped,
-  CreateWorldSpaceResponseDataToJSON,
-} from './CreateWorldSpaceResponseData.ts';
-
+import { CreateWorldSpaceResponseData, CreateWorldSpaceResponseDataFromJSON, CreateWorldSpaceResponseDataToJSON } from './CreateWorldSpaceResponseData.ts';
 export interface CreateWorldSpaceResponse {
-  data: CreateWorldSpaceResponseData;
+	data: CreateWorldSpaceResponseData;
 }
-
 export function CreateWorldSpaceResponseFromJSON(json: any): CreateWorldSpaceResponse {
-  return CreateWorldSpaceResponseFromJSONTyped(json, false);
+	return CreateWorldSpaceResponseFromJSONTyped(json, false);
 }
-
 export function CreateWorldSpaceResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateWorldSpaceResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': CreateWorldSpaceResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': CreateWorldSpaceResponseDataFromJSON(json['data']),
+	};
 }
-
 export function CreateWorldSpaceResponseToJSON(value?: CreateWorldSpaceResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': CreateWorldSpaceResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': CreateWorldSpaceResponseDataToJSON(value.data),
+	};
 }
-

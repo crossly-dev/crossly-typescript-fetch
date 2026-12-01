@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  CreateStorefrontSiteResolveResponseData,
-  CreateStorefrontSiteResolveResponseDataFromJSON,
-  CreateStorefrontSiteResolveResponseDataFromJSONTyped,
-  CreateStorefrontSiteResolveResponseDataToJSON,
-} from './CreateStorefrontSiteResolveResponseData.ts';
-
+import { CreateStorefrontSiteResolveResponseData, CreateStorefrontSiteResolveResponseDataFromJSON, CreateStorefrontSiteResolveResponseDataToJSON } from './CreateStorefrontSiteResolveResponseData.ts';
 export interface CreateStorefrontSiteResolveResponse {
-  data: CreateStorefrontSiteResolveResponseData;
+	data: CreateStorefrontSiteResolveResponseData;
 }
-
 export function CreateStorefrontSiteResolveResponseFromJSON(json: any): CreateStorefrontSiteResolveResponse {
-  return CreateStorefrontSiteResolveResponseFromJSONTyped(json, false);
+	return CreateStorefrontSiteResolveResponseFromJSONTyped(json, false);
 }
-
 export function CreateStorefrontSiteResolveResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateStorefrontSiteResolveResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': CreateStorefrontSiteResolveResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': CreateStorefrontSiteResolveResponseDataFromJSON(json['data']),
+	};
 }
-
 export function CreateStorefrontSiteResolveResponseToJSON(value?: CreateStorefrontSiteResolveResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': CreateStorefrontSiteResolveResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': CreateStorefrontSiteResolveResponseDataToJSON(value.data),
+	};
 }
-

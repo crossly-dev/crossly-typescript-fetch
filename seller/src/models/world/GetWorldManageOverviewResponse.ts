@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  GetWorldManageOverviewResponseData,
-  GetWorldManageOverviewResponseDataFromJSON,
-  GetWorldManageOverviewResponseDataFromJSONTyped,
-  GetWorldManageOverviewResponseDataToJSON,
-} from './GetWorldManageOverviewResponseData.ts';
-
+import { GetWorldManageOverviewResponseData, GetWorldManageOverviewResponseDataFromJSON, GetWorldManageOverviewResponseDataToJSON } from './GetWorldManageOverviewResponseData.ts';
 export interface GetWorldManageOverviewResponse {
-  data: GetWorldManageOverviewResponseData;
+	data: GetWorldManageOverviewResponseData;
 }
-
 export function GetWorldManageOverviewResponseFromJSON(json: any): GetWorldManageOverviewResponse {
-  return GetWorldManageOverviewResponseFromJSONTyped(json, false);
+	return GetWorldManageOverviewResponseFromJSONTyped(json, false);
 }
-
 export function GetWorldManageOverviewResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetWorldManageOverviewResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': GetWorldManageOverviewResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': GetWorldManageOverviewResponseDataFromJSON(json['data']),
+	};
 }
-
 export function GetWorldManageOverviewResponseToJSON(value?: GetWorldManageOverviewResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': GetWorldManageOverviewResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': GetWorldManageOverviewResponseDataToJSON(value.data),
+	};
 }
-

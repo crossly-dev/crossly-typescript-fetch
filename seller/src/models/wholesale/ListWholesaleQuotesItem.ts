@@ -1,102 +1,79 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  ListWholesaleQuotesItemItems,
-  ListWholesaleQuotesItemItemsFromJSON,
-  ListWholesaleQuotesItemItemsFromJSONTyped,
-  ListWholesaleQuotesItemItemsToJSON,
-} from './ListWholesaleQuotesItemItems.ts';
-
+import { ListWholesaleQuotesItemItems, ListWholesaleQuotesItemItemsFromJSON, ListWholesaleQuotesItemItemsToJSON } from './ListWholesaleQuotesItemItems.ts';
 export interface ListWholesaleQuotesItem {
-  id: string;
-  status: ListWholesaleQuotesItemStatusEnum;
-  buyerUserId: string;
-  buyerName?: string | null;
-  sellerUserId: string;
-  sellerName?: string | null;
-  storefrontId?: string | null;
-  catalogId?: string | null;
-  buyerNote?: string | null;
-  sellerNote?: string | null;
-  declineReason?: string | null;
-  poReference?: string | null;
-  answeredAt?: string | null;
-  expiresAt?: string | null;
-  acceptedAt?: string | null;
-  createdAt: string;
-  /**
-   * Sum of quoted price × quantity over quoted items; null before an answer.
-   */
-  quotedTotalCents?: number | null;
-  items: Array<ListWholesaleQuotesItemItems>;
+	id: string;
+	status: ListWholesaleQuotesItemStatusEnum;
+	buyerUserId: string;
+	buyerName?: string | null;
+	sellerUserId: string;
+	sellerName?: string | null;
+	storefrontId?: string | null;
+	catalogId?: string | null;
+	buyerNote?: string | null;
+	sellerNote?: string | null;
+	declineReason?: string | null;
+	poReference?: string | null;
+	answeredAt?: string | null;
+	expiresAt?: string | null;
+	acceptedAt?: string | null;
+	createdAt: string;
+	/** Sum of quoted price × quantity over quoted items; null before an answer. */
+	quotedTotalCents?: number | null;
+	items: Array<ListWholesaleQuotesItemItems>;
 }
-
 export enum ListWholesaleQuotesItemStatusEnum {
-  Expired = 'expired',
-  Accepted = 'accepted',
-  Declined = 'declined',
-  Requested = 'requested',
-  Withdrawn = 'withdrawn',
-  Answered = 'answered'
+	Expired = 'expired',
+	Accepted = 'accepted',
+	Declined = 'declined',
+	Requested = 'requested',
+	Withdrawn = 'withdrawn',
+	Answered = 'answered'
 }
-
 export function ListWholesaleQuotesItemFromJSON(json: any): ListWholesaleQuotesItem {
-  return ListWholesaleQuotesItemFromJSONTyped(json, false);
+	return ListWholesaleQuotesItemFromJSONTyped(json, false);
 }
-
 export function ListWholesaleQuotesItemFromJSONTyped(json: any, ignoreDiscriminator: boolean): ListWholesaleQuotesItem {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'id': json['id'],
-    'status': json['status'],
-    'buyerUserId': json['buyerUserId'],
-    'buyerName': !exists(json, 'buyerName') ? undefined : json['buyerName'],
-    'sellerUserId': json['sellerUserId'],
-    'sellerName': !exists(json, 'sellerName') ? undefined : json['sellerName'],
-    'storefrontId': !exists(json, 'storefrontId') ? undefined : json['storefrontId'],
-    'catalogId': !exists(json, 'catalogId') ? undefined : json['catalogId'],
-    'buyerNote': !exists(json, 'buyerNote') ? undefined : json['buyerNote'],
-    'sellerNote': !exists(json, 'sellerNote') ? undefined : json['sellerNote'],
-    'declineReason': !exists(json, 'declineReason') ? undefined : json['declineReason'],
-    'poReference': !exists(json, 'poReference') ? undefined : json['poReference'],
-    'answeredAt': !exists(json, 'answeredAt') ? undefined : json['answeredAt'],
-    'expiresAt': !exists(json, 'expiresAt') ? undefined : json['expiresAt'],
-    'acceptedAt': !exists(json, 'acceptedAt') ? undefined : json['acceptedAt'],
-    'createdAt': json['createdAt'],
-    'quotedTotalCents': !exists(json, 'quotedTotalCents') ? undefined : json['quotedTotalCents'],
-    'items': ((json['items'] as Array<any>).map(ListWholesaleQuotesItemItemsFromJSON)),
-  };
+	if (json == null) return json;
+	return {
+		'id': json['id'],
+		'status': json['status'],
+		'buyerUserId': json['buyerUserId'],
+		'buyerName': json['buyerName'] ?? undefined,
+		'sellerUserId': json['sellerUserId'],
+		'sellerName': json['sellerName'] ?? undefined,
+		'storefrontId': json['storefrontId'] ?? undefined,
+		'catalogId': json['catalogId'] ?? undefined,
+		'buyerNote': json['buyerNote'] ?? undefined,
+		'sellerNote': json['sellerNote'] ?? undefined,
+		'declineReason': json['declineReason'] ?? undefined,
+		'poReference': json['poReference'] ?? undefined,
+		'answeredAt': json['answeredAt'] ?? undefined,
+		'expiresAt': json['expiresAt'] ?? undefined,
+		'acceptedAt': json['acceptedAt'] ?? undefined,
+		'createdAt': json['createdAt'],
+		'quotedTotalCents': json['quotedTotalCents'] ?? undefined,
+		'items': ((json['items'] as Array<any>).map(ListWholesaleQuotesItemItemsFromJSON)),
+	};
 }
-
 export function ListWholesaleQuotesItemToJSON(value?: ListWholesaleQuotesItem | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'id': value.id,
-    'status': value.status,
-    'buyerUserId': value.buyerUserId,
-    'buyerName': value.buyerName,
-    'sellerUserId': value.sellerUserId,
-    'sellerName': value.sellerName,
-    'storefrontId': value.storefrontId,
-    'catalogId': value.catalogId,
-    'buyerNote': value.buyerNote,
-    'sellerNote': value.sellerNote,
-    'declineReason': value.declineReason,
-    'poReference': value.poReference,
-    'answeredAt': value.answeredAt,
-    'expiresAt': value.expiresAt,
-    'acceptedAt': value.acceptedAt,
-    'createdAt': value.createdAt,
-    'quotedTotalCents': value.quotedTotalCents,
-    'items': ((value.items as Array<any>).map(ListWholesaleQuotesItemItemsToJSON)),
-  };
+	if (value == null) return value;
+	return {
+		'id': value.id,
+		'status': value.status,
+		'buyerUserId': value.buyerUserId,
+		'buyerName': value.buyerName,
+		'sellerUserId': value.sellerUserId,
+		'sellerName': value.sellerName,
+		'storefrontId': value.storefrontId,
+		'catalogId': value.catalogId,
+		'buyerNote': value.buyerNote,
+		'sellerNote': value.sellerNote,
+		'declineReason': value.declineReason,
+		'poReference': value.poReference,
+		'answeredAt': value.answeredAt,
+		'expiresAt': value.expiresAt,
+		'acceptedAt': value.acceptedAt,
+		'createdAt': value.createdAt,
+		'quotedTotalCents': value.quotedTotalCents,
+		'items': ((value.items as Array<any>).map(ListWholesaleQuotesItemItemsToJSON)),
+	};
 }
-

@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  GetBuyerCheckoutUsdcResponseData,
-  GetBuyerCheckoutUsdcResponseDataFromJSON,
-  GetBuyerCheckoutUsdcResponseDataFromJSONTyped,
-  GetBuyerCheckoutUsdcResponseDataToJSON,
-} from './GetBuyerCheckoutUsdcResponseData.ts';
-
+import { GetBuyerCheckoutUsdcResponseData, GetBuyerCheckoutUsdcResponseDataFromJSON, GetBuyerCheckoutUsdcResponseDataToJSON } from './GetBuyerCheckoutUsdcResponseData.ts';
 export interface GetBuyerCheckoutUsdcResponse {
-  data: GetBuyerCheckoutUsdcResponseData;
+	data: GetBuyerCheckoutUsdcResponseData;
 }
-
 export function GetBuyerCheckoutUsdcResponseFromJSON(json: any): GetBuyerCheckoutUsdcResponse {
-  return GetBuyerCheckoutUsdcResponseFromJSONTyped(json, false);
+	return GetBuyerCheckoutUsdcResponseFromJSONTyped(json, false);
 }
-
 export function GetBuyerCheckoutUsdcResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetBuyerCheckoutUsdcResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': GetBuyerCheckoutUsdcResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': GetBuyerCheckoutUsdcResponseDataFromJSON(json['data']),
+	};
 }
-
 export function GetBuyerCheckoutUsdcResponseToJSON(value?: GetBuyerCheckoutUsdcResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': GetBuyerCheckoutUsdcResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': GetBuyerCheckoutUsdcResponseDataToJSON(value.data),
+	};
 }
-

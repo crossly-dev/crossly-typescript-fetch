@@ -1,35 +1,21 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateWorldJobAppraisalAnswerRequest {
-  valueCents: number;
-  note?: string | null;
+	valueCents: number;
+	note?: string | null;
 }
-
 export function CreateWorldJobAppraisalAnswerRequestFromJSON(json: any): CreateWorldJobAppraisalAnswerRequest {
-  return CreateWorldJobAppraisalAnswerRequestFromJSONTyped(json, false);
+	return CreateWorldJobAppraisalAnswerRequestFromJSONTyped(json, false);
 }
-
 export function CreateWorldJobAppraisalAnswerRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateWorldJobAppraisalAnswerRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'valueCents': json['valueCents'],
-    'note': !exists(json, 'note') ? undefined : json['note'],
-  };
+	if (json == null) return json;
+	return {
+		'valueCents': json['valueCents'],
+		'note': json['note'] ?? undefined,
+	};
 }
-
 export function CreateWorldJobAppraisalAnswerRequestToJSON(value?: CreateWorldJobAppraisalAnswerRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'valueCents': value.valueCents,
-    'note': value.note,
-  };
+	if (value == null) return value;
+	return {
+		'valueCents': value.valueCents,
+		'note': value.note,
+	};
 }
-

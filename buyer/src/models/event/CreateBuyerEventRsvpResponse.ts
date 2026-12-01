@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  CreateBuyerEventRsvpResponseData,
-  CreateBuyerEventRsvpResponseDataFromJSON,
-  CreateBuyerEventRsvpResponseDataFromJSONTyped,
-  CreateBuyerEventRsvpResponseDataToJSON,
-} from './CreateBuyerEventRsvpResponseData.ts';
-
+import { CreateBuyerEventRsvpResponseData, CreateBuyerEventRsvpResponseDataFromJSON, CreateBuyerEventRsvpResponseDataToJSON } from './CreateBuyerEventRsvpResponseData.ts';
 export interface CreateBuyerEventRsvpResponse {
-  data: CreateBuyerEventRsvpResponseData;
+	data: CreateBuyerEventRsvpResponseData;
 }
-
 export function CreateBuyerEventRsvpResponseFromJSON(json: any): CreateBuyerEventRsvpResponse {
-  return CreateBuyerEventRsvpResponseFromJSONTyped(json, false);
+	return CreateBuyerEventRsvpResponseFromJSONTyped(json, false);
 }
-
 export function CreateBuyerEventRsvpResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateBuyerEventRsvpResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': CreateBuyerEventRsvpResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': CreateBuyerEventRsvpResponseDataFromJSON(json['data']),
+	};
 }
-
 export function CreateBuyerEventRsvpResponseToJSON(value?: CreateBuyerEventRsvpResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': CreateBuyerEventRsvpResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': CreateBuyerEventRsvpResponseDataToJSON(value.data),
+	};
 }
-

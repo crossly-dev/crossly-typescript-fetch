@@ -1,32 +1,18 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateInboxOfferResponse {
-  jobId: string;
+	jobId: string;
 }
-
 export function CreateInboxOfferResponseFromJSON(json: any): CreateInboxOfferResponse {
-  return CreateInboxOfferResponseFromJSONTyped(json, false);
+	return CreateInboxOfferResponseFromJSONTyped(json, false);
 }
-
 export function CreateInboxOfferResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateInboxOfferResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'jobId': json['jobId'],
-  };
+	if (json == null) return json;
+	return {
+		'jobId': json['jobId'],
+	};
 }
-
 export function CreateInboxOfferResponseToJSON(value?: CreateInboxOfferResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'jobId': value.jobId,
-  };
+	if (value == null) return value;
+	return {
+		'jobId': value.jobId,
+	};
 }
-

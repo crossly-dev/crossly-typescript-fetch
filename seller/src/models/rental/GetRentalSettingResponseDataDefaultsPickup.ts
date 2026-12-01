@@ -1,38 +1,24 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface GetRentalSettingResponseDataDefaultsPickup {
-  enabled: boolean;
-  address?: string | null;
-  windows?: string | null;
+	enabled: boolean;
+	address?: string | null;
+	windows?: string | null;
 }
-
 export function GetRentalSettingResponseDataDefaultsPickupFromJSON(json: any): GetRentalSettingResponseDataDefaultsPickup {
-  return GetRentalSettingResponseDataDefaultsPickupFromJSONTyped(json, false);
+	return GetRentalSettingResponseDataDefaultsPickupFromJSONTyped(json, false);
 }
-
 export function GetRentalSettingResponseDataDefaultsPickupFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetRentalSettingResponseDataDefaultsPickup {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'enabled': json['enabled'],
-    'address': !exists(json, 'address') ? undefined : json['address'],
-    'windows': !exists(json, 'windows') ? undefined : json['windows'],
-  };
+	if (json == null) return json;
+	return {
+		'enabled': json['enabled'],
+		'address': json['address'] ?? undefined,
+		'windows': json['windows'] ?? undefined,
+	};
 }
-
 export function GetRentalSettingResponseDataDefaultsPickupToJSON(value?: GetRentalSettingResponseDataDefaultsPickup | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'enabled': value.enabled,
-    'address': value.address,
-    'windows': value.windows,
-  };
+	if (value == null) return value;
+	return {
+		'enabled': value.enabled,
+		'address': value.address,
+		'windows': value.windows,
+	};
 }
-

@@ -1,73 +1,58 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface ListProfileMilestonesItem {
-  key: ListProfileMilestonesItemKeyEnum;
-  achievedAt: string;
-  verified: boolean;
-  hidden?: boolean | null;
+	key: ListProfileMilestonesItemKeyEnum;
+	achievedAt: string;
+	verified: boolean;
+	hidden?: boolean | null;
 }
-
 export enum ListProfileMilestonesItemKeyEnum {
-  FirstSale = 'first_sale',
-  Gmv10k = 'gmv_10k',
-  Gmv50k = 'gmv_50k',
-  Gmv100k = 'gmv_100k',
-  Gmv250k = 'gmv_250k',
-  Gmv500k = 'gmv_500k',
-  Gmv1m = 'gmv_1m',
-  Gmv5m = 'gmv_5m',
-  Items100 = 'items_100',
-  Items1k = 'items_1k',
-  Items10k = 'items_10k',
-  Items100k = 'items_100k',
-  Platforms3 = 'platforms_3',
-  Platforms5 = 'platforms_5',
-  Platforms10 = 'platforms_10',
-  Streak12w = 'streak_12w',
-  Streak52w = 'streak_52w',
-  Years1 = 'years_1',
-  Years3 = 'years_3',
-  Years5 = 'years_5',
-  BestSale1k = 'best_sale_1k',
-  BestSale10k = 'best_sale_10k',
-  Countries10 = 'countries_10',
-  Countries25 = 'countries_25',
-  RepeatBuyers100 = 'repeat_buyers_100',
-  Vault10 = 'vault_10',
-  Vault100 = 'vault_100',
-  Graded100 = 'graded_100',
-  Wholesale10k = 'wholesale_10k'
+	FirstSale = 'first_sale',
+	Gmv10k = 'gmv_10k',
+	Gmv50k = 'gmv_50k',
+	Gmv100k = 'gmv_100k',
+	Gmv250k = 'gmv_250k',
+	Gmv500k = 'gmv_500k',
+	Gmv1m = 'gmv_1m',
+	Gmv5m = 'gmv_5m',
+	Items100 = 'items_100',
+	Items1k = 'items_1k',
+	Items10k = 'items_10k',
+	Items100k = 'items_100k',
+	Platforms3 = 'platforms_3',
+	Platforms5 = 'platforms_5',
+	Platforms10 = 'platforms_10',
+	Streak12w = 'streak_12w',
+	Streak52w = 'streak_52w',
+	Years1 = 'years_1',
+	Years3 = 'years_3',
+	Years5 = 'years_5',
+	BestSale1k = 'best_sale_1k',
+	BestSale10k = 'best_sale_10k',
+	Countries10 = 'countries_10',
+	Countries25 = 'countries_25',
+	RepeatBuyers100 = 'repeat_buyers_100',
+	Vault10 = 'vault_10',
+	Vault100 = 'vault_100',
+	Graded100 = 'graded_100',
+	Wholesale10k = 'wholesale_10k'
 }
-
 export function ListProfileMilestonesItemFromJSON(json: any): ListProfileMilestonesItem {
-  return ListProfileMilestonesItemFromJSONTyped(json, false);
+	return ListProfileMilestonesItemFromJSONTyped(json, false);
 }
-
 export function ListProfileMilestonesItemFromJSONTyped(json: any, ignoreDiscriminator: boolean): ListProfileMilestonesItem {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'key': json['key'],
-    'achievedAt': json['achievedAt'],
-    'verified': json['verified'],
-    'hidden': !exists(json, 'hidden') ? undefined : json['hidden'],
-  };
+	if (json == null) return json;
+	return {
+		'key': json['key'],
+		'achievedAt': json['achievedAt'],
+		'verified': json['verified'],
+		'hidden': json['hidden'] ?? undefined,
+	};
 }
-
 export function ListProfileMilestonesItemToJSON(value?: ListProfileMilestonesItem | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'key': value.key,
-    'achievedAt': value.achievedAt,
-    'verified': value.verified,
-    'hidden': value.hidden,
-  };
+	if (value == null) return value;
+	return {
+		'key': value.key,
+		'achievedAt': value.achievedAt,
+		'verified': value.verified,
+		'hidden': value.hidden,
+	};
 }
-

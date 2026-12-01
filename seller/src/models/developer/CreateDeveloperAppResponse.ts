@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  CreateDeveloperAppResponseData,
-  CreateDeveloperAppResponseDataFromJSON,
-  CreateDeveloperAppResponseDataFromJSONTyped,
-  CreateDeveloperAppResponseDataToJSON,
-} from './CreateDeveloperAppResponseData.ts';
-
+import { CreateDeveloperAppResponseData, CreateDeveloperAppResponseDataFromJSON, CreateDeveloperAppResponseDataToJSON } from './CreateDeveloperAppResponseData.ts';
 export interface CreateDeveloperAppResponse {
-  data: CreateDeveloperAppResponseData;
+	data: CreateDeveloperAppResponseData;
 }
-
 export function CreateDeveloperAppResponseFromJSON(json: any): CreateDeveloperAppResponse {
-  return CreateDeveloperAppResponseFromJSONTyped(json, false);
+	return CreateDeveloperAppResponseFromJSONTyped(json, false);
 }
-
 export function CreateDeveloperAppResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateDeveloperAppResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': CreateDeveloperAppResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': CreateDeveloperAppResponseDataFromJSON(json['data']),
+	};
 }
-
 export function CreateDeveloperAppResponseToJSON(value?: CreateDeveloperAppResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': CreateDeveloperAppResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': CreateDeveloperAppResponseDataToJSON(value.data),
+	};
 }
-

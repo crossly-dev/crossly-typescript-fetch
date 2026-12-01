@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  GetWholesaleDropResponseData,
-  GetWholesaleDropResponseDataFromJSON,
-  GetWholesaleDropResponseDataFromJSONTyped,
-  GetWholesaleDropResponseDataToJSON,
-} from './GetWholesaleDropResponseData.ts';
-
+import { GetWholesaleDropResponseData, GetWholesaleDropResponseDataFromJSON, GetWholesaleDropResponseDataToJSON } from './GetWholesaleDropResponseData.ts';
 export interface GetWholesaleDropResponse {
-  data: GetWholesaleDropResponseData;
+	data: GetWholesaleDropResponseData;
 }
-
 export function GetWholesaleDropResponseFromJSON(json: any): GetWholesaleDropResponse {
-  return GetWholesaleDropResponseFromJSONTyped(json, false);
+	return GetWholesaleDropResponseFromJSONTyped(json, false);
 }
-
 export function GetWholesaleDropResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetWholesaleDropResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': GetWholesaleDropResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': GetWholesaleDropResponseDataFromJSON(json['data']),
+	};
 }
-
 export function GetWholesaleDropResponseToJSON(value?: GetWholesaleDropResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': GetWholesaleDropResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': GetWholesaleDropResponseDataToJSON(value.data),
+	};
 }
-

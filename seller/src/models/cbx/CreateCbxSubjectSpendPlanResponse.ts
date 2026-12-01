@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  CreateCbxSubjectSpendPlanResponseData,
-  CreateCbxSubjectSpendPlanResponseDataFromJSON,
-  CreateCbxSubjectSpendPlanResponseDataFromJSONTyped,
-  CreateCbxSubjectSpendPlanResponseDataToJSON,
-} from './CreateCbxSubjectSpendPlanResponseData.ts';
-
+import { CreateCbxSubjectSpendPlanResponseData, CreateCbxSubjectSpendPlanResponseDataFromJSON, CreateCbxSubjectSpendPlanResponseDataToJSON } from './CreateCbxSubjectSpendPlanResponseData.ts';
 export interface CreateCbxSubjectSpendPlanResponse {
-  data: CreateCbxSubjectSpendPlanResponseData;
+	data: CreateCbxSubjectSpendPlanResponseData;
 }
-
 export function CreateCbxSubjectSpendPlanResponseFromJSON(json: any): CreateCbxSubjectSpendPlanResponse {
-  return CreateCbxSubjectSpendPlanResponseFromJSONTyped(json, false);
+	return CreateCbxSubjectSpendPlanResponseFromJSONTyped(json, false);
 }
-
 export function CreateCbxSubjectSpendPlanResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateCbxSubjectSpendPlanResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': CreateCbxSubjectSpendPlanResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': CreateCbxSubjectSpendPlanResponseDataFromJSON(json['data']),
+	};
 }
-
 export function CreateCbxSubjectSpendPlanResponseToJSON(value?: CreateCbxSubjectSpendPlanResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': CreateCbxSubjectSpendPlanResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': CreateCbxSubjectSpendPlanResponseDataToJSON(value.data),
+	};
 }
-

@@ -1,35 +1,21 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface GetWorldGameMineAssetsUsedResponseDataVersions {
-  place: string;
-  version: string;
+	place: string;
+	version: string;
 }
-
 export function GetWorldGameMineAssetsUsedResponseDataVersionsFromJSON(json: any): GetWorldGameMineAssetsUsedResponseDataVersions {
-  return GetWorldGameMineAssetsUsedResponseDataVersionsFromJSONTyped(json, false);
+	return GetWorldGameMineAssetsUsedResponseDataVersionsFromJSONTyped(json, false);
 }
-
 export function GetWorldGameMineAssetsUsedResponseDataVersionsFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetWorldGameMineAssetsUsedResponseDataVersions {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'place': json['place'],
-    'version': json['version'],
-  };
+	if (json == null) return json;
+	return {
+		'place': json['place'],
+		'version': json['version'],
+	};
 }
-
 export function GetWorldGameMineAssetsUsedResponseDataVersionsToJSON(value?: GetWorldGameMineAssetsUsedResponseDataVersions | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'place': value.place,
-    'version': value.version,
-  };
+	if (value == null) return value;
+	return {
+		'place': value.place,
+		'version': value.version,
+	};
 }
-

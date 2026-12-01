@@ -1,32 +1,18 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface UpdateWorldPropertyRentingRequest {
-  autopay: boolean;
+	autopay: boolean;
 }
-
 export function UpdateWorldPropertyRentingRequestFromJSON(json: any): UpdateWorldPropertyRentingRequest {
-  return UpdateWorldPropertyRentingRequestFromJSONTyped(json, false);
+	return UpdateWorldPropertyRentingRequestFromJSONTyped(json, false);
 }
-
 export function UpdateWorldPropertyRentingRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpdateWorldPropertyRentingRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'autopay': json['autopay'],
-  };
+	if (json == null) return json;
+	return {
+		'autopay': json['autopay'],
+	};
 }
-
 export function UpdateWorldPropertyRentingRequestToJSON(value?: UpdateWorldPropertyRentingRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'autopay': value.autopay,
-  };
+	if (value == null) return value;
+	return {
+		'autopay': value.autopay,
+	};
 }
-

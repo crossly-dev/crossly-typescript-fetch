@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  GetDiscountHolderResponseData,
-  GetDiscountHolderResponseDataFromJSON,
-  GetDiscountHolderResponseDataFromJSONTyped,
-  GetDiscountHolderResponseDataToJSON,
-} from './GetDiscountHolderResponseData.ts';
-
+import { GetDiscountHolderResponseData, GetDiscountHolderResponseDataFromJSON, GetDiscountHolderResponseDataToJSON } from './GetDiscountHolderResponseData.ts';
 export interface GetDiscountHolderResponse {
-  data: GetDiscountHolderResponseData;
+	data: GetDiscountHolderResponseData;
 }
-
 export function GetDiscountHolderResponseFromJSON(json: any): GetDiscountHolderResponse {
-  return GetDiscountHolderResponseFromJSONTyped(json, false);
+	return GetDiscountHolderResponseFromJSONTyped(json, false);
 }
-
 export function GetDiscountHolderResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetDiscountHolderResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': GetDiscountHolderResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': GetDiscountHolderResponseDataFromJSON(json['data']),
+	};
 }
-
 export function GetDiscountHolderResponseToJSON(value?: GetDiscountHolderResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': GetDiscountHolderResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': GetDiscountHolderResponseDataToJSON(value.data),
+	};
 }
-

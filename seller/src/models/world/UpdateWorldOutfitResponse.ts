@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  ListWorldOutfitsItem,
-  ListWorldOutfitsItemFromJSON,
-  ListWorldOutfitsItemFromJSONTyped,
-  ListWorldOutfitsItemToJSON,
-} from './ListWorldOutfitsItem.ts';
-
+import { ListWorldOutfitsItem, ListWorldOutfitsItemFromJSON, ListWorldOutfitsItemToJSON } from './ListWorldOutfitsItem.ts';
 export interface UpdateWorldOutfitResponse {
-  data: ListWorldOutfitsItem;
+	data: ListWorldOutfitsItem;
 }
-
 export function UpdateWorldOutfitResponseFromJSON(json: any): UpdateWorldOutfitResponse {
-  return UpdateWorldOutfitResponseFromJSONTyped(json, false);
+	return UpdateWorldOutfitResponseFromJSONTyped(json, false);
 }
-
 export function UpdateWorldOutfitResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpdateWorldOutfitResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': ListWorldOutfitsItemFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': ListWorldOutfitsItemFromJSON(json['data']),
+	};
 }
-
 export function UpdateWorldOutfitResponseToJSON(value?: UpdateWorldOutfitResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': ListWorldOutfitsItemToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': ListWorldOutfitsItemToJSON(value.data),
+	};
 }
-

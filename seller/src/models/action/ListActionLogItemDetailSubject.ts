@@ -1,47 +1,33 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface ListActionLogItemDetailSubject {
-  title: string;
-  thumbUrl?: string | null;
-  listingId?: string | null;
-  inventoryItemId?: string | null;
-  orderId?: string | null;
-  saleId?: string | null;
+	title: string;
+	thumbUrl?: string | null;
+	listingId?: string | null;
+	inventoryItemId?: string | null;
+	orderId?: string | null;
+	saleId?: string | null;
 }
-
 export function ListActionLogItemDetailSubjectFromJSON(json: any): ListActionLogItemDetailSubject {
-  return ListActionLogItemDetailSubjectFromJSONTyped(json, false);
+	return ListActionLogItemDetailSubjectFromJSONTyped(json, false);
 }
-
 export function ListActionLogItemDetailSubjectFromJSONTyped(json: any, ignoreDiscriminator: boolean): ListActionLogItemDetailSubject {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'title': json['title'],
-    'thumbUrl': !exists(json, 'thumbUrl') ? undefined : json['thumbUrl'],
-    'listingId': !exists(json, 'listingId') ? undefined : json['listingId'],
-    'inventoryItemId': !exists(json, 'inventoryItemId') ? undefined : json['inventoryItemId'],
-    'orderId': !exists(json, 'orderId') ? undefined : json['orderId'],
-    'saleId': !exists(json, 'saleId') ? undefined : json['saleId'],
-  };
+	if (json == null) return json;
+	return {
+		'title': json['title'],
+		'thumbUrl': json['thumbUrl'] ?? undefined,
+		'listingId': json['listingId'] ?? undefined,
+		'inventoryItemId': json['inventoryItemId'] ?? undefined,
+		'orderId': json['orderId'] ?? undefined,
+		'saleId': json['saleId'] ?? undefined,
+	};
 }
-
 export function ListActionLogItemDetailSubjectToJSON(value?: ListActionLogItemDetailSubject | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'title': value.title,
-    'thumbUrl': value.thumbUrl,
-    'listingId': value.listingId,
-    'inventoryItemId': value.inventoryItemId,
-    'orderId': value.orderId,
-    'saleId': value.saleId,
-  };
+	if (value == null) return value;
+	return {
+		'title': value.title,
+		'thumbUrl': value.thumbUrl,
+		'listingId': value.listingId,
+		'inventoryItemId': value.inventoryItemId,
+		'orderId': value.orderId,
+		'saleId': value.saleId,
+	};
 }
-

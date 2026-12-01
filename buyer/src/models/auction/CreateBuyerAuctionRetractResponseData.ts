@@ -1,32 +1,18 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateBuyerAuctionRetractResponseData {
-  retracted: number;
+	retracted: number;
 }
-
 export function CreateBuyerAuctionRetractResponseDataFromJSON(json: any): CreateBuyerAuctionRetractResponseData {
-  return CreateBuyerAuctionRetractResponseDataFromJSONTyped(json, false);
+	return CreateBuyerAuctionRetractResponseDataFromJSONTyped(json, false);
 }
-
 export function CreateBuyerAuctionRetractResponseDataFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateBuyerAuctionRetractResponseData {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'retracted': json['retracted'],
-  };
+	if (json == null) return json;
+	return {
+		'retracted': json['retracted'],
+	};
 }
-
 export function CreateBuyerAuctionRetractResponseDataToJSON(value?: CreateBuyerAuctionRetractResponseData | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'retracted': value.retracted,
-  };
+	if (value == null) return value;
+	return {
+		'retracted': value.retracted,
+	};
 }
-

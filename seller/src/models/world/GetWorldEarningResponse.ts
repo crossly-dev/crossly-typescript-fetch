@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  GetWorldEarningResponseData,
-  GetWorldEarningResponseDataFromJSON,
-  GetWorldEarningResponseDataFromJSONTyped,
-  GetWorldEarningResponseDataToJSON,
-} from './GetWorldEarningResponseData.ts';
-
+import { GetWorldEarningResponseData, GetWorldEarningResponseDataFromJSON, GetWorldEarningResponseDataToJSON } from './GetWorldEarningResponseData.ts';
 export interface GetWorldEarningResponse {
-  data: GetWorldEarningResponseData;
+	data: GetWorldEarningResponseData;
 }
-
 export function GetWorldEarningResponseFromJSON(json: any): GetWorldEarningResponse {
-  return GetWorldEarningResponseFromJSONTyped(json, false);
+	return GetWorldEarningResponseFromJSONTyped(json, false);
 }
-
 export function GetWorldEarningResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetWorldEarningResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': GetWorldEarningResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': GetWorldEarningResponseDataFromJSON(json['data']),
+	};
 }
-
 export function GetWorldEarningResponseToJSON(value?: GetWorldEarningResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': GetWorldEarningResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': GetWorldEarningResponseDataToJSON(value.data),
+	};
 }
-

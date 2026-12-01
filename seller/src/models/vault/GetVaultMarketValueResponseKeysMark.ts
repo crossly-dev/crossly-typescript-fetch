@@ -1,48 +1,33 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface GetVaultMarketValueResponseKeysMark {
-  cents?: number | null;
-  quality: GetVaultMarketValueResponseKeysMarkQualityEnum;
-  confidenceBps?: number | null;
-  asOf?: string | null;
+	cents?: number | null;
+	quality: GetVaultMarketValueResponseKeysMarkQualityEnum;
+	confidenceBps?: number | null;
+	asOf?: string | null;
 }
-
 export enum GetVaultMarketValueResponseKeysMarkQualityEnum {
-  None = 'none',
-  C = 'C',
-  A = 'A',
-  B = 'B'
+	None = 'none',
+	C = 'C',
+	A = 'A',
+	B = 'B'
 }
-
 export function GetVaultMarketValueResponseKeysMarkFromJSON(json: any): GetVaultMarketValueResponseKeysMark {
-  return GetVaultMarketValueResponseKeysMarkFromJSONTyped(json, false);
+	return GetVaultMarketValueResponseKeysMarkFromJSONTyped(json, false);
 }
-
 export function GetVaultMarketValueResponseKeysMarkFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetVaultMarketValueResponseKeysMark {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'cents': !exists(json, 'cents') ? undefined : json['cents'],
-    'quality': json['quality'],
-    'confidenceBps': !exists(json, 'confidenceBps') ? undefined : json['confidenceBps'],
-    'asOf': !exists(json, 'asOf') ? undefined : json['asOf'],
-  };
+	if (json == null) return json;
+	return {
+		'cents': json['cents'] ?? undefined,
+		'quality': json['quality'],
+		'confidenceBps': json['confidenceBps'] ?? undefined,
+		'asOf': json['asOf'] ?? undefined,
+	};
 }
-
 export function GetVaultMarketValueResponseKeysMarkToJSON(value?: GetVaultMarketValueResponseKeysMark | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'cents': value.cents,
-    'quality': value.quality,
-    'confidenceBps': value.confidenceBps,
-    'asOf': value.asOf,
-  };
+	if (value == null) return value;
+	return {
+		'cents': value.cents,
+		'quality': value.quality,
+		'confidenceBps': value.confidenceBps,
+		'asOf': value.asOf,
+	};
 }
-

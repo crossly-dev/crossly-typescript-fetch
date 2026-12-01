@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  UpdateWorldEmoteWheelResponseData,
-  UpdateWorldEmoteWheelResponseDataFromJSON,
-  UpdateWorldEmoteWheelResponseDataFromJSONTyped,
-  UpdateWorldEmoteWheelResponseDataToJSON,
-} from './UpdateWorldEmoteWheelResponseData.ts';
-
+import { UpdateWorldEmoteWheelResponseData, UpdateWorldEmoteWheelResponseDataFromJSON, UpdateWorldEmoteWheelResponseDataToJSON } from './UpdateWorldEmoteWheelResponseData.ts';
 export interface UpdateWorldEmoteWheelResponse {
-  data: UpdateWorldEmoteWheelResponseData;
+	data: UpdateWorldEmoteWheelResponseData;
 }
-
 export function UpdateWorldEmoteWheelResponseFromJSON(json: any): UpdateWorldEmoteWheelResponse {
-  return UpdateWorldEmoteWheelResponseFromJSONTyped(json, false);
+	return UpdateWorldEmoteWheelResponseFromJSONTyped(json, false);
 }
-
 export function UpdateWorldEmoteWheelResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpdateWorldEmoteWheelResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': UpdateWorldEmoteWheelResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': UpdateWorldEmoteWheelResponseDataFromJSON(json['data']),
+	};
 }
-
 export function UpdateWorldEmoteWheelResponseToJSON(value?: UpdateWorldEmoteWheelResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': UpdateWorldEmoteWheelResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': UpdateWorldEmoteWheelResponseDataToJSON(value.data),
+	};
 }
-

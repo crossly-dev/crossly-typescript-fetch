@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  ListLoyaltyRewardsItem,
-  ListLoyaltyRewardsItemFromJSON,
-  ListLoyaltyRewardsItemFromJSONTyped,
-  ListLoyaltyRewardsItemToJSON,
-} from './ListLoyaltyRewardsItem.ts';
-
+import { ListLoyaltyRewardsItem, ListLoyaltyRewardsItemFromJSON, ListLoyaltyRewardsItemToJSON } from './ListLoyaltyRewardsItem.ts';
 export interface UpdateLoyaltyRewardByRewardIdResponse {
-  data: ListLoyaltyRewardsItem;
+	data: ListLoyaltyRewardsItem;
 }
-
 export function UpdateLoyaltyRewardByRewardIdResponseFromJSON(json: any): UpdateLoyaltyRewardByRewardIdResponse {
-  return UpdateLoyaltyRewardByRewardIdResponseFromJSONTyped(json, false);
+	return UpdateLoyaltyRewardByRewardIdResponseFromJSONTyped(json, false);
 }
-
 export function UpdateLoyaltyRewardByRewardIdResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpdateLoyaltyRewardByRewardIdResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': ListLoyaltyRewardsItemFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': ListLoyaltyRewardsItemFromJSON(json['data']),
+	};
 }
-
 export function UpdateLoyaltyRewardByRewardIdResponseToJSON(value?: UpdateLoyaltyRewardByRewardIdResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': ListLoyaltyRewardsItemToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': ListLoyaltyRewardsItemToJSON(value.data),
+	};
 }
-

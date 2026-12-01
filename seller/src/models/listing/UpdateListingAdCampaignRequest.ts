@@ -1,47 +1,32 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface UpdateListingAdCampaignRequest {
-  name?: string;
-  dailyBudgetCents?: number;
-  endsAt?: string | null;
-  status?: UpdateListingAdCampaignRequestStatusEnum;
+	name?: string;
+	dailyBudgetCents?: number;
+	endsAt?: string | null;
+	status?: UpdateListingAdCampaignRequestStatusEnum;
 }
-
 export enum UpdateListingAdCampaignRequestStatusEnum {
-  Paused = 'paused',
-  Running = 'running',
-  Ended = 'ended'
+	Paused = 'paused',
+	Running = 'running',
+	Ended = 'ended'
 }
-
 export function UpdateListingAdCampaignRequestFromJSON(json: any): UpdateListingAdCampaignRequest {
-  return UpdateListingAdCampaignRequestFromJSONTyped(json, false);
+	return UpdateListingAdCampaignRequestFromJSONTyped(json, false);
 }
-
 export function UpdateListingAdCampaignRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpdateListingAdCampaignRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'name': !exists(json, 'name') ? undefined : json['name'],
-    'dailyBudgetCents': !exists(json, 'dailyBudgetCents') ? undefined : json['dailyBudgetCents'],
-    'endsAt': !exists(json, 'endsAt') ? undefined : json['endsAt'],
-    'status': !exists(json, 'status') ? undefined : json['status'],
-  };
+	if (json == null) return json;
+	return {
+		'name': json['name'] ?? undefined,
+		'dailyBudgetCents': json['dailyBudgetCents'] ?? undefined,
+		'endsAt': json['endsAt'] ?? undefined,
+		'status': json['status'] ?? undefined,
+	};
 }
-
 export function UpdateListingAdCampaignRequestToJSON(value?: UpdateListingAdCampaignRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'name': value.name,
-    'dailyBudgetCents': value.dailyBudgetCents,
-    'endsAt': value.endsAt,
-    'status': value.status,
-  };
+	if (value == null) return value;
+	return {
+		'name': value.name,
+		'dailyBudgetCents': value.dailyBudgetCents,
+		'endsAt': value.endsAt,
+		'status': value.status,
+	};
 }
-

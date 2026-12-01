@@ -1,41 +1,27 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateAiEnhanceTitleRequest {
-  title: string;
-  brand?: string;
-  category?: string;
-  templateId?: string;
+	title: string;
+	brand?: string;
+	category?: string;
+	templateId?: string;
 }
-
 export function CreateAiEnhanceTitleRequestFromJSON(json: any): CreateAiEnhanceTitleRequest {
-  return CreateAiEnhanceTitleRequestFromJSONTyped(json, false);
+	return CreateAiEnhanceTitleRequestFromJSONTyped(json, false);
 }
-
 export function CreateAiEnhanceTitleRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateAiEnhanceTitleRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'title': json['title'],
-    'brand': !exists(json, 'brand') ? undefined : json['brand'],
-    'category': !exists(json, 'category') ? undefined : json['category'],
-    'templateId': !exists(json, 'templateId') ? undefined : json['templateId'],
-  };
+	if (json == null) return json;
+	return {
+		'title': json['title'],
+		'brand': json['brand'] ?? undefined,
+		'category': json['category'] ?? undefined,
+		'templateId': json['templateId'] ?? undefined,
+	};
 }
-
 export function CreateAiEnhanceTitleRequestToJSON(value?: CreateAiEnhanceTitleRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'title': value.title,
-    'brand': value.brand,
-    'category': value.category,
-    'templateId': value.templateId,
-  };
+	if (value == null) return value;
+	return {
+		'title': value.title,
+		'brand': value.brand,
+		'category': value.category,
+		'templateId': value.templateId,
+	};
 }
-

@@ -1,66 +1,34 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  WorldExperienceLocalizationResponseDataCoverage,
-  WorldExperienceLocalizationResponseDataCoverageFromJSON,
-  WorldExperienceLocalizationResponseDataCoverageFromJSONTyped,
-  WorldExperienceLocalizationResponseDataCoverageToJSON,
-} from './WorldExperienceLocalizationResponseDataCoverage.ts';
-import {
-  WorldExperienceLocalizationResponseDataLocales,
-  WorldExperienceLocalizationResponseDataLocalesFromJSON,
-  WorldExperienceLocalizationResponseDataLocalesFromJSONTyped,
-  WorldExperienceLocalizationResponseDataLocalesToJSON,
-} from './WorldExperienceLocalizationResponseDataLocales.ts';
-import {
-  WorldExperienceLocalizationResponseDataSource,
-  WorldExperienceLocalizationResponseDataSourceFromJSON,
-  WorldExperienceLocalizationResponseDataSourceFromJSONTyped,
-  WorldExperienceLocalizationResponseDataSourceToJSON,
-} from './WorldExperienceLocalizationResponseDataSource.ts';
-
+import { WorldExperienceLocalizationResponseDataCoverage, WorldExperienceLocalizationResponseDataCoverageFromJSON, WorldExperienceLocalizationResponseDataCoverageToJSON } from './WorldExperienceLocalizationResponseDataCoverage.ts';
+import { WorldExperienceLocalizationResponseDataLocales, WorldExperienceLocalizationResponseDataLocalesFromJSON, WorldExperienceLocalizationResponseDataLocalesToJSON } from './WorldExperienceLocalizationResponseDataLocales.ts';
+import { WorldExperienceLocalizationResponseDataSource, WorldExperienceLocalizationResponseDataSourceFromJSON, WorldExperienceLocalizationResponseDataSourceToJSON } from './WorldExperienceLocalizationResponseDataSource.ts';
 export interface WorldExperienceLocalizationResponseData {
-  /**
-   * Every language but English, with what it still misses.
-   */
-  coverage: Array<WorldExperienceLocalizationResponseDataCoverage>;
-  sourceLocale: string;
-  source: WorldExperienceLocalizationResponseDataSource;
-  locales: WorldExperienceLocalizationResponseDataLocales;
-  updatedAt?: string | null;
+	/** Every language but English, with what it still misses. */
+	coverage: Array<WorldExperienceLocalizationResponseDataCoverage>;
+	sourceLocale: string;
+	source: WorldExperienceLocalizationResponseDataSource;
+	locales: WorldExperienceLocalizationResponseDataLocales;
+	updatedAt?: string | null;
 }
-
 export function WorldExperienceLocalizationResponseDataFromJSON(json: any): WorldExperienceLocalizationResponseData {
-  return WorldExperienceLocalizationResponseDataFromJSONTyped(json, false);
+	return WorldExperienceLocalizationResponseDataFromJSONTyped(json, false);
 }
-
 export function WorldExperienceLocalizationResponseDataFromJSONTyped(json: any, ignoreDiscriminator: boolean): WorldExperienceLocalizationResponseData {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'coverage': ((json['coverage'] as Array<any>).map(WorldExperienceLocalizationResponseDataCoverageFromJSON)),
-    'sourceLocale': json['sourceLocale'],
-    'source': WorldExperienceLocalizationResponseDataSourceFromJSON(json['source']),
-    'locales': WorldExperienceLocalizationResponseDataLocalesFromJSON(json['locales']),
-    'updatedAt': !exists(json, 'updatedAt') ? undefined : json['updatedAt'],
-  };
+	if (json == null) return json;
+	return {
+		'coverage': ((json['coverage'] as Array<any>).map(WorldExperienceLocalizationResponseDataCoverageFromJSON)),
+		'sourceLocale': json['sourceLocale'],
+		'source': WorldExperienceLocalizationResponseDataSourceFromJSON(json['source']),
+		'locales': WorldExperienceLocalizationResponseDataLocalesFromJSON(json['locales']),
+		'updatedAt': json['updatedAt'] ?? undefined,
+	};
 }
-
 export function WorldExperienceLocalizationResponseDataToJSON(value?: WorldExperienceLocalizationResponseData | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'coverage': ((value.coverage as Array<any>).map(WorldExperienceLocalizationResponseDataCoverageToJSON)),
-    'sourceLocale': value.sourceLocale,
-    'source': WorldExperienceLocalizationResponseDataSourceToJSON(value.source),
-    'locales': WorldExperienceLocalizationResponseDataLocalesToJSON(value.locales),
-    'updatedAt': value.updatedAt,
-  };
+	if (value == null) return value;
+	return {
+		'coverage': ((value.coverage as Array<any>).map(WorldExperienceLocalizationResponseDataCoverageToJSON)),
+		'sourceLocale': value.sourceLocale,
+		'source': WorldExperienceLocalizationResponseDataSourceToJSON(value.source),
+		'locales': WorldExperienceLocalizationResponseDataLocalesToJSON(value.locales),
+		'updatedAt': value.updatedAt,
+	};
 }
-

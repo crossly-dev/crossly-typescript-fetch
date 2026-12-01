@@ -1,35 +1,21 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface DeleteSpatialSceneWarehouseStockRequest {
-  inventoryItemId: string;
-  inventoryUnitId?: string | null;
+	inventoryItemId: string;
+	inventoryUnitId?: string | null;
 }
-
 export function DeleteSpatialSceneWarehouseStockRequestFromJSON(json: any): DeleteSpatialSceneWarehouseStockRequest {
-  return DeleteSpatialSceneWarehouseStockRequestFromJSONTyped(json, false);
+	return DeleteSpatialSceneWarehouseStockRequestFromJSONTyped(json, false);
 }
-
 export function DeleteSpatialSceneWarehouseStockRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): DeleteSpatialSceneWarehouseStockRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'inventoryItemId': json['inventoryItemId'],
-    'inventoryUnitId': !exists(json, 'inventoryUnitId') ? undefined : json['inventoryUnitId'],
-  };
+	if (json == null) return json;
+	return {
+		'inventoryItemId': json['inventoryItemId'],
+		'inventoryUnitId': json['inventoryUnitId'] ?? undefined,
+	};
 }
-
 export function DeleteSpatialSceneWarehouseStockRequestToJSON(value?: DeleteSpatialSceneWarehouseStockRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'inventoryItemId': value.inventoryItemId,
-    'inventoryUnitId': value.inventoryUnitId,
-  };
+	if (value == null) return value;
+	return {
+		'inventoryItemId': value.inventoryItemId,
+		'inventoryUnitId': value.inventoryUnitId,
+	};
 }
-

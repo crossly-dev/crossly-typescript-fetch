@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  UpdateWorldExperienceMaturityResponseData,
-  UpdateWorldExperienceMaturityResponseDataFromJSON,
-  UpdateWorldExperienceMaturityResponseDataFromJSONTyped,
-  UpdateWorldExperienceMaturityResponseDataToJSON,
-} from './UpdateWorldExperienceMaturityResponseData.ts';
-
+import { UpdateWorldExperienceMaturityResponseData, UpdateWorldExperienceMaturityResponseDataFromJSON, UpdateWorldExperienceMaturityResponseDataToJSON } from './UpdateWorldExperienceMaturityResponseData.ts';
 export interface UpdateWorldExperienceMaturityResponse {
-  data: UpdateWorldExperienceMaturityResponseData;
+	data: UpdateWorldExperienceMaturityResponseData;
 }
-
 export function UpdateWorldExperienceMaturityResponseFromJSON(json: any): UpdateWorldExperienceMaturityResponse {
-  return UpdateWorldExperienceMaturityResponseFromJSONTyped(json, false);
+	return UpdateWorldExperienceMaturityResponseFromJSONTyped(json, false);
 }
-
 export function UpdateWorldExperienceMaturityResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpdateWorldExperienceMaturityResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': UpdateWorldExperienceMaturityResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': UpdateWorldExperienceMaturityResponseDataFromJSON(json['data']),
+	};
 }
-
 export function UpdateWorldExperienceMaturityResponseToJSON(value?: UpdateWorldExperienceMaturityResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': UpdateWorldExperienceMaturityResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': UpdateWorldExperienceMaturityResponseDataToJSON(value.data),
+	};
 }
-

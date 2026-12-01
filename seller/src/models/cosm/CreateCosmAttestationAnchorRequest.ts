@@ -1,32 +1,18 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateCosmAttestationAnchorRequest {
-  chainSignature: string;
+	chainSignature: string;
 }
-
 export function CreateCosmAttestationAnchorRequestFromJSON(json: any): CreateCosmAttestationAnchorRequest {
-  return CreateCosmAttestationAnchorRequestFromJSONTyped(json, false);
+	return CreateCosmAttestationAnchorRequestFromJSONTyped(json, false);
 }
-
 export function CreateCosmAttestationAnchorRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateCosmAttestationAnchorRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'chainSignature': json['chainSignature'],
-  };
+	if (json == null) return json;
+	return {
+		'chainSignature': json['chainSignature'],
+	};
 }
-
 export function CreateCosmAttestationAnchorRequestToJSON(value?: CreateCosmAttestationAnchorRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'chainSignature': value.chainSignature,
-  };
+	if (value == null) return value;
+	return {
+		'chainSignature': value.chainSignature,
+	};
 }
-

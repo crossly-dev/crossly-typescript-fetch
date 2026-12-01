@@ -1,74 +1,54 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateMagicScanResponseEbayHits {
-  itemId: string;
-  legacyItemId?: string | null;
-  title: string;
-  brand?: string | null;
-  /**
-   * Integer cents.
-   */
-  priceCents?: number | null;
-  currency?: string | null;
-  condition?: string | null;
-  /**
-   * The category the marketplace filed the match under (id + path), when the provider returns it.
-   */
-  categoryId?: string | null;
-  categoryPath?: string | null;
-  itemUrl: string;
-  thumbnailUrl?: string | null;
-  /**
-   * Item specifics, when the provider returns them. Always read defensively.
-   */
-  aspects?: { [key: string]: any; } | null;
+	itemId: string;
+	legacyItemId?: string | null;
+	title: string;
+	brand?: string | null;
+	/** Integer cents. */
+	priceCents?: number | null;
+	currency?: string | null;
+	condition?: string | null;
+	/** The category the marketplace filed the match under (id + path), when the provider returns it. */
+	categoryId?: string | null;
+	categoryPath?: string | null;
+	itemUrl: string;
+	thumbnailUrl?: string | null;
+	/** Item specifics, when the provider returns them. Always read defensively. */
+	aspects?: { [key: string]: any; } | null;
 }
-
 export function CreateMagicScanResponseEbayHitsFromJSON(json: any): CreateMagicScanResponseEbayHits {
-  return CreateMagicScanResponseEbayHitsFromJSONTyped(json, false);
+	return CreateMagicScanResponseEbayHitsFromJSONTyped(json, false);
 }
-
 export function CreateMagicScanResponseEbayHitsFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateMagicScanResponseEbayHits {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'itemId': json['itemId'],
-    'legacyItemId': !exists(json, 'legacyItemId') ? undefined : json['legacyItemId'],
-    'title': json['title'],
-    'brand': !exists(json, 'brand') ? undefined : json['brand'],
-    'priceCents': !exists(json, 'priceCents') ? undefined : json['priceCents'],
-    'currency': !exists(json, 'currency') ? undefined : json['currency'],
-    'condition': !exists(json, 'condition') ? undefined : json['condition'],
-    'categoryId': !exists(json, 'categoryId') ? undefined : json['categoryId'],
-    'categoryPath': !exists(json, 'categoryPath') ? undefined : json['categoryPath'],
-    'itemUrl': json['itemUrl'],
-    'thumbnailUrl': !exists(json, 'thumbnailUrl') ? undefined : json['thumbnailUrl'],
-    'aspects': !exists(json, 'aspects') ? undefined : json['aspects'],
-  };
+	if (json == null) return json;
+	return {
+		'itemId': json['itemId'],
+		'legacyItemId': json['legacyItemId'] ?? undefined,
+		'title': json['title'],
+		'brand': json['brand'] ?? undefined,
+		'priceCents': json['priceCents'] ?? undefined,
+		'currency': json['currency'] ?? undefined,
+		'condition': json['condition'] ?? undefined,
+		'categoryId': json['categoryId'] ?? undefined,
+		'categoryPath': json['categoryPath'] ?? undefined,
+		'itemUrl': json['itemUrl'],
+		'thumbnailUrl': json['thumbnailUrl'] ?? undefined,
+		'aspects': json['aspects'] ?? undefined,
+	};
 }
-
 export function CreateMagicScanResponseEbayHitsToJSON(value?: CreateMagicScanResponseEbayHits | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'itemId': value.itemId,
-    'legacyItemId': value.legacyItemId,
-    'title': value.title,
-    'brand': value.brand,
-    'priceCents': value.priceCents,
-    'currency': value.currency,
-    'condition': value.condition,
-    'categoryId': value.categoryId,
-    'categoryPath': value.categoryPath,
-    'itemUrl': value.itemUrl,
-    'thumbnailUrl': value.thumbnailUrl,
-    'aspects': value.aspects,
-  };
+	if (value == null) return value;
+	return {
+		'itemId': value.itemId,
+		'legacyItemId': value.legacyItemId,
+		'title': value.title,
+		'brand': value.brand,
+		'priceCents': value.priceCents,
+		'currency': value.currency,
+		'condition': value.condition,
+		'categoryId': value.categoryId,
+		'categoryPath': value.categoryPath,
+		'itemUrl': value.itemUrl,
+		'thumbnailUrl': value.thumbnailUrl,
+		'aspects': value.aspects,
+	};
 }
-

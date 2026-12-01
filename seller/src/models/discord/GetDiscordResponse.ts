@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  GetDiscordResponseData,
-  GetDiscordResponseDataFromJSON,
-  GetDiscordResponseDataFromJSONTyped,
-  GetDiscordResponseDataToJSON,
-} from './GetDiscordResponseData.ts';
-
+import { GetDiscordResponseData, GetDiscordResponseDataFromJSON, GetDiscordResponseDataToJSON } from './GetDiscordResponseData.ts';
 export interface GetDiscordResponse {
-  data: GetDiscordResponseData;
+	data: GetDiscordResponseData;
 }
-
 export function GetDiscordResponseFromJSON(json: any): GetDiscordResponse {
-  return GetDiscordResponseFromJSONTyped(json, false);
+	return GetDiscordResponseFromJSONTyped(json, false);
 }
-
 export function GetDiscordResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetDiscordResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': GetDiscordResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': GetDiscordResponseDataFromJSON(json['data']),
+	};
 }
-
 export function GetDiscordResponseToJSON(value?: GetDiscordResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': GetDiscordResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': GetDiscordResponseDataToJSON(value.data),
+	};
 }
-

@@ -1,32 +1,18 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateGradingSubmissionShippedRequest {
-  tracking?: string | null;
+	tracking?: string | null;
 }
-
 export function CreateGradingSubmissionShippedRequestFromJSON(json: any): CreateGradingSubmissionShippedRequest {
-  return CreateGradingSubmissionShippedRequestFromJSONTyped(json, false);
+	return CreateGradingSubmissionShippedRequestFromJSONTyped(json, false);
 }
-
 export function CreateGradingSubmissionShippedRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateGradingSubmissionShippedRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'tracking': !exists(json, 'tracking') ? undefined : json['tracking'],
-  };
+	if (json == null) return json;
+	return {
+		'tracking': json['tracking'] ?? undefined,
+	};
 }
-
 export function CreateGradingSubmissionShippedRequestToJSON(value?: CreateGradingSubmissionShippedRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'tracking': value.tracking,
-  };
+	if (value == null) return value;
+	return {
+		'tracking': value.tracking,
+	};
 }
-

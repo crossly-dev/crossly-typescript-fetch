@@ -1,32 +1,18 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateWorldJobShiftReleaseResponseData {
-  released: boolean;
+	released: boolean;
 }
-
 export function CreateWorldJobShiftReleaseResponseDataFromJSON(json: any): CreateWorldJobShiftReleaseResponseData {
-  return CreateWorldJobShiftReleaseResponseDataFromJSONTyped(json, false);
+	return CreateWorldJobShiftReleaseResponseDataFromJSONTyped(json, false);
 }
-
 export function CreateWorldJobShiftReleaseResponseDataFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateWorldJobShiftReleaseResponseData {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'released': json['released'],
-  };
+	if (json == null) return json;
+	return {
+		'released': json['released'],
+	};
 }
-
 export function CreateWorldJobShiftReleaseResponseDataToJSON(value?: CreateWorldJobShiftReleaseResponseData | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'released': value.released,
-  };
+	if (value == null) return value;
+	return {
+		'released': value.released,
+	};
 }
-

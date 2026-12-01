@@ -1,38 +1,23 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface GetCosmDesignerCopyStateResponseData {
-  state: GetCosmDesignerCopyStateResponseDataStateEnum;
+	state: GetCosmDesignerCopyStateResponseDataStateEnum;
 }
-
 export enum GetCosmDesignerCopyStateResponseDataStateEnum {
-  Held = 'held',
-  Minting = 'minting',
-  Materialised = 'materialised'
+	Held = 'held',
+	Minting = 'minting',
+	Materialised = 'materialised'
 }
-
 export function GetCosmDesignerCopyStateResponseDataFromJSON(json: any): GetCosmDesignerCopyStateResponseData {
-  return GetCosmDesignerCopyStateResponseDataFromJSONTyped(json, false);
+	return GetCosmDesignerCopyStateResponseDataFromJSONTyped(json, false);
 }
-
 export function GetCosmDesignerCopyStateResponseDataFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetCosmDesignerCopyStateResponseData {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'state': json['state'],
-  };
+	if (json == null) return json;
+	return {
+		'state': json['state'],
+	};
 }
-
 export function GetCosmDesignerCopyStateResponseDataToJSON(value?: GetCosmDesignerCopyStateResponseData | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'state': value.state,
-  };
+	if (value == null) return value;
+	return {
+		'state': value.state,
+	};
 }
-

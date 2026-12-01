@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  CreateCbxRevenueSweepResponseData,
-  CreateCbxRevenueSweepResponseDataFromJSON,
-  CreateCbxRevenueSweepResponseDataFromJSONTyped,
-  CreateCbxRevenueSweepResponseDataToJSON,
-} from './CreateCbxRevenueSweepResponseData.ts';
-
+import { CreateCbxRevenueSweepResponseData, CreateCbxRevenueSweepResponseDataFromJSON, CreateCbxRevenueSweepResponseDataToJSON } from './CreateCbxRevenueSweepResponseData.ts';
 export interface CreateCbxRevenueSweepResponse {
-  data: CreateCbxRevenueSweepResponseData;
+	data: CreateCbxRevenueSweepResponseData;
 }
-
 export function CreateCbxRevenueSweepResponseFromJSON(json: any): CreateCbxRevenueSweepResponse {
-  return CreateCbxRevenueSweepResponseFromJSONTyped(json, false);
+	return CreateCbxRevenueSweepResponseFromJSONTyped(json, false);
 }
-
 export function CreateCbxRevenueSweepResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateCbxRevenueSweepResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': CreateCbxRevenueSweepResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': CreateCbxRevenueSweepResponseDataFromJSON(json['data']),
+	};
 }
-
 export function CreateCbxRevenueSweepResponseToJSON(value?: CreateCbxRevenueSweepResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': CreateCbxRevenueSweepResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': CreateCbxRevenueSweepResponseDataToJSON(value.data),
+	};
 }
-

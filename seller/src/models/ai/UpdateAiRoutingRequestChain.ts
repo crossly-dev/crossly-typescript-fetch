@@ -1,35 +1,21 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface UpdateAiRoutingRequestChain {
-  keyId: string;
-  model?: string | null;
+	keyId: string;
+	model?: string | null;
 }
-
 export function UpdateAiRoutingRequestChainFromJSON(json: any): UpdateAiRoutingRequestChain {
-  return UpdateAiRoutingRequestChainFromJSONTyped(json, false);
+	return UpdateAiRoutingRequestChainFromJSONTyped(json, false);
 }
-
 export function UpdateAiRoutingRequestChainFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpdateAiRoutingRequestChain {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'keyId': json['keyId'],
-    'model': !exists(json, 'model') ? undefined : json['model'],
-  };
+	if (json == null) return json;
+	return {
+		'keyId': json['keyId'],
+		'model': json['model'] ?? undefined,
+	};
 }
-
 export function UpdateAiRoutingRequestChainToJSON(value?: UpdateAiRoutingRequestChain | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'keyId': value.keyId,
-    'model': value.model,
-  };
+	if (value == null) return value;
+	return {
+		'keyId': value.keyId,
+		'model': value.model,
+	};
 }
-

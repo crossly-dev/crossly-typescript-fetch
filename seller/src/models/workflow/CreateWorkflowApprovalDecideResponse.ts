@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  ListWorkflowApprovalsItem,
-  ListWorkflowApprovalsItemFromJSON,
-  ListWorkflowApprovalsItemFromJSONTyped,
-  ListWorkflowApprovalsItemToJSON,
-} from './ListWorkflowApprovalsItem.ts';
-
+import { ListWorkflowApprovalsItem, ListWorkflowApprovalsItemFromJSON, ListWorkflowApprovalsItemToJSON } from './ListWorkflowApprovalsItem.ts';
 export interface CreateWorkflowApprovalDecideResponse {
-  data: ListWorkflowApprovalsItem;
+	data: ListWorkflowApprovalsItem;
 }
-
 export function CreateWorkflowApprovalDecideResponseFromJSON(json: any): CreateWorkflowApprovalDecideResponse {
-  return CreateWorkflowApprovalDecideResponseFromJSONTyped(json, false);
+	return CreateWorkflowApprovalDecideResponseFromJSONTyped(json, false);
 }
-
 export function CreateWorkflowApprovalDecideResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateWorkflowApprovalDecideResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': ListWorkflowApprovalsItemFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': ListWorkflowApprovalsItemFromJSON(json['data']),
+	};
 }
-
 export function CreateWorkflowApprovalDecideResponseToJSON(value?: CreateWorkflowApprovalDecideResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': ListWorkflowApprovalsItemToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': ListWorkflowApprovalsItemToJSON(value.data),
+	};
 }
-

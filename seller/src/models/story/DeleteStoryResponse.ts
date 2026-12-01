@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  DeleteSkuPresetResponse,
-  DeleteSkuPresetResponseFromJSON,
-  DeleteSkuPresetResponseFromJSONTyped,
-  DeleteSkuPresetResponseToJSON,
-} from '../sku/DeleteSkuPresetResponse.ts';
-
+import { DeleteSkuPresetResponse, DeleteSkuPresetResponseFromJSON, DeleteSkuPresetResponseToJSON } from '../sku/DeleteSkuPresetResponse.ts';
 export interface DeleteStoryResponse {
-  data: DeleteSkuPresetResponse;
+	data: DeleteSkuPresetResponse;
 }
-
 export function DeleteStoryResponseFromJSON(json: any): DeleteStoryResponse {
-  return DeleteStoryResponseFromJSONTyped(json, false);
+	return DeleteStoryResponseFromJSONTyped(json, false);
 }
-
 export function DeleteStoryResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): DeleteStoryResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': DeleteSkuPresetResponseFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': DeleteSkuPresetResponseFromJSON(json['data']),
+	};
 }
-
 export function DeleteStoryResponseToJSON(value?: DeleteStoryResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': DeleteSkuPresetResponseToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': DeleteSkuPresetResponseToJSON(value.data),
+	};
 }
-

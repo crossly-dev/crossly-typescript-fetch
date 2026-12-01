@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  CreateLiveStreamConnectionResponseData,
-  CreateLiveStreamConnectionResponseDataFromJSON,
-  CreateLiveStreamConnectionResponseDataFromJSONTyped,
-  CreateLiveStreamConnectionResponseDataToJSON,
-} from './CreateLiveStreamConnectionResponseData.ts';
-
+import { CreateLiveStreamConnectionResponseData, CreateLiveStreamConnectionResponseDataFromJSON, CreateLiveStreamConnectionResponseDataToJSON } from './CreateLiveStreamConnectionResponseData.ts';
 export interface CreateLiveStreamConnectionResponse {
-  data: CreateLiveStreamConnectionResponseData;
+	data: CreateLiveStreamConnectionResponseData;
 }
-
 export function CreateLiveStreamConnectionResponseFromJSON(json: any): CreateLiveStreamConnectionResponse {
-  return CreateLiveStreamConnectionResponseFromJSONTyped(json, false);
+	return CreateLiveStreamConnectionResponseFromJSONTyped(json, false);
 }
-
 export function CreateLiveStreamConnectionResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateLiveStreamConnectionResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': CreateLiveStreamConnectionResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': CreateLiveStreamConnectionResponseDataFromJSON(json['data']),
+	};
 }
-
 export function CreateLiveStreamConnectionResponseToJSON(value?: CreateLiveStreamConnectionResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': CreateLiveStreamConnectionResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': CreateLiveStreamConnectionResponseDataToJSON(value.data),
+	};
 }
-

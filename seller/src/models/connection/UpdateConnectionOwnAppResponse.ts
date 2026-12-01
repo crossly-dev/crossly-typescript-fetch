@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  UpdateConnectionOwnAppResponseData,
-  UpdateConnectionOwnAppResponseDataFromJSON,
-  UpdateConnectionOwnAppResponseDataFromJSONTyped,
-  UpdateConnectionOwnAppResponseDataToJSON,
-} from './UpdateConnectionOwnAppResponseData.ts';
-
+import { UpdateConnectionOwnAppResponseData, UpdateConnectionOwnAppResponseDataFromJSON, UpdateConnectionOwnAppResponseDataToJSON } from './UpdateConnectionOwnAppResponseData.ts';
 export interface UpdateConnectionOwnAppResponse {
-  data: UpdateConnectionOwnAppResponseData;
+	data: UpdateConnectionOwnAppResponseData;
 }
-
 export function UpdateConnectionOwnAppResponseFromJSON(json: any): UpdateConnectionOwnAppResponse {
-  return UpdateConnectionOwnAppResponseFromJSONTyped(json, false);
+	return UpdateConnectionOwnAppResponseFromJSONTyped(json, false);
 }
-
 export function UpdateConnectionOwnAppResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpdateConnectionOwnAppResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': UpdateConnectionOwnAppResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': UpdateConnectionOwnAppResponseDataFromJSON(json['data']),
+	};
 }
-
 export function UpdateConnectionOwnAppResponseToJSON(value?: UpdateConnectionOwnAppResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': UpdateConnectionOwnAppResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': UpdateConnectionOwnAppResponseDataToJSON(value.data),
+	};
 }
-

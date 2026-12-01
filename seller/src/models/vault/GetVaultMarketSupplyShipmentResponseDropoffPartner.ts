@@ -1,35 +1,21 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface GetVaultMarketSupplyShipmentResponseDropoffPartner {
-  id: string;
-  shopName?: string | null;
+	id: string;
+	shopName?: string | null;
 }
-
 export function GetVaultMarketSupplyShipmentResponseDropoffPartnerFromJSON(json: any): GetVaultMarketSupplyShipmentResponseDropoffPartner {
-  return GetVaultMarketSupplyShipmentResponseDropoffPartnerFromJSONTyped(json, false);
+	return GetVaultMarketSupplyShipmentResponseDropoffPartnerFromJSONTyped(json, false);
 }
-
 export function GetVaultMarketSupplyShipmentResponseDropoffPartnerFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetVaultMarketSupplyShipmentResponseDropoffPartner {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'id': json['id'],
-    'shopName': !exists(json, 'shopName') ? undefined : json['shopName'],
-  };
+	if (json == null) return json;
+	return {
+		'id': json['id'],
+		'shopName': json['shopName'] ?? undefined,
+	};
 }
-
 export function GetVaultMarketSupplyShipmentResponseDropoffPartnerToJSON(value?: GetVaultMarketSupplyShipmentResponseDropoffPartner | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'id': value.id,
-    'shopName': value.shopName,
-  };
+	if (value == null) return value;
+	return {
+		'id': value.id,
+		'shopName': value.shopName,
+	};
 }
-

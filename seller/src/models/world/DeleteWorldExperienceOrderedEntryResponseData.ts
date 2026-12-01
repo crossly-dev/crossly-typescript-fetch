@@ -1,35 +1,21 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface DeleteWorldExperienceOrderedEntryResponseData {
-  removed: boolean;
-  previous?: number | null;
+	removed: boolean;
+	previous?: number | null;
 }
-
 export function DeleteWorldExperienceOrderedEntryResponseDataFromJSON(json: any): DeleteWorldExperienceOrderedEntryResponseData {
-  return DeleteWorldExperienceOrderedEntryResponseDataFromJSONTyped(json, false);
+	return DeleteWorldExperienceOrderedEntryResponseDataFromJSONTyped(json, false);
 }
-
 export function DeleteWorldExperienceOrderedEntryResponseDataFromJSONTyped(json: any, ignoreDiscriminator: boolean): DeleteWorldExperienceOrderedEntryResponseData {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'removed': json['removed'],
-    'previous': !exists(json, 'previous') ? undefined : json['previous'],
-  };
+	if (json == null) return json;
+	return {
+		'removed': json['removed'],
+		'previous': json['previous'] ?? undefined,
+	};
 }
-
 export function DeleteWorldExperienceOrderedEntryResponseDataToJSON(value?: DeleteWorldExperienceOrderedEntryResponseData | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'removed': value.removed,
-    'previous': value.previous,
-  };
+	if (value == null) return value;
+	return {
+		'removed': value.removed,
+		'previous': value.previous,
+	};
 }
-

@@ -1,35 +1,21 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface GetBuyerSellerTrustResponseDataRating {
-  average: number;
-  count: number;
+	average: number;
+	count: number;
 }
-
 export function GetBuyerSellerTrustResponseDataRatingFromJSON(json: any): GetBuyerSellerTrustResponseDataRating {
-  return GetBuyerSellerTrustResponseDataRatingFromJSONTyped(json, false);
+	return GetBuyerSellerTrustResponseDataRatingFromJSONTyped(json, false);
 }
-
 export function GetBuyerSellerTrustResponseDataRatingFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetBuyerSellerTrustResponseDataRating {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'average': json['average'],
-    'count': json['count'],
-  };
+	if (json == null) return json;
+	return {
+		'average': json['average'],
+		'count': json['count'],
+	};
 }
-
 export function GetBuyerSellerTrustResponseDataRatingToJSON(value?: GetBuyerSellerTrustResponseDataRating | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'average': value.average,
-    'count': value.count,
-  };
+	if (value == null) return value;
+	return {
+		'average': value.average,
+		'count': value.count,
+	};
 }
-

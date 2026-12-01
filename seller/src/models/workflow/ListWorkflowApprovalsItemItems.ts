@@ -1,38 +1,22 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface ListWorkflowApprovalsItemItems {
-  json: { [key: string]: any; };
-  /**
-   * Index of the input item this one came from (lineage for $node("X") lookups across branches).
-   */
-  pairedItem?: number | null;
+	json: { [key: string]: any; };
+	/** Index of the input item this one came from (lineage for $node("X") lookups across branches). */
+	pairedItem?: number | null;
 }
-
 export function ListWorkflowApprovalsItemItemsFromJSON(json: any): ListWorkflowApprovalsItemItems {
-  return ListWorkflowApprovalsItemItemsFromJSONTyped(json, false);
+	return ListWorkflowApprovalsItemItemsFromJSONTyped(json, false);
 }
-
 export function ListWorkflowApprovalsItemItemsFromJSONTyped(json: any, ignoreDiscriminator: boolean): ListWorkflowApprovalsItemItems {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'json': json['json'],
-    'pairedItem': !exists(json, 'pairedItem') ? undefined : json['pairedItem'],
-  };
+	if (json == null) return json;
+	return {
+		'json': json['json'],
+		'pairedItem': json['pairedItem'] ?? undefined,
+	};
 }
-
 export function ListWorkflowApprovalsItemItemsToJSON(value?: ListWorkflowApprovalsItemItems | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'json': value.json,
-    'pairedItem': value.pairedItem,
-  };
+	if (value == null) return value;
+	return {
+		'json': value.json,
+		'pairedItem': value.pairedItem,
+	};
 }
-

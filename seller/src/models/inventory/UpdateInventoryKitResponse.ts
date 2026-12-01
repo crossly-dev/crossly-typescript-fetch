@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  UpdateInventoryKitResponseData,
-  UpdateInventoryKitResponseDataFromJSON,
-  UpdateInventoryKitResponseDataFromJSONTyped,
-  UpdateInventoryKitResponseDataToJSON,
-} from './UpdateInventoryKitResponseData.ts';
-
+import { UpdateInventoryKitResponseData, UpdateInventoryKitResponseDataFromJSON, UpdateInventoryKitResponseDataToJSON } from './UpdateInventoryKitResponseData.ts';
 export interface UpdateInventoryKitResponse {
-  data: UpdateInventoryKitResponseData;
+	data: UpdateInventoryKitResponseData;
 }
-
 export function UpdateInventoryKitResponseFromJSON(json: any): UpdateInventoryKitResponse {
-  return UpdateInventoryKitResponseFromJSONTyped(json, false);
+	return UpdateInventoryKitResponseFromJSONTyped(json, false);
 }
-
 export function UpdateInventoryKitResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpdateInventoryKitResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': UpdateInventoryKitResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': UpdateInventoryKitResponseDataFromJSON(json['data']),
+	};
 }
-
 export function UpdateInventoryKitResponseToJSON(value?: UpdateInventoryKitResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': UpdateInventoryKitResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': UpdateInventoryKitResponseDataToJSON(value.data),
+	};
 }
-

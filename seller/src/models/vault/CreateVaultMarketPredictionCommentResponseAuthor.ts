@@ -1,38 +1,24 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateVaultMarketPredictionCommentResponseAuthor {
-  name?: string | null;
-  forecasterId?: string | null;
-  holds?: string | null;
+	name?: string | null;
+	forecasterId?: string | null;
+	holds?: string | null;
 }
-
 export function CreateVaultMarketPredictionCommentResponseAuthorFromJSON(json: any): CreateVaultMarketPredictionCommentResponseAuthor {
-  return CreateVaultMarketPredictionCommentResponseAuthorFromJSONTyped(json, false);
+	return CreateVaultMarketPredictionCommentResponseAuthorFromJSONTyped(json, false);
 }
-
 export function CreateVaultMarketPredictionCommentResponseAuthorFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateVaultMarketPredictionCommentResponseAuthor {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'name': !exists(json, 'name') ? undefined : json['name'],
-    'forecasterId': !exists(json, 'forecasterId') ? undefined : json['forecasterId'],
-    'holds': !exists(json, 'holds') ? undefined : json['holds'],
-  };
+	if (json == null) return json;
+	return {
+		'name': json['name'] ?? undefined,
+		'forecasterId': json['forecasterId'] ?? undefined,
+		'holds': json['holds'] ?? undefined,
+	};
 }
-
 export function CreateVaultMarketPredictionCommentResponseAuthorToJSON(value?: CreateVaultMarketPredictionCommentResponseAuthor | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'name': value.name,
-    'forecasterId': value.forecasterId,
-    'holds': value.holds,
-  };
+	if (value == null) return value;
+	return {
+		'name': value.name,
+		'forecasterId': value.forecasterId,
+		'holds': value.holds,
+	};
 }
-

@@ -1,32 +1,18 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateListingBulkUpdateResponseSkipped {
-  cogs?: number | null;
+	cogs?: number | null;
 }
-
 export function CreateListingBulkUpdateResponseSkippedFromJSON(json: any): CreateListingBulkUpdateResponseSkipped {
-  return CreateListingBulkUpdateResponseSkippedFromJSONTyped(json, false);
+	return CreateListingBulkUpdateResponseSkippedFromJSONTyped(json, false);
 }
-
 export function CreateListingBulkUpdateResponseSkippedFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateListingBulkUpdateResponseSkipped {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'cogs': !exists(json, 'cogs') ? undefined : json['cogs'],
-  };
+	if (json == null) return json;
+	return {
+		'cogs': json['cogs'] ?? undefined,
+	};
 }
-
 export function CreateListingBulkUpdateResponseSkippedToJSON(value?: CreateListingBulkUpdateResponseSkipped | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'cogs': value.cogs,
-  };
+	if (value == null) return value;
+	return {
+		'cogs': value.cogs,
+	};
 }
-

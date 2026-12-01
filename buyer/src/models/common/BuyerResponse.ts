@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  DeleteBuyerAgentSessionResponse,
-  DeleteBuyerAgentSessionResponseFromJSON,
-  DeleteBuyerAgentSessionResponseFromJSONTyped,
-  DeleteBuyerAgentSessionResponseToJSON,
-} from '../agent/DeleteBuyerAgentSessionResponse.ts';
-
+import { DeleteBuyerAgentSessionResponse, DeleteBuyerAgentSessionResponseFromJSON, DeleteBuyerAgentSessionResponseToJSON } from '../agent/DeleteBuyerAgentSessionResponse.ts';
 export interface BuyerResponse {
-  data: DeleteBuyerAgentSessionResponse;
+	data: DeleteBuyerAgentSessionResponse;
 }
-
 export function BuyerResponseFromJSON(json: any): BuyerResponse {
-  return BuyerResponseFromJSONTyped(json, false);
+	return BuyerResponseFromJSONTyped(json, false);
 }
-
 export function BuyerResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): BuyerResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': DeleteBuyerAgentSessionResponseFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': DeleteBuyerAgentSessionResponseFromJSON(json['data']),
+	};
 }
-
 export function BuyerResponseToJSON(value?: BuyerResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': DeleteBuyerAgentSessionResponseToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': DeleteBuyerAgentSessionResponseToJSON(value.data),
+	};
 }
-

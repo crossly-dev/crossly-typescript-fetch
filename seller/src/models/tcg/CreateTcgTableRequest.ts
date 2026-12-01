@@ -1,32 +1,18 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateTcgTableRequest {
-  starter?: string;
+	starter?: string;
 }
-
 export function CreateTcgTableRequestFromJSON(json: any): CreateTcgTableRequest {
-  return CreateTcgTableRequestFromJSONTyped(json, false);
+	return CreateTcgTableRequestFromJSONTyped(json, false);
 }
-
 export function CreateTcgTableRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateTcgTableRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'starter': !exists(json, 'starter') ? undefined : json['starter'],
-  };
+	if (json == null) return json;
+	return {
+		'starter': json['starter'] ?? undefined,
+	};
 }
-
 export function CreateTcgTableRequestToJSON(value?: CreateTcgTableRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'starter': value.starter,
-  };
+	if (value == null) return value;
+	return {
+		'starter': value.starter,
+	};
 }
-

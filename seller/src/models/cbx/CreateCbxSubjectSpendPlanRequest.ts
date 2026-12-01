@@ -1,35 +1,21 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateCbxSubjectSpendPlanRequest {
-  baseUnits: any | null;
-  excludeConnected?: boolean;
+	baseUnits: any | null;
+	excludeConnected?: boolean;
 }
-
 export function CreateCbxSubjectSpendPlanRequestFromJSON(json: any): CreateCbxSubjectSpendPlanRequest {
-  return CreateCbxSubjectSpendPlanRequestFromJSONTyped(json, false);
+	return CreateCbxSubjectSpendPlanRequestFromJSONTyped(json, false);
 }
-
 export function CreateCbxSubjectSpendPlanRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateCbxSubjectSpendPlanRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'baseUnits': json['baseUnits'],
-    'excludeConnected': !exists(json, 'excludeConnected') ? undefined : json['excludeConnected'],
-  };
+	if (json == null) return json;
+	return {
+		'baseUnits': json['baseUnits'],
+		'excludeConnected': json['excludeConnected'] ?? undefined,
+	};
 }
-
 export function CreateCbxSubjectSpendPlanRequestToJSON(value?: CreateCbxSubjectSpendPlanRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'baseUnits': value.baseUnits,
-    'excludeConnected': value.excludeConnected,
-  };
+	if (value == null) return value;
+	return {
+		'baseUnits': value.baseUnits,
+		'excludeConnected': value.excludeConnected,
+	};
 }
-

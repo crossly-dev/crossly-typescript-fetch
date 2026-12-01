@@ -1,45 +1,26 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  CreateProfilePublishResponseDataDocument,
-  CreateProfilePublishResponseDataDocumentFromJSON,
-  CreateProfilePublishResponseDataDocumentFromJSONTyped,
-  CreateProfilePublishResponseDataDocumentToJSON,
-} from './CreateProfilePublishResponseDataDocument.ts';
-
+import { exists } from '../../runtime.ts';
+import { CreateProfilePublishResponseDataDocument, CreateProfilePublishResponseDataDocumentFromJSON, CreateProfilePublishResponseDataDocumentToJSON } from './CreateProfilePublishResponseDataDocument.ts';
 export interface CreateProfilePublishResponseData {
-  handle: string;
-  document?: CreateProfilePublishResponseDataDocument | null;
-  publishedAt?: string | null;
+	handle: string;
+	document?: CreateProfilePublishResponseDataDocument | null;
+	publishedAt?: string | null;
 }
-
 export function CreateProfilePublishResponseDataFromJSON(json: any): CreateProfilePublishResponseData {
-  return CreateProfilePublishResponseDataFromJSONTyped(json, false);
+	return CreateProfilePublishResponseDataFromJSONTyped(json, false);
 }
-
 export function CreateProfilePublishResponseDataFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateProfilePublishResponseData {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'handle': json['handle'],
-    'document': !exists(json, 'document') ? undefined : CreateProfilePublishResponseDataDocumentFromJSON(json['document']),
-    'publishedAt': !exists(json, 'publishedAt') ? undefined : json['publishedAt'],
-  };
+	if (json == null) return json;
+	return {
+		'handle': json['handle'],
+		'document': !exists(json, 'document') ? undefined : CreateProfilePublishResponseDataDocumentFromJSON(json['document']),
+		'publishedAt': json['publishedAt'] ?? undefined,
+	};
 }
-
 export function CreateProfilePublishResponseDataToJSON(value?: CreateProfilePublishResponseData | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'handle': value.handle,
-    'document': CreateProfilePublishResponseDataDocumentToJSON(value.document),
-    'publishedAt': value.publishedAt,
-  };
+	if (value == null) return value;
+	return {
+		'handle': value.handle,
+		'document': CreateProfilePublishResponseDataDocumentToJSON(value.document),
+		'publishedAt': value.publishedAt,
+	};
 }
-

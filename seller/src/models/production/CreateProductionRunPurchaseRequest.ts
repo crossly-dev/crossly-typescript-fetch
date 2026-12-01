@@ -1,32 +1,18 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateProductionRunPurchaseRequest {
-  paymentRef?: string | null;
+	paymentRef?: string | null;
 }
-
 export function CreateProductionRunPurchaseRequestFromJSON(json: any): CreateProductionRunPurchaseRequest {
-  return CreateProductionRunPurchaseRequestFromJSONTyped(json, false);
+	return CreateProductionRunPurchaseRequestFromJSONTyped(json, false);
 }
-
 export function CreateProductionRunPurchaseRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateProductionRunPurchaseRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'paymentRef': !exists(json, 'paymentRef') ? undefined : json['paymentRef'],
-  };
+	if (json == null) return json;
+	return {
+		'paymentRef': json['paymentRef'] ?? undefined,
+	};
 }
-
 export function CreateProductionRunPurchaseRequestToJSON(value?: CreateProductionRunPurchaseRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'paymentRef': value.paymentRef,
-  };
+	if (value == null) return value;
+	return {
+		'paymentRef': value.paymentRef,
+	};
 }
-

@@ -1,53 +1,38 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateBuyerRegistryRequest {
-  title?: string;
-  kind?: CreateBuyerRegistryRequestKindEnum;
-  eventDate?: string | null;
-  message?: string | null;
-  shipAddressId?: string | null;
+	title?: string;
+	kind?: CreateBuyerRegistryRequestKindEnum;
+	eventDate?: string | null;
+	message?: string | null;
+	shipAddressId?: string | null;
 }
-
 export enum CreateBuyerRegistryRequestKindEnum {
-  Other = 'other',
-  Birthday = 'birthday',
-  Wedding = 'wedding',
-  Baby = 'baby',
-  Housewarming = 'housewarming',
-  Graduation = 'graduation'
+	Other = 'other',
+	Birthday = 'birthday',
+	Wedding = 'wedding',
+	Baby = 'baby',
+	Housewarming = 'housewarming',
+	Graduation = 'graduation'
 }
-
 export function CreateBuyerRegistryRequestFromJSON(json: any): CreateBuyerRegistryRequest {
-  return CreateBuyerRegistryRequestFromJSONTyped(json, false);
+	return CreateBuyerRegistryRequestFromJSONTyped(json, false);
 }
-
 export function CreateBuyerRegistryRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateBuyerRegistryRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'title': !exists(json, 'title') ? undefined : json['title'],
-    'kind': !exists(json, 'kind') ? undefined : json['kind'],
-    'eventDate': !exists(json, 'eventDate') ? undefined : json['eventDate'],
-    'message': !exists(json, 'message') ? undefined : json['message'],
-    'shipAddressId': !exists(json, 'shipAddressId') ? undefined : json['shipAddressId'],
-  };
+	if (json == null) return json;
+	return {
+		'title': json['title'] ?? undefined,
+		'kind': json['kind'] ?? undefined,
+		'eventDate': json['eventDate'] ?? undefined,
+		'message': json['message'] ?? undefined,
+		'shipAddressId': json['shipAddressId'] ?? undefined,
+	};
 }
-
 export function CreateBuyerRegistryRequestToJSON(value?: CreateBuyerRegistryRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'title': value.title,
-    'kind': value.kind,
-    'eventDate': value.eventDate,
-    'message': value.message,
-    'shipAddressId': value.shipAddressId,
-  };
+	if (value == null) return value;
+	return {
+		'title': value.title,
+		'kind': value.kind,
+		'eventDate': value.eventDate,
+		'message': value.message,
+		'shipAddressId': value.shipAddressId,
+	};
 }
-

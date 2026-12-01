@@ -1,35 +1,21 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface UpdateSpatialSceneSettingRequestCamera {
-  position?: Array<number>;
-  target?: Array<number>;
+	position?: Array<number>;
+	target?: Array<number>;
 }
-
 export function UpdateSpatialSceneSettingRequestCameraFromJSON(json: any): UpdateSpatialSceneSettingRequestCamera {
-  return UpdateSpatialSceneSettingRequestCameraFromJSONTyped(json, false);
+	return UpdateSpatialSceneSettingRequestCameraFromJSONTyped(json, false);
 }
-
 export function UpdateSpatialSceneSettingRequestCameraFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpdateSpatialSceneSettingRequestCamera {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'position': !exists(json, 'position') ? undefined : json['position'],
-    'target': !exists(json, 'target') ? undefined : json['target'],
-  };
+	if (json == null) return json;
+	return {
+		'position': json['position'] ?? undefined,
+		'target': json['target'] ?? undefined,
+	};
 }
-
 export function UpdateSpatialSceneSettingRequestCameraToJSON(value?: UpdateSpatialSceneSettingRequestCamera | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'position': value.position,
-    'target': value.target,
-  };
+	if (value == null) return value;
+	return {
+		'position': value.position,
+		'target': value.target,
+	};
 }
-

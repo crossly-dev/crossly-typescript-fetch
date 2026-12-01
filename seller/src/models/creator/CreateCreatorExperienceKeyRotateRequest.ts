@@ -1,32 +1,18 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateCreatorExperienceKeyRotateRequest {
-  overlapHours?: number;
+	overlapHours?: number;
 }
-
 export function CreateCreatorExperienceKeyRotateRequestFromJSON(json: any): CreateCreatorExperienceKeyRotateRequest {
-  return CreateCreatorExperienceKeyRotateRequestFromJSONTyped(json, false);
+	return CreateCreatorExperienceKeyRotateRequestFromJSONTyped(json, false);
 }
-
 export function CreateCreatorExperienceKeyRotateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateCreatorExperienceKeyRotateRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'overlapHours': !exists(json, 'overlapHours') ? undefined : json['overlapHours'],
-  };
+	if (json == null) return json;
+	return {
+		'overlapHours': json['overlapHours'] ?? undefined,
+	};
 }
-
 export function CreateCreatorExperienceKeyRotateRequestToJSON(value?: CreateCreatorExperienceKeyRotateRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'overlapHours': value.overlapHours,
-  };
+	if (value == null) return value;
+	return {
+		'overlapHours': value.overlapHours,
+	};
 }
-

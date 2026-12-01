@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  ListOrderScanFormsItem,
-  ListOrderScanFormsItemFromJSON,
-  ListOrderScanFormsItemFromJSONTyped,
-  ListOrderScanFormsItemToJSON,
-} from './ListOrderScanFormsItem.ts';
-
+import { ListOrderScanFormsItem, ListOrderScanFormsItemFromJSON, ListOrderScanFormsItemToJSON } from './ListOrderScanFormsItem.ts';
 export interface GetOrderScanFormResponse {
-  data: ListOrderScanFormsItem;
+	data: ListOrderScanFormsItem;
 }
-
 export function GetOrderScanFormResponseFromJSON(json: any): GetOrderScanFormResponse {
-  return GetOrderScanFormResponseFromJSONTyped(json, false);
+	return GetOrderScanFormResponseFromJSONTyped(json, false);
 }
-
 export function GetOrderScanFormResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetOrderScanFormResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': ListOrderScanFormsItemFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': ListOrderScanFormsItemFromJSON(json['data']),
+	};
 }
-
 export function GetOrderScanFormResponseToJSON(value?: GetOrderScanFormResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': ListOrderScanFormsItemToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': ListOrderScanFormsItemToJSON(value.data),
+	};
 }
-

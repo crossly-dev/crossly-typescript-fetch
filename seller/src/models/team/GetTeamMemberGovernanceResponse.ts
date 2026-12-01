@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  GetTeamMemberGovernanceResponseData,
-  GetTeamMemberGovernanceResponseDataFromJSON,
-  GetTeamMemberGovernanceResponseDataFromJSONTyped,
-  GetTeamMemberGovernanceResponseDataToJSON,
-} from './GetTeamMemberGovernanceResponseData.ts';
-
+import { GetTeamMemberGovernanceResponseData, GetTeamMemberGovernanceResponseDataFromJSON, GetTeamMemberGovernanceResponseDataToJSON } from './GetTeamMemberGovernanceResponseData.ts';
 export interface GetTeamMemberGovernanceResponse {
-  data: GetTeamMemberGovernanceResponseData;
+	data: GetTeamMemberGovernanceResponseData;
 }
-
 export function GetTeamMemberGovernanceResponseFromJSON(json: any): GetTeamMemberGovernanceResponse {
-  return GetTeamMemberGovernanceResponseFromJSONTyped(json, false);
+	return GetTeamMemberGovernanceResponseFromJSONTyped(json, false);
 }
-
 export function GetTeamMemberGovernanceResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetTeamMemberGovernanceResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': GetTeamMemberGovernanceResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': GetTeamMemberGovernanceResponseDataFromJSON(json['data']),
+	};
 }
-
 export function GetTeamMemberGovernanceResponseToJSON(value?: GetTeamMemberGovernanceResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': GetTeamMemberGovernanceResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': GetTeamMemberGovernanceResponseDataToJSON(value.data),
+	};
 }
-

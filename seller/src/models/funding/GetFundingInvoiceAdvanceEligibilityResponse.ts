@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  GetFundingInvoiceAdvanceEligibilityResponseData,
-  GetFundingInvoiceAdvanceEligibilityResponseDataFromJSON,
-  GetFundingInvoiceAdvanceEligibilityResponseDataFromJSONTyped,
-  GetFundingInvoiceAdvanceEligibilityResponseDataToJSON,
-} from './GetFundingInvoiceAdvanceEligibilityResponseData.ts';
-
+import { GetFundingInvoiceAdvanceEligibilityResponseData, GetFundingInvoiceAdvanceEligibilityResponseDataFromJSON, GetFundingInvoiceAdvanceEligibilityResponseDataToJSON } from './GetFundingInvoiceAdvanceEligibilityResponseData.ts';
 export interface GetFundingInvoiceAdvanceEligibilityResponse {
-  data: GetFundingInvoiceAdvanceEligibilityResponseData;
+	data: GetFundingInvoiceAdvanceEligibilityResponseData;
 }
-
 export function GetFundingInvoiceAdvanceEligibilityResponseFromJSON(json: any): GetFundingInvoiceAdvanceEligibilityResponse {
-  return GetFundingInvoiceAdvanceEligibilityResponseFromJSONTyped(json, false);
+	return GetFundingInvoiceAdvanceEligibilityResponseFromJSONTyped(json, false);
 }
-
 export function GetFundingInvoiceAdvanceEligibilityResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetFundingInvoiceAdvanceEligibilityResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': GetFundingInvoiceAdvanceEligibilityResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': GetFundingInvoiceAdvanceEligibilityResponseDataFromJSON(json['data']),
+	};
 }
-
 export function GetFundingInvoiceAdvanceEligibilityResponseToJSON(value?: GetFundingInvoiceAdvanceEligibilityResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': GetFundingInvoiceAdvanceEligibilityResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': GetFundingInvoiceAdvanceEligibilityResponseDataToJSON(value.data),
+	};
 }
-

@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  CreateBookExpenseResponseData,
-  CreateBookExpenseResponseDataFromJSON,
-  CreateBookExpenseResponseDataFromJSONTyped,
-  CreateBookExpenseResponseDataToJSON,
-} from './CreateBookExpenseResponseData.ts';
-
+import { CreateBookExpenseResponseData, CreateBookExpenseResponseDataFromJSON, CreateBookExpenseResponseDataToJSON } from './CreateBookExpenseResponseData.ts';
 export interface CreateBookExpenseResponse {
-  data: CreateBookExpenseResponseData;
+	data: CreateBookExpenseResponseData;
 }
-
 export function CreateBookExpenseResponseFromJSON(json: any): CreateBookExpenseResponse {
-  return CreateBookExpenseResponseFromJSONTyped(json, false);
+	return CreateBookExpenseResponseFromJSONTyped(json, false);
 }
-
 export function CreateBookExpenseResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateBookExpenseResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': CreateBookExpenseResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': CreateBookExpenseResponseDataFromJSON(json['data']),
+	};
 }
-
 export function CreateBookExpenseResponseToJSON(value?: CreateBookExpenseResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': CreateBookExpenseResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': CreateBookExpenseResponseDataToJSON(value.data),
+	};
 }
-

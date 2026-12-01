@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  UpdateWorldAttendantResponseData,
-  UpdateWorldAttendantResponseDataFromJSON,
-  UpdateWorldAttendantResponseDataFromJSONTyped,
-  UpdateWorldAttendantResponseDataToJSON,
-} from './UpdateWorldAttendantResponseData.ts';
-
+import { UpdateWorldAttendantResponseData, UpdateWorldAttendantResponseDataFromJSON, UpdateWorldAttendantResponseDataToJSON } from './UpdateWorldAttendantResponseData.ts';
 export interface UpdateWorldAttendantResponse {
-  data: UpdateWorldAttendantResponseData;
+	data: UpdateWorldAttendantResponseData;
 }
-
 export function UpdateWorldAttendantResponseFromJSON(json: any): UpdateWorldAttendantResponse {
-  return UpdateWorldAttendantResponseFromJSONTyped(json, false);
+	return UpdateWorldAttendantResponseFromJSONTyped(json, false);
 }
-
 export function UpdateWorldAttendantResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpdateWorldAttendantResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': UpdateWorldAttendantResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': UpdateWorldAttendantResponseDataFromJSON(json['data']),
+	};
 }
-
 export function UpdateWorldAttendantResponseToJSON(value?: UpdateWorldAttendantResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': UpdateWorldAttendantResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': UpdateWorldAttendantResponseDataToJSON(value.data),
+	};
 }
-

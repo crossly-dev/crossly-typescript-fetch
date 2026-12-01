@@ -1,42 +1,22 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  CreateBuyerOfferResponseDataOffer,
-  CreateBuyerOfferResponseDataOfferFromJSON,
-  CreateBuyerOfferResponseDataOfferFromJSONTyped,
-  CreateBuyerOfferResponseDataOfferToJSON,
-} from './CreateBuyerOfferResponseDataOffer.ts';
-
+import { CreateBuyerOfferResponseDataOffer, CreateBuyerOfferResponseDataOfferFromJSON, CreateBuyerOfferResponseDataOfferToJSON } from './CreateBuyerOfferResponseDataOffer.ts';
 export interface CreateBuyerOfferResponseData {
-  ok: boolean;
-  offer: CreateBuyerOfferResponseDataOffer;
+	ok: boolean;
+	offer: CreateBuyerOfferResponseDataOffer;
 }
-
 export function CreateBuyerOfferResponseDataFromJSON(json: any): CreateBuyerOfferResponseData {
-  return CreateBuyerOfferResponseDataFromJSONTyped(json, false);
+	return CreateBuyerOfferResponseDataFromJSONTyped(json, false);
 }
-
 export function CreateBuyerOfferResponseDataFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateBuyerOfferResponseData {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'ok': json['ok'],
-    'offer': CreateBuyerOfferResponseDataOfferFromJSON(json['offer']),
-  };
+	if (json == null) return json;
+	return {
+		'ok': json['ok'],
+		'offer': CreateBuyerOfferResponseDataOfferFromJSON(json['offer']),
+	};
 }
-
 export function CreateBuyerOfferResponseDataToJSON(value?: CreateBuyerOfferResponseData | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'ok': value.ok,
-    'offer': CreateBuyerOfferResponseDataOfferToJSON(value.offer),
-  };
+	if (value == null) return value;
+	return {
+		'ok': value.ok,
+		'offer': CreateBuyerOfferResponseDataOfferToJSON(value.offer),
+	};
 }
-

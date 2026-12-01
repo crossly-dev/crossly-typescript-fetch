@@ -1,35 +1,21 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface UpdatePricingSettingRequest {
-  matchOwnPrices?: boolean;
-  acceptsLayaway?: boolean;
+	matchOwnPrices?: boolean;
+	acceptsLayaway?: boolean;
 }
-
 export function UpdatePricingSettingRequestFromJSON(json: any): UpdatePricingSettingRequest {
-  return UpdatePricingSettingRequestFromJSONTyped(json, false);
+	return UpdatePricingSettingRequestFromJSONTyped(json, false);
 }
-
 export function UpdatePricingSettingRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpdatePricingSettingRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'matchOwnPrices': !exists(json, 'matchOwnPrices') ? undefined : json['matchOwnPrices'],
-    'acceptsLayaway': !exists(json, 'acceptsLayaway') ? undefined : json['acceptsLayaway'],
-  };
+	if (json == null) return json;
+	return {
+		'matchOwnPrices': json['matchOwnPrices'] ?? undefined,
+		'acceptsLayaway': json['acceptsLayaway'] ?? undefined,
+	};
 }
-
 export function UpdatePricingSettingRequestToJSON(value?: UpdatePricingSettingRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'matchOwnPrices': value.matchOwnPrices,
-    'acceptsLayaway': value.acceptsLayaway,
-  };
+	if (value == null) return value;
+	return {
+		'matchOwnPrices': value.matchOwnPrices,
+		'acceptsLayaway': value.acceptsLayaway,
+	};
 }
-

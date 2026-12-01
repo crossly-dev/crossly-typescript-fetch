@@ -1,32 +1,18 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface UpdateWorldHomeBuilderRequest {
-  userIds: Array<string>;
+	userIds: Array<string>;
 }
-
 export function UpdateWorldHomeBuilderRequestFromJSON(json: any): UpdateWorldHomeBuilderRequest {
-  return UpdateWorldHomeBuilderRequestFromJSONTyped(json, false);
+	return UpdateWorldHomeBuilderRequestFromJSONTyped(json, false);
 }
-
 export function UpdateWorldHomeBuilderRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpdateWorldHomeBuilderRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'userIds': json['userIds'],
-  };
+	if (json == null) return json;
+	return {
+		'userIds': json['userIds'],
+	};
 }
-
 export function UpdateWorldHomeBuilderRequestToJSON(value?: UpdateWorldHomeBuilderRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'userIds': value.userIds,
-  };
+	if (value == null) return value;
+	return {
+		'userIds': value.userIds,
+	};
 }
-

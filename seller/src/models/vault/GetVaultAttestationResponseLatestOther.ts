@@ -1,103 +1,88 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface GetVaultAttestationResponseLatestOther {
-  id: string;
-  kind: GetVaultAttestationResponseLatestOtherKindEnum;
-  title: string;
-  firm?: string | null;
-  periodStart?: string | null;
-  periodEnd?: string | null;
-  sampleSize?: number | null;
-  unitsCounted?: number | null;
-  exceptions?: number | null;
-  exceptionsNote?: string | null;
-  documentUrl?: string | null;
-  insurer?: string | null;
-  policyRef?: string | null;
-  lossPayee?: string | null;
-  aggregateLimitCents?: number | null;
-  perOccurrenceLimitCents?: number | null;
-  expiresOn?: string | null;
-  expired: boolean;
-  notes?: string | null;
-  createdAt: string;
-  withdrawnAt?: string | null;
-  withdrawnReason?: string | null;
+	id: string;
+	kind: GetVaultAttestationResponseLatestOtherKindEnum;
+	title: string;
+	firm?: string | null;
+	periodStart?: string | null;
+	periodEnd?: string | null;
+	sampleSize?: number | null;
+	unitsCounted?: number | null;
+	exceptions?: number | null;
+	exceptionsNote?: string | null;
+	documentUrl?: string | null;
+	insurer?: string | null;
+	policyRef?: string | null;
+	lossPayee?: string | null;
+	aggregateLimitCents?: number | null;
+	perOccurrenceLimitCents?: number | null;
+	expiresOn?: string | null;
+	expired: boolean;
+	notes?: string | null;
+	createdAt: string;
+	withdrawnAt?: string | null;
+	withdrawnReason?: string | null;
 }
-
 export enum GetVaultAttestationResponseLatestOtherKindEnum {
-  Other = 'other',
-  PhysicalCount = 'physical_count',
-  InsuranceCertificate = 'insurance_certificate',
-  Soc1Type2 = 'soc1_type2',
-  Soc2 = 'soc2'
+	Other = 'other',
+	PhysicalCount = 'physical_count',
+	InsuranceCertificate = 'insurance_certificate',
+	Soc1Type2 = 'soc1_type2',
+	Soc2 = 'soc2'
 }
-
 export function GetVaultAttestationResponseLatestOtherFromJSON(json: any): GetVaultAttestationResponseLatestOther {
-  return GetVaultAttestationResponseLatestOtherFromJSONTyped(json, false);
+	return GetVaultAttestationResponseLatestOtherFromJSONTyped(json, false);
 }
-
 export function GetVaultAttestationResponseLatestOtherFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetVaultAttestationResponseLatestOther {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'id': json['id'],
-    'kind': json['kind'],
-    'title': json['title'],
-    'firm': !exists(json, 'firm') ? undefined : json['firm'],
-    'periodStart': !exists(json, 'periodStart') ? undefined : json['periodStart'],
-    'periodEnd': !exists(json, 'periodEnd') ? undefined : json['periodEnd'],
-    'sampleSize': !exists(json, 'sampleSize') ? undefined : json['sampleSize'],
-    'unitsCounted': !exists(json, 'unitsCounted') ? undefined : json['unitsCounted'],
-    'exceptions': !exists(json, 'exceptions') ? undefined : json['exceptions'],
-    'exceptionsNote': !exists(json, 'exceptionsNote') ? undefined : json['exceptionsNote'],
-    'documentUrl': !exists(json, 'documentUrl') ? undefined : json['documentUrl'],
-    'insurer': !exists(json, 'insurer') ? undefined : json['insurer'],
-    'policyRef': !exists(json, 'policyRef') ? undefined : json['policyRef'],
-    'lossPayee': !exists(json, 'lossPayee') ? undefined : json['lossPayee'],
-    'aggregateLimitCents': !exists(json, 'aggregateLimitCents') ? undefined : json['aggregateLimitCents'],
-    'perOccurrenceLimitCents': !exists(json, 'perOccurrenceLimitCents') ? undefined : json['perOccurrenceLimitCents'],
-    'expiresOn': !exists(json, 'expiresOn') ? undefined : json['expiresOn'],
-    'expired': json['expired'],
-    'notes': !exists(json, 'notes') ? undefined : json['notes'],
-    'createdAt': json['createdAt'],
-    'withdrawnAt': !exists(json, 'withdrawnAt') ? undefined : json['withdrawnAt'],
-    'withdrawnReason': !exists(json, 'withdrawnReason') ? undefined : json['withdrawnReason'],
-  };
+	if (json == null) return json;
+	return {
+		'id': json['id'],
+		'kind': json['kind'],
+		'title': json['title'],
+		'firm': json['firm'] ?? undefined,
+		'periodStart': json['periodStart'] ?? undefined,
+		'periodEnd': json['periodEnd'] ?? undefined,
+		'sampleSize': json['sampleSize'] ?? undefined,
+		'unitsCounted': json['unitsCounted'] ?? undefined,
+		'exceptions': json['exceptions'] ?? undefined,
+		'exceptionsNote': json['exceptionsNote'] ?? undefined,
+		'documentUrl': json['documentUrl'] ?? undefined,
+		'insurer': json['insurer'] ?? undefined,
+		'policyRef': json['policyRef'] ?? undefined,
+		'lossPayee': json['lossPayee'] ?? undefined,
+		'aggregateLimitCents': json['aggregateLimitCents'] ?? undefined,
+		'perOccurrenceLimitCents': json['perOccurrenceLimitCents'] ?? undefined,
+		'expiresOn': json['expiresOn'] ?? undefined,
+		'expired': json['expired'],
+		'notes': json['notes'] ?? undefined,
+		'createdAt': json['createdAt'],
+		'withdrawnAt': json['withdrawnAt'] ?? undefined,
+		'withdrawnReason': json['withdrawnReason'] ?? undefined,
+	};
 }
-
 export function GetVaultAttestationResponseLatestOtherToJSON(value?: GetVaultAttestationResponseLatestOther | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'id': value.id,
-    'kind': value.kind,
-    'title': value.title,
-    'firm': value.firm,
-    'periodStart': value.periodStart,
-    'periodEnd': value.periodEnd,
-    'sampleSize': value.sampleSize,
-    'unitsCounted': value.unitsCounted,
-    'exceptions': value.exceptions,
-    'exceptionsNote': value.exceptionsNote,
-    'documentUrl': value.documentUrl,
-    'insurer': value.insurer,
-    'policyRef': value.policyRef,
-    'lossPayee': value.lossPayee,
-    'aggregateLimitCents': value.aggregateLimitCents,
-    'perOccurrenceLimitCents': value.perOccurrenceLimitCents,
-    'expiresOn': value.expiresOn,
-    'expired': value.expired,
-    'notes': value.notes,
-    'createdAt': value.createdAt,
-    'withdrawnAt': value.withdrawnAt,
-    'withdrawnReason': value.withdrawnReason,
-  };
+	if (value == null) return value;
+	return {
+		'id': value.id,
+		'kind': value.kind,
+		'title': value.title,
+		'firm': value.firm,
+		'periodStart': value.periodStart,
+		'periodEnd': value.periodEnd,
+		'sampleSize': value.sampleSize,
+		'unitsCounted': value.unitsCounted,
+		'exceptions': value.exceptions,
+		'exceptionsNote': value.exceptionsNote,
+		'documentUrl': value.documentUrl,
+		'insurer': value.insurer,
+		'policyRef': value.policyRef,
+		'lossPayee': value.lossPayee,
+		'aggregateLimitCents': value.aggregateLimitCents,
+		'perOccurrenceLimitCents': value.perOccurrenceLimitCents,
+		'expiresOn': value.expiresOn,
+		'expired': value.expired,
+		'notes': value.notes,
+		'createdAt': value.createdAt,
+		'withdrawnAt': value.withdrawnAt,
+		'withdrawnReason': value.withdrawnReason,
+	};
 }
-

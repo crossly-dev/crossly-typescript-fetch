@@ -1,32 +1,18 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateVaultMarketGradingOrderPayRequest {
-  savedCard?: boolean;
+	savedCard?: boolean;
 }
-
 export function CreateVaultMarketGradingOrderPayRequestFromJSON(json: any): CreateVaultMarketGradingOrderPayRequest {
-  return CreateVaultMarketGradingOrderPayRequestFromJSONTyped(json, false);
+	return CreateVaultMarketGradingOrderPayRequestFromJSONTyped(json, false);
 }
-
 export function CreateVaultMarketGradingOrderPayRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateVaultMarketGradingOrderPayRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'savedCard': !exists(json, 'savedCard') ? undefined : json['savedCard'],
-  };
+	if (json == null) return json;
+	return {
+		'savedCard': json['savedCard'] ?? undefined,
+	};
 }
-
 export function CreateVaultMarketGradingOrderPayRequestToJSON(value?: CreateVaultMarketGradingOrderPayRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'savedCard': value.savedCard,
-  };
+	if (value == null) return value;
+	return {
+		'savedCard': value.savedCard,
+	};
 }
-

@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  CreateAdOffsiteResumeResponseData,
-  CreateAdOffsiteResumeResponseDataFromJSON,
-  CreateAdOffsiteResumeResponseDataFromJSONTyped,
-  CreateAdOffsiteResumeResponseDataToJSON,
-} from './CreateAdOffsiteResumeResponseData.ts';
-
+import { CreateAdOffsiteResumeResponseData, CreateAdOffsiteResumeResponseDataFromJSON, CreateAdOffsiteResumeResponseDataToJSON } from './CreateAdOffsiteResumeResponseData.ts';
 export interface CreateAdOffsiteResumeResponse {
-  data: CreateAdOffsiteResumeResponseData;
+	data: CreateAdOffsiteResumeResponseData;
 }
-
 export function CreateAdOffsiteResumeResponseFromJSON(json: any): CreateAdOffsiteResumeResponse {
-  return CreateAdOffsiteResumeResponseFromJSONTyped(json, false);
+	return CreateAdOffsiteResumeResponseFromJSONTyped(json, false);
 }
-
 export function CreateAdOffsiteResumeResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateAdOffsiteResumeResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': CreateAdOffsiteResumeResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': CreateAdOffsiteResumeResponseDataFromJSON(json['data']),
+	};
 }
-
 export function CreateAdOffsiteResumeResponseToJSON(value?: CreateAdOffsiteResumeResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': CreateAdOffsiteResumeResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': CreateAdOffsiteResumeResponseDataToJSON(value.data),
+	};
 }
-

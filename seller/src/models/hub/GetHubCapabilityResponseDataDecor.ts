@@ -1,35 +1,21 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface GetHubCapabilityResponseDataDecor {
-  live: boolean;
-  message?: string | null;
+	live: boolean;
+	message?: string | null;
 }
-
 export function GetHubCapabilityResponseDataDecorFromJSON(json: any): GetHubCapabilityResponseDataDecor {
-  return GetHubCapabilityResponseDataDecorFromJSONTyped(json, false);
+	return GetHubCapabilityResponseDataDecorFromJSONTyped(json, false);
 }
-
 export function GetHubCapabilityResponseDataDecorFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetHubCapabilityResponseDataDecor {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'live': json['live'],
-    'message': !exists(json, 'message') ? undefined : json['message'],
-  };
+	if (json == null) return json;
+	return {
+		'live': json['live'],
+		'message': json['message'] ?? undefined,
+	};
 }
-
 export function GetHubCapabilityResponseDataDecorToJSON(value?: GetHubCapabilityResponseDataDecor | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'live': value.live,
-    'message': value.message,
-  };
+	if (value == null) return value;
+	return {
+		'live': value.live,
+		'message': value.message,
+	};
 }
-

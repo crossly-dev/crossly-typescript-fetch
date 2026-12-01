@@ -1,4 +1,3 @@
-import { exists, mapValues } from '../../runtime.ts';
 /**
  * A code to try at the retailer, when there is one worth trying.
  * 
@@ -8,45 +7,28 @@ import { exists, mapValues } from '../../runtime.ts';
  * clears the offer's minimum spend.
  */
 export interface CreateBuyerLockonConfirmResponseHudCoupon {
-  code: string;
-  /**
-   * "saves about $12" when measured, "code available" when not. Never a lie.
-   */
-  savingLabel: string;
-  /**
-   * True when `savingLabel` rests on real measured outcomes.
-   */
-  measured: boolean;
+	code: string;
+	/** "saves about $12" when measured, "code available" when not. Never a lie. */
+	savingLabel: string;
+	/** True when `savingLabel` rests on real measured outcomes. */
+	measured: boolean;
 }
-
 export function CreateBuyerLockonConfirmResponseHudCouponFromJSON(json: any): CreateBuyerLockonConfirmResponseHudCoupon {
-  return CreateBuyerLockonConfirmResponseHudCouponFromJSONTyped(json, false);
+	return CreateBuyerLockonConfirmResponseHudCouponFromJSONTyped(json, false);
 }
-
 export function CreateBuyerLockonConfirmResponseHudCouponFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateBuyerLockonConfirmResponseHudCoupon {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'code': json['code'],
-    'savingLabel': json['savingLabel'],
-    'measured': json['measured'],
-  };
+	if (json == null) return json;
+	return {
+		'code': json['code'],
+		'savingLabel': json['savingLabel'],
+		'measured': json['measured'],
+	};
 }
-
 export function CreateBuyerLockonConfirmResponseHudCouponToJSON(value?: CreateBuyerLockonConfirmResponseHudCoupon | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'code': value.code,
-    'savingLabel': value.savingLabel,
-    'measured': value.measured,
-  };
+	if (value == null) return value;
+	return {
+		'code': value.code,
+		'savingLabel': value.savingLabel,
+		'measured': value.measured,
+	};
 }
-

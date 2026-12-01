@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  CreateWorldExperiencePlacePackageUpdateResponseData,
-  CreateWorldExperiencePlacePackageUpdateResponseDataFromJSON,
-  CreateWorldExperiencePlacePackageUpdateResponseDataFromJSONTyped,
-  CreateWorldExperiencePlacePackageUpdateResponseDataToJSON,
-} from './CreateWorldExperiencePlacePackageUpdateResponseData.ts';
-
+import { CreateWorldExperiencePlacePackageUpdateResponseData, CreateWorldExperiencePlacePackageUpdateResponseDataFromJSON, CreateWorldExperiencePlacePackageUpdateResponseDataToJSON } from './CreateWorldExperiencePlacePackageUpdateResponseData.ts';
 export interface CreateWorldExperiencePlacePackageUpdateResponse {
-  data: CreateWorldExperiencePlacePackageUpdateResponseData;
+	data: CreateWorldExperiencePlacePackageUpdateResponseData;
 }
-
 export function CreateWorldExperiencePlacePackageUpdateResponseFromJSON(json: any): CreateWorldExperiencePlacePackageUpdateResponse {
-  return CreateWorldExperiencePlacePackageUpdateResponseFromJSONTyped(json, false);
+	return CreateWorldExperiencePlacePackageUpdateResponseFromJSONTyped(json, false);
 }
-
 export function CreateWorldExperiencePlacePackageUpdateResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateWorldExperiencePlacePackageUpdateResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': CreateWorldExperiencePlacePackageUpdateResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': CreateWorldExperiencePlacePackageUpdateResponseDataFromJSON(json['data']),
+	};
 }
-
 export function CreateWorldExperiencePlacePackageUpdateResponseToJSON(value?: CreateWorldExperiencePlacePackageUpdateResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': CreateWorldExperiencePlacePackageUpdateResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': CreateWorldExperiencePlacePackageUpdateResponseDataToJSON(value.data),
+	};
 }
-

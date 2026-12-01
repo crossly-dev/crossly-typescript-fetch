@@ -1,32 +1,18 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateWorldParentalChildrenUnlinkRequest {
-  pin: string;
+	pin: string;
 }
-
 export function CreateWorldParentalChildrenUnlinkRequestFromJSON(json: any): CreateWorldParentalChildrenUnlinkRequest {
-  return CreateWorldParentalChildrenUnlinkRequestFromJSONTyped(json, false);
+	return CreateWorldParentalChildrenUnlinkRequestFromJSONTyped(json, false);
 }
-
 export function CreateWorldParentalChildrenUnlinkRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateWorldParentalChildrenUnlinkRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'pin': json['pin'],
-  };
+	if (json == null) return json;
+	return {
+		'pin': json['pin'],
+	};
 }
-
 export function CreateWorldParentalChildrenUnlinkRequestToJSON(value?: CreateWorldParentalChildrenUnlinkRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'pin': value.pin,
-  };
+	if (value == null) return value;
+	return {
+		'pin': value.pin,
+	};
 }
-

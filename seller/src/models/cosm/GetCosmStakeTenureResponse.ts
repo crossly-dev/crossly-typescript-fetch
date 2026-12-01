@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  GetCosmStakeTenureResponseData,
-  GetCosmStakeTenureResponseDataFromJSON,
-  GetCosmStakeTenureResponseDataFromJSONTyped,
-  GetCosmStakeTenureResponseDataToJSON,
-} from './GetCosmStakeTenureResponseData.ts';
-
+import { GetCosmStakeTenureResponseData, GetCosmStakeTenureResponseDataFromJSON, GetCosmStakeTenureResponseDataToJSON } from './GetCosmStakeTenureResponseData.ts';
 export interface GetCosmStakeTenureResponse {
-  data: GetCosmStakeTenureResponseData;
+	data: GetCosmStakeTenureResponseData;
 }
-
 export function GetCosmStakeTenureResponseFromJSON(json: any): GetCosmStakeTenureResponse {
-  return GetCosmStakeTenureResponseFromJSONTyped(json, false);
+	return GetCosmStakeTenureResponseFromJSONTyped(json, false);
 }
-
 export function GetCosmStakeTenureResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetCosmStakeTenureResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': GetCosmStakeTenureResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': GetCosmStakeTenureResponseDataFromJSON(json['data']),
+	};
 }
-
 export function GetCosmStakeTenureResponseToJSON(value?: GetCosmStakeTenureResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': GetCosmStakeTenureResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': GetCosmStakeTenureResponseDataToJSON(value.data),
+	};
 }
-

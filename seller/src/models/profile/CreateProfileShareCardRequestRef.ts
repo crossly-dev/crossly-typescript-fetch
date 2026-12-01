@@ -1,35 +1,21 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateProfileShareCardRequestRef {
-  key?: string;
-  timeframe?: string;
+	key?: string;
+	timeframe?: string;
 }
-
 export function CreateProfileShareCardRequestRefFromJSON(json: any): CreateProfileShareCardRequestRef {
-  return CreateProfileShareCardRequestRefFromJSONTyped(json, false);
+	return CreateProfileShareCardRequestRefFromJSONTyped(json, false);
 }
-
 export function CreateProfileShareCardRequestRefFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateProfileShareCardRequestRef {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'key': !exists(json, 'key') ? undefined : json['key'],
-    'timeframe': !exists(json, 'timeframe') ? undefined : json['timeframe'],
-  };
+	if (json == null) return json;
+	return {
+		'key': json['key'] ?? undefined,
+		'timeframe': json['timeframe'] ?? undefined,
+	};
 }
-
 export function CreateProfileShareCardRequestRefToJSON(value?: CreateProfileShareCardRequestRef | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'key': value.key,
-    'timeframe': value.timeframe,
-  };
+	if (value == null) return value;
+	return {
+		'key': value.key,
+		'timeframe': value.timeframe,
+	};
 }
-

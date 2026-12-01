@@ -1,53 +1,39 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface ListVaultMarketShareSeryAppraisalsItem {
-  id: string;
-  cents: number;
-  source: string;
-  appraiser?: string | null;
-  statementId?: string | null;
-  hash?: string | null;
-  note?: string | null;
-  appraisedAt: string;
+	id: string;
+	cents: number;
+	source: string;
+	appraiser?: string | null;
+	statementId?: string | null;
+	hash?: string | null;
+	note?: string | null;
+	appraisedAt: string;
 }
-
 export function ListVaultMarketShareSeryAppraisalsItemFromJSON(json: any): ListVaultMarketShareSeryAppraisalsItem {
-  return ListVaultMarketShareSeryAppraisalsItemFromJSONTyped(json, false);
+	return ListVaultMarketShareSeryAppraisalsItemFromJSONTyped(json, false);
 }
-
 export function ListVaultMarketShareSeryAppraisalsItemFromJSONTyped(json: any, ignoreDiscriminator: boolean): ListVaultMarketShareSeryAppraisalsItem {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'id': json['id'],
-    'cents': json['cents'],
-    'source': json['source'],
-    'appraiser': !exists(json, 'appraiser') ? undefined : json['appraiser'],
-    'statementId': !exists(json, 'statementId') ? undefined : json['statementId'],
-    'hash': !exists(json, 'hash') ? undefined : json['hash'],
-    'note': !exists(json, 'note') ? undefined : json['note'],
-    'appraisedAt': json['appraisedAt'],
-  };
+	if (json == null) return json;
+	return {
+		'id': json['id'],
+		'cents': json['cents'],
+		'source': json['source'],
+		'appraiser': json['appraiser'] ?? undefined,
+		'statementId': json['statementId'] ?? undefined,
+		'hash': json['hash'] ?? undefined,
+		'note': json['note'] ?? undefined,
+		'appraisedAt': json['appraisedAt'],
+	};
 }
-
 export function ListVaultMarketShareSeryAppraisalsItemToJSON(value?: ListVaultMarketShareSeryAppraisalsItem | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'id': value.id,
-    'cents': value.cents,
-    'source': value.source,
-    'appraiser': value.appraiser,
-    'statementId': value.statementId,
-    'hash': value.hash,
-    'note': value.note,
-    'appraisedAt': value.appraisedAt,
-  };
+	if (value == null) return value;
+	return {
+		'id': value.id,
+		'cents': value.cents,
+		'source': value.source,
+		'appraiser': value.appraiser,
+		'statementId': value.statementId,
+		'hash': value.hash,
+		'note': value.note,
+		'appraisedAt': value.appraisedAt,
+	};
 }
-

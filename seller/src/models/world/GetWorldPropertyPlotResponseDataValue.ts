@@ -1,38 +1,24 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface GetWorldPropertyPlotResponseDataValue {
-  lastSaleCents?: number | null;
-  lastSoldAt?: string | null;
-  estimateCents: number;
+	lastSaleCents?: number | null;
+	lastSoldAt?: string | null;
+	estimateCents: number;
 }
-
 export function GetWorldPropertyPlotResponseDataValueFromJSON(json: any): GetWorldPropertyPlotResponseDataValue {
-  return GetWorldPropertyPlotResponseDataValueFromJSONTyped(json, false);
+	return GetWorldPropertyPlotResponseDataValueFromJSONTyped(json, false);
 }
-
 export function GetWorldPropertyPlotResponseDataValueFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetWorldPropertyPlotResponseDataValue {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'lastSaleCents': !exists(json, 'lastSaleCents') ? undefined : json['lastSaleCents'],
-    'lastSoldAt': !exists(json, 'lastSoldAt') ? undefined : json['lastSoldAt'],
-    'estimateCents': json['estimateCents'],
-  };
+	if (json == null) return json;
+	return {
+		'lastSaleCents': json['lastSaleCents'] ?? undefined,
+		'lastSoldAt': json['lastSoldAt'] ?? undefined,
+		'estimateCents': json['estimateCents'],
+	};
 }
-
 export function GetWorldPropertyPlotResponseDataValueToJSON(value?: GetWorldPropertyPlotResponseDataValue | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'lastSaleCents': value.lastSaleCents,
-    'lastSoldAt': value.lastSoldAt,
-    'estimateCents': value.estimateCents,
-  };
+	if (value == null) return value;
+	return {
+		'lastSaleCents': value.lastSaleCents,
+		'lastSoldAt': value.lastSoldAt,
+		'estimateCents': value.estimateCents,
+	};
 }
-

@@ -1,38 +1,24 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface UpdateSponsoredAdBillingAutoTopupRequest {
-  enabled: boolean;
-  thresholdCents?: number;
-  amountCents?: number;
+	enabled: boolean;
+	thresholdCents?: number;
+	amountCents?: number;
 }
-
 export function UpdateSponsoredAdBillingAutoTopupRequestFromJSON(json: any): UpdateSponsoredAdBillingAutoTopupRequest {
-  return UpdateSponsoredAdBillingAutoTopupRequestFromJSONTyped(json, false);
+	return UpdateSponsoredAdBillingAutoTopupRequestFromJSONTyped(json, false);
 }
-
 export function UpdateSponsoredAdBillingAutoTopupRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpdateSponsoredAdBillingAutoTopupRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'enabled': json['enabled'],
-    'thresholdCents': !exists(json, 'thresholdCents') ? undefined : json['thresholdCents'],
-    'amountCents': !exists(json, 'amountCents') ? undefined : json['amountCents'],
-  };
+	if (json == null) return json;
+	return {
+		'enabled': json['enabled'],
+		'thresholdCents': json['thresholdCents'] ?? undefined,
+		'amountCents': json['amountCents'] ?? undefined,
+	};
 }
-
 export function UpdateSponsoredAdBillingAutoTopupRequestToJSON(value?: UpdateSponsoredAdBillingAutoTopupRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'enabled': value.enabled,
-    'thresholdCents': value.thresholdCents,
-    'amountCents': value.amountCents,
-  };
+	if (value == null) return value;
+	return {
+		'enabled': value.enabled,
+		'thresholdCents': value.thresholdCents,
+		'amountCents': value.amountCents,
+	};
 }
-

@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  GetBookReceiptInboxReceiptResponseData,
-  GetBookReceiptInboxReceiptResponseDataFromJSON,
-  GetBookReceiptInboxReceiptResponseDataFromJSONTyped,
-  GetBookReceiptInboxReceiptResponseDataToJSON,
-} from './GetBookReceiptInboxReceiptResponseData.ts';
-
+import { GetBookReceiptInboxReceiptResponseData, GetBookReceiptInboxReceiptResponseDataFromJSON, GetBookReceiptInboxReceiptResponseDataToJSON } from './GetBookReceiptInboxReceiptResponseData.ts';
 export interface GetBookReceiptInboxReceiptResponse {
-  data: GetBookReceiptInboxReceiptResponseData;
+	data: GetBookReceiptInboxReceiptResponseData;
 }
-
 export function GetBookReceiptInboxReceiptResponseFromJSON(json: any): GetBookReceiptInboxReceiptResponse {
-  return GetBookReceiptInboxReceiptResponseFromJSONTyped(json, false);
+	return GetBookReceiptInboxReceiptResponseFromJSONTyped(json, false);
 }
-
 export function GetBookReceiptInboxReceiptResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetBookReceiptInboxReceiptResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': GetBookReceiptInboxReceiptResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': GetBookReceiptInboxReceiptResponseDataFromJSON(json['data']),
+	};
 }
-
 export function GetBookReceiptInboxReceiptResponseToJSON(value?: GetBookReceiptInboxReceiptResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': GetBookReceiptInboxReceiptResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': GetBookReceiptInboxReceiptResponseDataToJSON(value.data),
+	};
 }
-

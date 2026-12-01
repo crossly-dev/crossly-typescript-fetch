@@ -1,4 +1,3 @@
-import { exists, mapValues } from '../../runtime.ts';
 /**
  * The product a pinch would be confirming, when the action is `confirm`.
  * 
@@ -9,51 +8,36 @@ import { exists, mapValues } from '../../runtime.ts';
  * offered.
  */
 export interface CreateBuyerLockonConfirmResponseHudConfirm {
-  /**
-   * Where it came from, so a confirmation can be validated.
-   */
-  identifierNs: string;
-  identifierValue: string;
-  title: string;
-  imageUrl?: string | null;
-  priceCents?: number | null;
-  storeName?: string | null;
+	/** Where it came from, so a confirmation can be validated. */
+	identifierNs: string;
+	identifierValue: string;
+	title: string;
+	imageUrl?: string | null;
+	priceCents?: number | null;
+	storeName?: string | null;
 }
-
 export function CreateBuyerLockonConfirmResponseHudConfirmFromJSON(json: any): CreateBuyerLockonConfirmResponseHudConfirm {
-  return CreateBuyerLockonConfirmResponseHudConfirmFromJSONTyped(json, false);
+	return CreateBuyerLockonConfirmResponseHudConfirmFromJSONTyped(json, false);
 }
-
 export function CreateBuyerLockonConfirmResponseHudConfirmFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateBuyerLockonConfirmResponseHudConfirm {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'identifierNs': json['identifierNs'],
-    'identifierValue': json['identifierValue'],
-    'title': json['title'],
-    'imageUrl': !exists(json, 'imageUrl') ? undefined : json['imageUrl'],
-    'priceCents': !exists(json, 'priceCents') ? undefined : json['priceCents'],
-    'storeName': !exists(json, 'storeName') ? undefined : json['storeName'],
-  };
+	if (json == null) return json;
+	return {
+		'identifierNs': json['identifierNs'],
+		'identifierValue': json['identifierValue'],
+		'title': json['title'],
+		'imageUrl': json['imageUrl'] ?? undefined,
+		'priceCents': json['priceCents'] ?? undefined,
+		'storeName': json['storeName'] ?? undefined,
+	};
 }
-
 export function CreateBuyerLockonConfirmResponseHudConfirmToJSON(value?: CreateBuyerLockonConfirmResponseHudConfirm | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'identifierNs': value.identifierNs,
-    'identifierValue': value.identifierValue,
-    'title': value.title,
-    'imageUrl': value.imageUrl,
-    'priceCents': value.priceCents,
-    'storeName': value.storeName,
-  };
+	if (value == null) return value;
+	return {
+		'identifierNs': value.identifierNs,
+		'identifierValue': value.identifierValue,
+		'title': value.title,
+		'imageUrl': value.imageUrl,
+		'priceCents': value.priceCents,
+		'storeName': value.storeName,
+	};
 }
-

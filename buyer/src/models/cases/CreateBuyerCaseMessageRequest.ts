@@ -1,41 +1,23 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateBuyerCaseMessageRequest {
-  /**
-   * The message.
-   */
-  body: string;
-  /**
-   * Optional image URLs.
-   */
-  attachmentUrls?: Array<string>;
+	/** The message. */
+	body: string;
+	/** Optional image URLs. */
+	attachmentUrls?: Array<string>;
 }
-
 export function CreateBuyerCaseMessageRequestFromJSON(json: any): CreateBuyerCaseMessageRequest {
-  return CreateBuyerCaseMessageRequestFromJSONTyped(json, false);
+	return CreateBuyerCaseMessageRequestFromJSONTyped(json, false);
 }
-
 export function CreateBuyerCaseMessageRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateBuyerCaseMessageRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'body': json['body'],
-    'attachmentUrls': !exists(json, 'attachmentUrls') ? undefined : json['attachmentUrls'],
-  };
+	if (json == null) return json;
+	return {
+		'body': json['body'],
+		'attachmentUrls': json['attachmentUrls'] ?? undefined,
+	};
 }
-
 export function CreateBuyerCaseMessageRequestToJSON(value?: CreateBuyerCaseMessageRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'body': value.body,
-    'attachmentUrls': value.attachmentUrls,
-  };
+	if (value == null) return value;
+	return {
+		'body': value.body,
+		'attachmentUrls': value.attachmentUrls,
+	};
 }
-

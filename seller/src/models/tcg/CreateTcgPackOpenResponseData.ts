@@ -1,32 +1,18 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateTcgPackOpenResponseData {
-  cards: Array<string>;
+	cards: Array<string>;
 }
-
 export function CreateTcgPackOpenResponseDataFromJSON(json: any): CreateTcgPackOpenResponseData {
-  return CreateTcgPackOpenResponseDataFromJSONTyped(json, false);
+	return CreateTcgPackOpenResponseDataFromJSONTyped(json, false);
 }
-
 export function CreateTcgPackOpenResponseDataFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateTcgPackOpenResponseData {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'cards': json['cards'],
-  };
+	if (json == null) return json;
+	return {
+		'cards': json['cards'],
+	};
 }
-
 export function CreateTcgPackOpenResponseDataToJSON(value?: CreateTcgPackOpenResponseData | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'cards': value.cards,
-  };
+	if (value == null) return value;
+	return {
+		'cards': value.cards,
+	};
 }
-

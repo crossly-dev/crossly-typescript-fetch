@@ -1,32 +1,18 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateDetectedEventEventRejectRequest {
-  itemId?: string;
+	itemId?: string;
 }
-
 export function CreateDetectedEventEventRejectRequestFromJSON(json: any): CreateDetectedEventEventRejectRequest {
-  return CreateDetectedEventEventRejectRequestFromJSONTyped(json, false);
+	return CreateDetectedEventEventRejectRequestFromJSONTyped(json, false);
 }
-
 export function CreateDetectedEventEventRejectRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateDetectedEventEventRejectRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'itemId': !exists(json, 'itemId') ? undefined : json['itemId'],
-  };
+	if (json == null) return json;
+	return {
+		'itemId': json['itemId'] ?? undefined,
+	};
 }
-
 export function CreateDetectedEventEventRejectRequestToJSON(value?: CreateDetectedEventEventRejectRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'itemId': value.itemId,
-  };
+	if (value == null) return value;
+	return {
+		'itemId': value.itemId,
+	};
 }
-

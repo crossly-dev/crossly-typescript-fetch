@@ -1,32 +1,18 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateAccountReconfirmDeletionRequest {
-  confirmEmail?: string;
+	confirmEmail?: string;
 }
-
 export function CreateAccountReconfirmDeletionRequestFromJSON(json: any): CreateAccountReconfirmDeletionRequest {
-  return CreateAccountReconfirmDeletionRequestFromJSONTyped(json, false);
+	return CreateAccountReconfirmDeletionRequestFromJSONTyped(json, false);
 }
-
 export function CreateAccountReconfirmDeletionRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateAccountReconfirmDeletionRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'confirmEmail': !exists(json, 'confirmEmail') ? undefined : json['confirmEmail'],
-  };
+	if (json == null) return json;
+	return {
+		'confirmEmail': json['confirmEmail'] ?? undefined,
+	};
 }
-
 export function CreateAccountReconfirmDeletionRequestToJSON(value?: CreateAccountReconfirmDeletionRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'confirmEmail': value.confirmEmail,
-  };
+	if (value == null) return value;
+	return {
+		'confirmEmail': value.confirmEmail,
+	};
 }
-

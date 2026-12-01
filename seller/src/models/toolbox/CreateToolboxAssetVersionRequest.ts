@@ -1,42 +1,22 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  CreateToolboxAssetRequestPayload,
-  CreateToolboxAssetRequestPayloadFromJSON,
-  CreateToolboxAssetRequestPayloadFromJSONTyped,
-  CreateToolboxAssetRequestPayloadToJSON,
-} from './CreateToolboxAssetRequestPayload.ts';
-
+import { CreateToolboxAssetRequestPayload, CreateToolboxAssetRequestPayloadFromJSON, CreateToolboxAssetRequestPayloadToJSON } from './CreateToolboxAssetRequestPayload.ts';
 export interface CreateToolboxAssetVersionRequest {
-  payload: CreateToolboxAssetRequestPayload;
-  notes?: string;
+	payload: CreateToolboxAssetRequestPayload;
+	notes?: string;
 }
-
 export function CreateToolboxAssetVersionRequestFromJSON(json: any): CreateToolboxAssetVersionRequest {
-  return CreateToolboxAssetVersionRequestFromJSONTyped(json, false);
+	return CreateToolboxAssetVersionRequestFromJSONTyped(json, false);
 }
-
 export function CreateToolboxAssetVersionRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateToolboxAssetVersionRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'payload': CreateToolboxAssetRequestPayloadFromJSON(json['payload']),
-    'notes': !exists(json, 'notes') ? undefined : json['notes'],
-  };
+	if (json == null) return json;
+	return {
+		'payload': CreateToolboxAssetRequestPayloadFromJSON(json['payload']),
+		'notes': json['notes'] ?? undefined,
+	};
 }
-
 export function CreateToolboxAssetVersionRequestToJSON(value?: CreateToolboxAssetVersionRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'payload': CreateToolboxAssetRequestPayloadToJSON(value.payload),
-    'notes': value.notes,
-  };
+	if (value == null) return value;
+	return {
+		'payload': CreateToolboxAssetRequestPayloadToJSON(value.payload),
+		'notes': value.notes,
+	};
 }
-

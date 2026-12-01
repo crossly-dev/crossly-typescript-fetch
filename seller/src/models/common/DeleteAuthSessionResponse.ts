@@ -1,32 +1,18 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface DeleteAuthSessionResponse {
-  revokedCount: number;
+	revokedCount: number;
 }
-
 export function DeleteAuthSessionResponseFromJSON(json: any): DeleteAuthSessionResponse {
-  return DeleteAuthSessionResponseFromJSONTyped(json, false);
+	return DeleteAuthSessionResponseFromJSONTyped(json, false);
 }
-
 export function DeleteAuthSessionResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): DeleteAuthSessionResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'revokedCount': json['revokedCount'],
-  };
+	if (json == null) return json;
+	return {
+		'revokedCount': json['revokedCount'],
+	};
 }
-
 export function DeleteAuthSessionResponseToJSON(value?: DeleteAuthSessionResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'revokedCount': value.revokedCount,
-  };
+	if (value == null) return value;
+	return {
+		'revokedCount': value.revokedCount,
+	};
 }
-

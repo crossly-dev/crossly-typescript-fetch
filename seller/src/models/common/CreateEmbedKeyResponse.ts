@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  CreateEmbedKeyResponseData,
-  CreateEmbedKeyResponseDataFromJSON,
-  CreateEmbedKeyResponseDataFromJSONTyped,
-  CreateEmbedKeyResponseDataToJSON,
-} from './CreateEmbedKeyResponseData.ts';
-
+import { CreateEmbedKeyResponseData, CreateEmbedKeyResponseDataFromJSON, CreateEmbedKeyResponseDataToJSON } from './CreateEmbedKeyResponseData.ts';
 export interface CreateEmbedKeyResponse {
-  data: CreateEmbedKeyResponseData;
+	data: CreateEmbedKeyResponseData;
 }
-
 export function CreateEmbedKeyResponseFromJSON(json: any): CreateEmbedKeyResponse {
-  return CreateEmbedKeyResponseFromJSONTyped(json, false);
+	return CreateEmbedKeyResponseFromJSONTyped(json, false);
 }
-
 export function CreateEmbedKeyResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateEmbedKeyResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': CreateEmbedKeyResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': CreateEmbedKeyResponseDataFromJSON(json['data']),
+	};
 }
-
 export function CreateEmbedKeyResponseToJSON(value?: CreateEmbedKeyResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': CreateEmbedKeyResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': CreateEmbedKeyResponseDataToJSON(value.data),
+	};
 }
-

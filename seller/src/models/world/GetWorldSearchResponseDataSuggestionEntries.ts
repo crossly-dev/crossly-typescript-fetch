@@ -1,194 +1,157 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface GetWorldSearchResponseDataSuggestionEntries {
-  rank: number;
-  value: number;
-  genre: GetWorldSearchResponseDataSuggestionEntriesGenreEnum;
-  devices: Array<string>;
-  /**
-   * Most players one server holds (null: unknown).
-   */
-  maxPlayers?: number | null;
-  up: number;
-  down: number;
-  /**
-   * Whole-number thumbs-up percentage (null: no votes yet).
-   */
-  thumbsUp?: number | null;
-  favorites: number;
-  /**
-   * Paid placement (06 section 9): `label` is then always "Sponsored".
-   */
-  sponsored: boolean;
-  label?: string | null;
-  campaignId?: string | null;
-  /**
-   * The seller behind a Worlds experience, linking back to their shop (buyer-led discovery).
-   */
-  shop?: { [key: string]: any; } | null;
-  /**
-   * A Carnival game's square icon (1176 media role "icon", approved; falls back to the thumbnail). `thumbnail` is then
-   * the creator's thumbnail role, else the first approved screenshot, else the experience icon. Absent elsewhere.
-   */
-  icon?: string | null;
-  key: string;
-  kind: GetWorldSearchResponseDataSuggestionEntriesKindEnum;
-  row: GetWorldSearchResponseDataSuggestionEntriesRowEnum;
-  /**
-   * Position in the layout: 0..11 the portal ring, then the rest.
-   */
-  slot: number;
-  title: string;
-  /**
-   * ASCII, short: the creator, or what it is.
-   */
-  subtitle: string;
-  thumbnail?: string | null;
-  rating: GetWorldSearchResponseDataSuggestionEntriesRatingEnum;
-  /**
-   * Content descriptors from the rating questionnaire (IARC style), shown with the badge on every surface.
-   */
-  descriptors?: Array<string> | null;
-  stars?: { [key: string]: any; } | null;
-  /**
-   * Players in it now (every api container, refreshed every few seconds).
-   */
-  ccu: number;
-  /**
-   * Your friends in it now (mutual follows), at most five named; `friendsCount` is all of them.
-   */
-  friends: Array<{ [key: string]: any; }>;
-  friendsCount: number;
-  firstParty: boolean;
-  /**
-   * In its guaranteed test impressions ("New & rising").
-   */
-  newAndRising: boolean;
-  /**
-   * The ranking composite over the last 28 days (discoveryScore).
-   */
-  score: number;
-  play: { [key: string]: any; };
+	rank: number;
+	value: number;
+	genre: GetWorldSearchResponseDataSuggestionEntriesGenreEnum;
+	devices: Array<string>;
+	/** Most players one server holds (null: unknown). */
+	maxPlayers?: number | null;
+	up: number;
+	down: number;
+	/** Whole-number thumbs-up percentage (null: no votes yet). */
+	thumbsUp?: number | null;
+	favorites: number;
+	/** Paid placement (06 section 9): `label` is then always "Sponsored". */
+	sponsored: boolean;
+	label?: string | null;
+	campaignId?: string | null;
+	/** The seller behind a Worlds experience, linking back to their shop (buyer-led discovery). */
+	shop?: { [key: string]: any; } | null;
+	/**
+	 * A Carnival game's square icon (1176 media role "icon", approved; falls back to the thumbnail). `thumbnail` is then
+	 * the creator's thumbnail role, else the first approved screenshot, else the experience icon. Absent elsewhere.
+	 */
+	icon?: string | null;
+	key: string;
+	kind: GetWorldSearchResponseDataSuggestionEntriesKindEnum;
+	row: GetWorldSearchResponseDataSuggestionEntriesRowEnum;
+	/** Position in the layout: 0..11 the portal ring, then the rest. */
+	slot: number;
+	title: string;
+	/** ASCII, short: the creator, or what it is. */
+	subtitle: string;
+	thumbnail?: string | null;
+	rating: GetWorldSearchResponseDataSuggestionEntriesRatingEnum;
+	/** Content descriptors from the rating questionnaire (IARC style), shown with the badge on every surface. */
+	descriptors?: Array<string> | null;
+	stars?: { [key: string]: any; } | null;
+	/** Players in it now (every api container, refreshed every few seconds). */
+	ccu: number;
+	/** Your friends in it now (mutual follows), at most five named; `friendsCount` is all of them. */
+	friends: Array<{ [key: string]: any; }>;
+	friendsCount: number;
+	firstParty: boolean;
+	/** In its guaranteed test impressions ("New & rising"). */
+	newAndRising: boolean;
+	/** The ranking composite over the last 28 days (discoveryScore). */
+	score: number;
+	play: { [key: string]: any; };
 }
-
 export enum GetWorldSearchResponseDataSuggestionEntriesGenreEnum {
-  Shopping = 'shopping',
-  Other = 'other',
-  Social = 'social',
-  Strategy = 'strategy',
-  Hangout = 'hangout',
-  Simulation = 'simulation',
-  Obby = 'obby',
-  Adventure = 'adventure',
-  Roleplay = 'roleplay',
-  Sports = 'sports',
-  Arcade = 'arcade',
-  CardGames = 'card_games'
+	Shopping = 'shopping',
+	Other = 'other',
+	Social = 'social',
+	Strategy = 'strategy',
+	Hangout = 'hangout',
+	Simulation = 'simulation',
+	Obby = 'obby',
+	Adventure = 'adventure',
+	Roleplay = 'roleplay',
+	Sports = 'sports',
+	Arcade = 'arcade',
+	CardGames = 'card_games'
 }/**
 */
 export enum GetWorldSearchResponseDataSuggestionEntriesKindEnum {
-  Worlds = 'worlds',
-  Classic = 'classic',
-  FirstParty = 'first_party',
-  TcgTable = 'tcg_table'
+	Worlds = 'worlds',
+	Classic = 'classic',
+	FirstParty = 'first_party',
+	TcgTable = 'tcg_table'
 }/**
 */
 export enum GetWorldSearchResponseDataSuggestionEntriesRowEnum {
-  New = 'new',
-  Top = 'top',
-  Friends = 'friends',
-  More = 'more'
+	New = 'new',
+	Top = 'top',
+	Friends = 'friends',
+	More = 'more'
 }/**
 */
 export enum GetWorldSearchResponseDataSuggestionEntriesRatingEnum {
-  Everyone = 'everyone',
-  Teen = 'teen',
-  Mature = 'mature'
+	Everyone = 'everyone',
+	Teen = 'teen',
+	Mature = 'mature'
 }
-
 export function GetWorldSearchResponseDataSuggestionEntriesFromJSON(json: any): GetWorldSearchResponseDataSuggestionEntries {
-  return GetWorldSearchResponseDataSuggestionEntriesFromJSONTyped(json, false);
+	return GetWorldSearchResponseDataSuggestionEntriesFromJSONTyped(json, false);
 }
-
 export function GetWorldSearchResponseDataSuggestionEntriesFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetWorldSearchResponseDataSuggestionEntries {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'rank': json['rank'],
-    'value': json['value'],
-    'genre': json['genre'],
-    'devices': json['devices'],
-    'maxPlayers': !exists(json, 'maxPlayers') ? undefined : json['maxPlayers'],
-    'up': json['up'],
-    'down': json['down'],
-    'thumbsUp': !exists(json, 'thumbsUp') ? undefined : json['thumbsUp'],
-    'favorites': json['favorites'],
-    'sponsored': json['sponsored'],
-    'label': !exists(json, 'label') ? undefined : json['label'],
-    'campaignId': !exists(json, 'campaignId') ? undefined : json['campaignId'],
-    'shop': !exists(json, 'shop') ? undefined : json['shop'],
-    'icon': !exists(json, 'icon') ? undefined : json['icon'],
-    'key': json['key'],
-    'kind': json['kind'],
-    'row': json['row'],
-    'slot': json['slot'],
-    'title': json['title'],
-    'subtitle': json['subtitle'],
-    'thumbnail': !exists(json, 'thumbnail') ? undefined : json['thumbnail'],
-    'rating': json['rating'],
-    'descriptors': !exists(json, 'descriptors') ? undefined : json['descriptors'],
-    'stars': !exists(json, 'stars') ? undefined : json['stars'],
-    'ccu': json['ccu'],
-    'friends': json['friends'],
-    'friendsCount': json['friendsCount'],
-    'firstParty': json['firstParty'],
-    'newAndRising': json['newAndRising'],
-    'score': json['score'],
-    'play': json['play'],
-  };
+	if (json == null) return json;
+	return {
+		'rank': json['rank'],
+		'value': json['value'],
+		'genre': json['genre'],
+		'devices': json['devices'],
+		'maxPlayers': json['maxPlayers'] ?? undefined,
+		'up': json['up'],
+		'down': json['down'],
+		'thumbsUp': json['thumbsUp'] ?? undefined,
+		'favorites': json['favorites'],
+		'sponsored': json['sponsored'],
+		'label': json['label'] ?? undefined,
+		'campaignId': json['campaignId'] ?? undefined,
+		'shop': json['shop'] ?? undefined,
+		'icon': json['icon'] ?? undefined,
+		'key': json['key'],
+		'kind': json['kind'],
+		'row': json['row'],
+		'slot': json['slot'],
+		'title': json['title'],
+		'subtitle': json['subtitle'],
+		'thumbnail': json['thumbnail'] ?? undefined,
+		'rating': json['rating'],
+		'descriptors': json['descriptors'] ?? undefined,
+		'stars': json['stars'] ?? undefined,
+		'ccu': json['ccu'],
+		'friends': json['friends'],
+		'friendsCount': json['friendsCount'],
+		'firstParty': json['firstParty'],
+		'newAndRising': json['newAndRising'],
+		'score': json['score'],
+		'play': json['play'],
+	};
 }
-
 export function GetWorldSearchResponseDataSuggestionEntriesToJSON(value?: GetWorldSearchResponseDataSuggestionEntries | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'rank': value.rank,
-    'value': value.value,
-    'genre': value.genre,
-    'devices': value.devices,
-    'maxPlayers': value.maxPlayers,
-    'up': value.up,
-    'down': value.down,
-    'thumbsUp': value.thumbsUp,
-    'favorites': value.favorites,
-    'sponsored': value.sponsored,
-    'label': value.label,
-    'campaignId': value.campaignId,
-    'shop': value.shop,
-    'icon': value.icon,
-    'key': value.key,
-    'kind': value.kind,
-    'row': value.row,
-    'slot': value.slot,
-    'title': value.title,
-    'subtitle': value.subtitle,
-    'thumbnail': value.thumbnail,
-    'rating': value.rating,
-    'descriptors': value.descriptors,
-    'stars': value.stars,
-    'ccu': value.ccu,
-    'friends': value.friends,
-    'friendsCount': value.friendsCount,
-    'firstParty': value.firstParty,
-    'newAndRising': value.newAndRising,
-    'score': value.score,
-    'play': value.play,
-  };
+	if (value == null) return value;
+	return {
+		'rank': value.rank,
+		'value': value.value,
+		'genre': value.genre,
+		'devices': value.devices,
+		'maxPlayers': value.maxPlayers,
+		'up': value.up,
+		'down': value.down,
+		'thumbsUp': value.thumbsUp,
+		'favorites': value.favorites,
+		'sponsored': value.sponsored,
+		'label': value.label,
+		'campaignId': value.campaignId,
+		'shop': value.shop,
+		'icon': value.icon,
+		'key': value.key,
+		'kind': value.kind,
+		'row': value.row,
+		'slot': value.slot,
+		'title': value.title,
+		'subtitle': value.subtitle,
+		'thumbnail': value.thumbnail,
+		'rating': value.rating,
+		'descriptors': value.descriptors,
+		'stars': value.stars,
+		'ccu': value.ccu,
+		'friends': value.friends,
+		'friendsCount': value.friendsCount,
+		'firstParty': value.firstParty,
+		'newAndRising': value.newAndRising,
+		'score': value.score,
+		'play': value.play,
+	};
 }
-

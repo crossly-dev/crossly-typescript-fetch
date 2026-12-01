@@ -1,35 +1,21 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateDetectedEventSimulateImpactRequest {
-  rules: Array<{ [key: string]: any; }>;
-  days?: number;
+	rules: Array<{ [key: string]: any; }>;
+	days?: number;
 }
-
 export function CreateDetectedEventSimulateImpactRequestFromJSON(json: any): CreateDetectedEventSimulateImpactRequest {
-  return CreateDetectedEventSimulateImpactRequestFromJSONTyped(json, false);
+	return CreateDetectedEventSimulateImpactRequestFromJSONTyped(json, false);
 }
-
 export function CreateDetectedEventSimulateImpactRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateDetectedEventSimulateImpactRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'rules': json['rules'],
-    'days': !exists(json, 'days') ? undefined : json['days'],
-  };
+	if (json == null) return json;
+	return {
+		'rules': json['rules'],
+		'days': json['days'] ?? undefined,
+	};
 }
-
 export function CreateDetectedEventSimulateImpactRequestToJSON(value?: CreateDetectedEventSimulateImpactRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'rules': value.rules,
-    'days': value.days,
-  };
+	if (value == null) return value;
+	return {
+		'rules': value.rules,
+		'days': value.days,
+	};
 }
-

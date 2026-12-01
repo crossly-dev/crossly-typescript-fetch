@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  GetAccountIdentityVerificationResponseData,
-  GetAccountIdentityVerificationResponseDataFromJSON,
-  GetAccountIdentityVerificationResponseDataFromJSONTyped,
-  GetAccountIdentityVerificationResponseDataToJSON,
-} from './GetAccountIdentityVerificationResponseData.ts';
-
+import { GetAccountIdentityVerificationResponseData, GetAccountIdentityVerificationResponseDataFromJSON, GetAccountIdentityVerificationResponseDataToJSON } from './GetAccountIdentityVerificationResponseData.ts';
 export interface GetAccountIdentityVerificationResponse {
-  data: GetAccountIdentityVerificationResponseData;
+	data: GetAccountIdentityVerificationResponseData;
 }
-
 export function GetAccountIdentityVerificationResponseFromJSON(json: any): GetAccountIdentityVerificationResponse {
-  return GetAccountIdentityVerificationResponseFromJSONTyped(json, false);
+	return GetAccountIdentityVerificationResponseFromJSONTyped(json, false);
 }
-
 export function GetAccountIdentityVerificationResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetAccountIdentityVerificationResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': GetAccountIdentityVerificationResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': GetAccountIdentityVerificationResponseDataFromJSON(json['data']),
+	};
 }
-
 export function GetAccountIdentityVerificationResponseToJSON(value?: GetAccountIdentityVerificationResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': GetAccountIdentityVerificationResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': GetAccountIdentityVerificationResponseDataToJSON(value.data),
+	};
 }
-

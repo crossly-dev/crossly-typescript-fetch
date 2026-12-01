@@ -1,32 +1,18 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateWebhookTestRequest {
-  event?: string;
+	event?: string;
 }
-
 export function CreateWebhookTestRequestFromJSON(json: any): CreateWebhookTestRequest {
-  return CreateWebhookTestRequestFromJSONTyped(json, false);
+	return CreateWebhookTestRequestFromJSONTyped(json, false);
 }
-
 export function CreateWebhookTestRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateWebhookTestRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'event': !exists(json, 'event') ? undefined : json['event'],
-  };
+	if (json == null) return json;
+	return {
+		'event': json['event'] ?? undefined,
+	};
 }
-
 export function CreateWebhookTestRequestToJSON(value?: CreateWebhookTestRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'event': value.event,
-  };
+	if (value == null) return value;
+	return {
+		'event': value.event,
+	};
 }
-

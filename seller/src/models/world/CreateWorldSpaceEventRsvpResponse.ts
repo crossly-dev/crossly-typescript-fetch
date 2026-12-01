@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  CreateWorldSpaceEventRsvpRequest,
-  CreateWorldSpaceEventRsvpRequestFromJSON,
-  CreateWorldSpaceEventRsvpRequestFromJSONTyped,
-  CreateWorldSpaceEventRsvpRequestToJSON,
-} from './CreateWorldSpaceEventRsvpRequest.ts';
-
+import { CreateWorldSpaceEventRsvpRequest, CreateWorldSpaceEventRsvpRequestFromJSON, CreateWorldSpaceEventRsvpRequestToJSON } from './CreateWorldSpaceEventRsvpRequest.ts';
 export interface CreateWorldSpaceEventRsvpResponse {
-  data: CreateWorldSpaceEventRsvpRequest;
+	data: CreateWorldSpaceEventRsvpRequest;
 }
-
 export function CreateWorldSpaceEventRsvpResponseFromJSON(json: any): CreateWorldSpaceEventRsvpResponse {
-  return CreateWorldSpaceEventRsvpResponseFromJSONTyped(json, false);
+	return CreateWorldSpaceEventRsvpResponseFromJSONTyped(json, false);
 }
-
 export function CreateWorldSpaceEventRsvpResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateWorldSpaceEventRsvpResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': CreateWorldSpaceEventRsvpRequestFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': CreateWorldSpaceEventRsvpRequestFromJSON(json['data']),
+	};
 }
-
 export function CreateWorldSpaceEventRsvpResponseToJSON(value?: CreateWorldSpaceEventRsvpResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': CreateWorldSpaceEventRsvpRequestToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': CreateWorldSpaceEventRsvpRequestToJSON(value.data),
+	};
 }
-

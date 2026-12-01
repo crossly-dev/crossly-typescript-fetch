@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  CreateBuyerTogetherResponseData,
-  CreateBuyerTogetherResponseDataFromJSON,
-  CreateBuyerTogetherResponseDataFromJSONTyped,
-  CreateBuyerTogetherResponseDataToJSON,
-} from './CreateBuyerTogetherResponseData.ts';
-
+import { CreateBuyerTogetherResponseData, CreateBuyerTogetherResponseDataFromJSON, CreateBuyerTogetherResponseDataToJSON } from './CreateBuyerTogetherResponseData.ts';
 export interface CreateBuyerTogetherResponse {
-  data: CreateBuyerTogetherResponseData;
+	data: CreateBuyerTogetherResponseData;
 }
-
 export function CreateBuyerTogetherResponseFromJSON(json: any): CreateBuyerTogetherResponse {
-  return CreateBuyerTogetherResponseFromJSONTyped(json, false);
+	return CreateBuyerTogetherResponseFromJSONTyped(json, false);
 }
-
 export function CreateBuyerTogetherResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateBuyerTogetherResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': CreateBuyerTogetherResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': CreateBuyerTogetherResponseDataFromJSON(json['data']),
+	};
 }
-
 export function CreateBuyerTogetherResponseToJSON(value?: CreateBuyerTogetherResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': CreateBuyerTogetherResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': CreateBuyerTogetherResponseDataToJSON(value.data),
+	};
 }
-

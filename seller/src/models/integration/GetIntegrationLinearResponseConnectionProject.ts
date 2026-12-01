@@ -1,35 +1,21 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface GetIntegrationLinearResponseConnectionProject {
-  id: string;
-  name?: string | null;
+	id: string;
+	name?: string | null;
 }
-
 export function GetIntegrationLinearResponseConnectionProjectFromJSON(json: any): GetIntegrationLinearResponseConnectionProject {
-  return GetIntegrationLinearResponseConnectionProjectFromJSONTyped(json, false);
+	return GetIntegrationLinearResponseConnectionProjectFromJSONTyped(json, false);
 }
-
 export function GetIntegrationLinearResponseConnectionProjectFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetIntegrationLinearResponseConnectionProject {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'id': json['id'],
-    'name': !exists(json, 'name') ? undefined : json['name'],
-  };
+	if (json == null) return json;
+	return {
+		'id': json['id'],
+		'name': json['name'] ?? undefined,
+	};
 }
-
 export function GetIntegrationLinearResponseConnectionProjectToJSON(value?: GetIntegrationLinearResponseConnectionProject | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'id': value.id,
-    'name': value.name,
-  };
+	if (value == null) return value;
+	return {
+		'id': value.id,
+		'name': value.name,
+	};
 }
-

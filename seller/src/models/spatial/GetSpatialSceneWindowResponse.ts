@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  GetSpatialSceneWindowResponseData,
-  GetSpatialSceneWindowResponseDataFromJSON,
-  GetSpatialSceneWindowResponseDataFromJSONTyped,
-  GetSpatialSceneWindowResponseDataToJSON,
-} from './GetSpatialSceneWindowResponseData.ts';
-
+import { GetSpatialSceneWindowResponseData, GetSpatialSceneWindowResponseDataFromJSON, GetSpatialSceneWindowResponseDataToJSON } from './GetSpatialSceneWindowResponseData.ts';
 export interface GetSpatialSceneWindowResponse {
-  data: GetSpatialSceneWindowResponseData;
+	data: GetSpatialSceneWindowResponseData;
 }
-
 export function GetSpatialSceneWindowResponseFromJSON(json: any): GetSpatialSceneWindowResponse {
-  return GetSpatialSceneWindowResponseFromJSONTyped(json, false);
+	return GetSpatialSceneWindowResponseFromJSONTyped(json, false);
 }
-
 export function GetSpatialSceneWindowResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetSpatialSceneWindowResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': GetSpatialSceneWindowResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': GetSpatialSceneWindowResponseDataFromJSON(json['data']),
+	};
 }
-
 export function GetSpatialSceneWindowResponseToJSON(value?: GetSpatialSceneWindowResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': GetSpatialSceneWindowResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': GetSpatialSceneWindowResponseDataToJSON(value.data),
+	};
 }
-

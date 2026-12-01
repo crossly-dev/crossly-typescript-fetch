@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  UpdateProductionPoResponsePo,
-  UpdateProductionPoResponsePoFromJSON,
-  UpdateProductionPoResponsePoFromJSONTyped,
-  UpdateProductionPoResponsePoToJSON,
-} from './UpdateProductionPoResponsePo.ts';
-
+import { UpdateProductionPoResponsePo, UpdateProductionPoResponsePoFromJSON, UpdateProductionPoResponsePoToJSON } from './UpdateProductionPoResponsePo.ts';
 export interface UpdateProductionPoResponse {
-  po: UpdateProductionPoResponsePo;
+	po: UpdateProductionPoResponsePo;
 }
-
 export function UpdateProductionPoResponseFromJSON(json: any): UpdateProductionPoResponse {
-  return UpdateProductionPoResponseFromJSONTyped(json, false);
+	return UpdateProductionPoResponseFromJSONTyped(json, false);
 }
-
 export function UpdateProductionPoResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpdateProductionPoResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'po': UpdateProductionPoResponsePoFromJSON(json['po']),
-  };
+	if (json == null) return json;
+	return {
+		'po': UpdateProductionPoResponsePoFromJSON(json['po']),
+	};
 }
-
 export function UpdateProductionPoResponseToJSON(value?: UpdateProductionPoResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'po': UpdateProductionPoResponsePoToJSON(value.po),
-  };
+	if (value == null) return value;
+	return {
+		'po': UpdateProductionPoResponsePoToJSON(value.po),
+	};
 }
-

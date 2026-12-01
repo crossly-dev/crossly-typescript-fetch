@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  GetPayoutWalletResponseData,
-  GetPayoutWalletResponseDataFromJSON,
-  GetPayoutWalletResponseDataFromJSONTyped,
-  GetPayoutWalletResponseDataToJSON,
-} from './GetPayoutWalletResponseData.ts';
-
+import { GetPayoutWalletResponseData, GetPayoutWalletResponseDataFromJSON, GetPayoutWalletResponseDataToJSON } from './GetPayoutWalletResponseData.ts';
 export interface GetPayoutWalletResponse {
-  data: GetPayoutWalletResponseData;
+	data: GetPayoutWalletResponseData;
 }
-
 export function GetPayoutWalletResponseFromJSON(json: any): GetPayoutWalletResponse {
-  return GetPayoutWalletResponseFromJSONTyped(json, false);
+	return GetPayoutWalletResponseFromJSONTyped(json, false);
 }
-
 export function GetPayoutWalletResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetPayoutWalletResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': GetPayoutWalletResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': GetPayoutWalletResponseDataFromJSON(json['data']),
+	};
 }
-
 export function GetPayoutWalletResponseToJSON(value?: GetPayoutWalletResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': GetPayoutWalletResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': GetPayoutWalletResponseDataToJSON(value.data),
+	};
 }
-

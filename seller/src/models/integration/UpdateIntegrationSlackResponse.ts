@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  GetIntegrationSlackResponseInstallations,
-  GetIntegrationSlackResponseInstallationsFromJSON,
-  GetIntegrationSlackResponseInstallationsFromJSONTyped,
-  GetIntegrationSlackResponseInstallationsToJSON,
-} from './GetIntegrationSlackResponseInstallations.ts';
-
+import { GetIntegrationSlackResponseInstallations, GetIntegrationSlackResponseInstallationsFromJSON, GetIntegrationSlackResponseInstallationsToJSON } from './GetIntegrationSlackResponseInstallations.ts';
 export interface UpdateIntegrationSlackResponse {
-  installation: GetIntegrationSlackResponseInstallations;
+	installation: GetIntegrationSlackResponseInstallations;
 }
-
 export function UpdateIntegrationSlackResponseFromJSON(json: any): UpdateIntegrationSlackResponse {
-  return UpdateIntegrationSlackResponseFromJSONTyped(json, false);
+	return UpdateIntegrationSlackResponseFromJSONTyped(json, false);
 }
-
 export function UpdateIntegrationSlackResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpdateIntegrationSlackResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'installation': GetIntegrationSlackResponseInstallationsFromJSON(json['installation']),
-  };
+	if (json == null) return json;
+	return {
+		'installation': GetIntegrationSlackResponseInstallationsFromJSON(json['installation']),
+	};
 }
-
 export function UpdateIntegrationSlackResponseToJSON(value?: UpdateIntegrationSlackResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'installation': GetIntegrationSlackResponseInstallationsToJSON(value.installation),
-  };
+	if (value == null) return value;
+	return {
+		'installation': GetIntegrationSlackResponseInstallationsToJSON(value.installation),
+	};
 }
-

@@ -1,38 +1,24 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface GetBuyerListingAudioSummaryResponseData {
-  text: string;
-  audioUrl?: string | null;
-  canGenerate: boolean;
+	text: string;
+	audioUrl?: string | null;
+	canGenerate: boolean;
 }
-
 export function GetBuyerListingAudioSummaryResponseDataFromJSON(json: any): GetBuyerListingAudioSummaryResponseData {
-  return GetBuyerListingAudioSummaryResponseDataFromJSONTyped(json, false);
+	return GetBuyerListingAudioSummaryResponseDataFromJSONTyped(json, false);
 }
-
 export function GetBuyerListingAudioSummaryResponseDataFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetBuyerListingAudioSummaryResponseData {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'text': json['text'],
-    'audioUrl': !exists(json, 'audioUrl') ? undefined : json['audioUrl'],
-    'canGenerate': json['canGenerate'],
-  };
+	if (json == null) return json;
+	return {
+		'text': json['text'],
+		'audioUrl': json['audioUrl'] ?? undefined,
+		'canGenerate': json['canGenerate'],
+	};
 }
-
 export function GetBuyerListingAudioSummaryResponseDataToJSON(value?: GetBuyerListingAudioSummaryResponseData | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'text': value.text,
-    'audioUrl': value.audioUrl,
-    'canGenerate': value.canGenerate,
-  };
+	if (value == null) return value;
+	return {
+		'text': value.text,
+		'audioUrl': value.audioUrl,
+		'canGenerate': value.canGenerate,
+	};
 }
-

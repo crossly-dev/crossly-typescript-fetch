@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  CreateCbxClaimResponseData,
-  CreateCbxClaimResponseDataFromJSON,
-  CreateCbxClaimResponseDataFromJSONTyped,
-  CreateCbxClaimResponseDataToJSON,
-} from './CreateCbxClaimResponseData.ts';
-
+import { CreateCbxClaimResponseData, CreateCbxClaimResponseDataFromJSON, CreateCbxClaimResponseDataToJSON } from './CreateCbxClaimResponseData.ts';
 export interface CreateCbxClaimResponse {
-  data: CreateCbxClaimResponseData;
+	data: CreateCbxClaimResponseData;
 }
-
 export function CreateCbxClaimResponseFromJSON(json: any): CreateCbxClaimResponse {
-  return CreateCbxClaimResponseFromJSONTyped(json, false);
+	return CreateCbxClaimResponseFromJSONTyped(json, false);
 }
-
 export function CreateCbxClaimResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateCbxClaimResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': CreateCbxClaimResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': CreateCbxClaimResponseDataFromJSON(json['data']),
+	};
 }
-
 export function CreateCbxClaimResponseToJSON(value?: CreateCbxClaimResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': CreateCbxClaimResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': CreateCbxClaimResponseDataToJSON(value.data),
+	};
 }
-

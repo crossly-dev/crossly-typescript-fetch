@@ -1,174 +1,140 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  GetWholesaleOverviewResponseDataProfileInvoiceSettings,
-  GetWholesaleOverviewResponseDataProfileInvoiceSettingsFromJSON,
-  GetWholesaleOverviewResponseDataProfileInvoiceSettingsFromJSONTyped,
-  GetWholesaleOverviewResponseDataProfileInvoiceSettingsToJSON,
-} from './GetWholesaleOverviewResponseDataProfileInvoiceSettings.ts';
-import {
-  GetWholesaleOverviewResponseDataProfileInvoiceSettingsResolved,
-  GetWholesaleOverviewResponseDataProfileInvoiceSettingsResolvedFromJSON,
-  GetWholesaleOverviewResponseDataProfileInvoiceSettingsResolvedFromJSONTyped,
-  GetWholesaleOverviewResponseDataProfileInvoiceSettingsResolvedToJSON,
-} from './GetWholesaleOverviewResponseDataProfileInvoiceSettingsResolved.ts';
-import {
-  GetWholesaleOverviewResponseDataProfileShipsFrom,
-  GetWholesaleOverviewResponseDataProfileShipsFromFromJSON,
-  GetWholesaleOverviewResponseDataProfileShipsFromFromJSONTyped,
-  GetWholesaleOverviewResponseDataProfileShipsFromToJSON,
-} from './GetWholesaleOverviewResponseDataProfileShipsFrom.ts';
-import {
-  GetWholesaleProfileResponseDataBuyerRequirements,
-  GetWholesaleProfileResponseDataBuyerRequirementsFromJSON,
-  GetWholesaleProfileResponseDataBuyerRequirementsFromJSONTyped,
-  GetWholesaleProfileResponseDataBuyerRequirementsToJSON,
-} from './GetWholesaleProfileResponseDataBuyerRequirements.ts';
-
+import { exists } from '../../runtime.ts';
+import { GetWholesaleOverviewResponseDataProfileInvoiceSettings, GetWholesaleOverviewResponseDataProfileInvoiceSettingsFromJSON, GetWholesaleOverviewResponseDataProfileInvoiceSettingsToJSON } from './GetWholesaleOverviewResponseDataProfileInvoiceSettings.ts';
+import { GetWholesaleOverviewResponseDataProfileInvoiceSettingsResolved, GetWholesaleOverviewResponseDataProfileInvoiceSettingsResolvedFromJSON, GetWholesaleOverviewResponseDataProfileInvoiceSettingsResolvedToJSON } from './GetWholesaleOverviewResponseDataProfileInvoiceSettingsResolved.ts';
+import { GetWholesaleOverviewResponseDataProfileShipsFrom, GetWholesaleOverviewResponseDataProfileShipsFromFromJSON, GetWholesaleOverviewResponseDataProfileShipsFromToJSON } from './GetWholesaleOverviewResponseDataProfileShipsFrom.ts';
+import { GetWholesaleProfileResponseDataBuyerRequirements, GetWholesaleProfileResponseDataBuyerRequirementsFromJSON, GetWholesaleProfileResponseDataBuyerRequirementsToJSON } from './GetWholesaleProfileResponseDataBuyerRequirements.ts';
 export interface GetWholesaleProfileResponseData {
-  id: string;
-  createdAt: Date;
-  updatedAt: Date;
-  storefrontId?: string | null;
-  minOrderQuantity?: number | null;
-  sellerUserId: string;
-  contactEmail?: string | null;
-  minOrderCents?: number | null;
-  tagline?: string | null;
-  logoUrl?: string | null;
-  bannerUrl?: string | null;
-  returnPolicy?: string | null;
-  shippingPresetId?: string | null;
-  returnPresetId?: string | null;
-  paymentPresetId?: string | null;
-  requiresBusinessVerification: boolean;
-  directoryCategories: Array<string>;
-  shipsFromRegion?: string | null;
-  directoryBlurb?: string | null;
-  casePack?: number | null;
-  leadTimeDays?: number | null;
-  priceVisibility?: string | null;
-  maxPerOrder?: number | null;
-  backorder?: string | null;
-  companyName?: string | null;
-  shipsFrom?: GetWholesaleOverviewResponseDataProfileShipsFrom | null;
-  paymentTermsOffered: Array<string>;
-  directoryListed: boolean;
-  invoicingEnabled: boolean;
-  invoiceSettings?: GetWholesaleOverviewResponseDataProfileInvoiceSettings | null;
-  brandsCarried: Array<string>;
-  yearFounded?: number | null;
-  minFirstOrderCents?: number | null;
-  minReorderCents?: number | null;
-  buyerRequirements?: GetWholesaleProfileResponseDataBuyerRequirements | null;
-  tradeRewardsBps?: number | null;
-  acceptsFunding: boolean;
-  saved: boolean;
-  legacyStoreless: boolean;
-  invoiceSettingsResolved: GetWholesaleOverviewResponseDataProfileInvoiceSettingsResolved;
+	id: string;
+	createdAt: Date;
+	updatedAt: Date;
+	storefrontId?: string | null;
+	minOrderQuantity?: number | null;
+	sellerUserId: string;
+	contactEmail?: string | null;
+	minOrderCents?: number | null;
+	tagline?: string | null;
+	logoUrl?: string | null;
+	bannerUrl?: string | null;
+	returnPolicy?: string | null;
+	shippingPresetId?: string | null;
+	returnPresetId?: string | null;
+	paymentPresetId?: string | null;
+	requiresBusinessVerification: boolean;
+	directoryCategories: Array<string>;
+	shipsFromRegion?: string | null;
+	directoryBlurb?: string | null;
+	casePack?: number | null;
+	leadTimeDays?: number | null;
+	priceVisibility?: string | null;
+	maxPerOrder?: number | null;
+	backorder?: string | null;
+	companyName?: string | null;
+	shipsFrom?: GetWholesaleOverviewResponseDataProfileShipsFrom | null;
+	paymentTermsOffered: Array<string>;
+	directoryListed: boolean;
+	invoicingEnabled: boolean;
+	invoiceSettings?: GetWholesaleOverviewResponseDataProfileInvoiceSettings | null;
+	brandsCarried: Array<string>;
+	yearFounded?: number | null;
+	minFirstOrderCents?: number | null;
+	minReorderCents?: number | null;
+	buyerRequirements?: GetWholesaleProfileResponseDataBuyerRequirements | null;
+	tradeRewardsBps?: number | null;
+	acceptsFunding: boolean;
+	saved: boolean;
+	legacyStoreless: boolean;
+	invoiceSettingsResolved: GetWholesaleOverviewResponseDataProfileInvoiceSettingsResolved;
 }
-
 export function GetWholesaleProfileResponseDataFromJSON(json: any): GetWholesaleProfileResponseData {
-  return GetWholesaleProfileResponseDataFromJSONTyped(json, false);
+	return GetWholesaleProfileResponseDataFromJSONTyped(json, false);
 }
-
 export function GetWholesaleProfileResponseDataFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetWholesaleProfileResponseData {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'id': json['id'],
-    'createdAt': (new Date(json['createdAt'])),
-    'updatedAt': (new Date(json['updatedAt'])),
-    'storefrontId': !exists(json, 'storefrontId') ? undefined : json['storefrontId'],
-    'minOrderQuantity': !exists(json, 'minOrderQuantity') ? undefined : json['minOrderQuantity'],
-    'sellerUserId': json['sellerUserId'],
-    'contactEmail': !exists(json, 'contactEmail') ? undefined : json['contactEmail'],
-    'minOrderCents': !exists(json, 'minOrderCents') ? undefined : json['minOrderCents'],
-    'tagline': !exists(json, 'tagline') ? undefined : json['tagline'],
-    'logoUrl': !exists(json, 'logoUrl') ? undefined : json['logoUrl'],
-    'bannerUrl': !exists(json, 'bannerUrl') ? undefined : json['bannerUrl'],
-    'returnPolicy': !exists(json, 'returnPolicy') ? undefined : json['returnPolicy'],
-    'shippingPresetId': !exists(json, 'shippingPresetId') ? undefined : json['shippingPresetId'],
-    'returnPresetId': !exists(json, 'returnPresetId') ? undefined : json['returnPresetId'],
-    'paymentPresetId': !exists(json, 'paymentPresetId') ? undefined : json['paymentPresetId'],
-    'requiresBusinessVerification': json['requiresBusinessVerification'],
-    'directoryCategories': json['directoryCategories'],
-    'shipsFromRegion': !exists(json, 'shipsFromRegion') ? undefined : json['shipsFromRegion'],
-    'directoryBlurb': !exists(json, 'directoryBlurb') ? undefined : json['directoryBlurb'],
-    'casePack': !exists(json, 'casePack') ? undefined : json['casePack'],
-    'leadTimeDays': !exists(json, 'leadTimeDays') ? undefined : json['leadTimeDays'],
-    'priceVisibility': !exists(json, 'priceVisibility') ? undefined : json['priceVisibility'],
-    'maxPerOrder': !exists(json, 'maxPerOrder') ? undefined : json['maxPerOrder'],
-    'backorder': !exists(json, 'backorder') ? undefined : json['backorder'],
-    'companyName': !exists(json, 'companyName') ? undefined : json['companyName'],
-    'shipsFrom': !exists(json, 'shipsFrom') ? undefined : GetWholesaleOverviewResponseDataProfileShipsFromFromJSON(json['shipsFrom']),
-    'paymentTermsOffered': json['paymentTermsOffered'],
-    'directoryListed': json['directoryListed'],
-    'invoicingEnabled': json['invoicingEnabled'],
-    'invoiceSettings': !exists(json, 'invoiceSettings') ? undefined : GetWholesaleOverviewResponseDataProfileInvoiceSettingsFromJSON(json['invoiceSettings']),
-    'brandsCarried': json['brandsCarried'],
-    'yearFounded': !exists(json, 'yearFounded') ? undefined : json['yearFounded'],
-    'minFirstOrderCents': !exists(json, 'minFirstOrderCents') ? undefined : json['minFirstOrderCents'],
-    'minReorderCents': !exists(json, 'minReorderCents') ? undefined : json['minReorderCents'],
-    'buyerRequirements': !exists(json, 'buyerRequirements') ? undefined : GetWholesaleProfileResponseDataBuyerRequirementsFromJSON(json['buyerRequirements']),
-    'tradeRewardsBps': !exists(json, 'tradeRewardsBps') ? undefined : json['tradeRewardsBps'],
-    'acceptsFunding': json['acceptsFunding'],
-    'saved': json['saved'],
-    'legacyStoreless': json['legacyStoreless'],
-    'invoiceSettingsResolved': GetWholesaleOverviewResponseDataProfileInvoiceSettingsResolvedFromJSON(json['invoiceSettingsResolved']),
-  };
+	if (json == null) return json;
+	return {
+		'id': json['id'],
+		'createdAt': (new Date(json['createdAt'])),
+		'updatedAt': (new Date(json['updatedAt'])),
+		'storefrontId': json['storefrontId'] ?? undefined,
+		'minOrderQuantity': json['minOrderQuantity'] ?? undefined,
+		'sellerUserId': json['sellerUserId'],
+		'contactEmail': json['contactEmail'] ?? undefined,
+		'minOrderCents': json['minOrderCents'] ?? undefined,
+		'tagline': json['tagline'] ?? undefined,
+		'logoUrl': json['logoUrl'] ?? undefined,
+		'bannerUrl': json['bannerUrl'] ?? undefined,
+		'returnPolicy': json['returnPolicy'] ?? undefined,
+		'shippingPresetId': json['shippingPresetId'] ?? undefined,
+		'returnPresetId': json['returnPresetId'] ?? undefined,
+		'paymentPresetId': json['paymentPresetId'] ?? undefined,
+		'requiresBusinessVerification': json['requiresBusinessVerification'],
+		'directoryCategories': json['directoryCategories'],
+		'shipsFromRegion': json['shipsFromRegion'] ?? undefined,
+		'directoryBlurb': json['directoryBlurb'] ?? undefined,
+		'casePack': json['casePack'] ?? undefined,
+		'leadTimeDays': json['leadTimeDays'] ?? undefined,
+		'priceVisibility': json['priceVisibility'] ?? undefined,
+		'maxPerOrder': json['maxPerOrder'] ?? undefined,
+		'backorder': json['backorder'] ?? undefined,
+		'companyName': json['companyName'] ?? undefined,
+		'shipsFrom': !exists(json, 'shipsFrom') ? undefined : GetWholesaleOverviewResponseDataProfileShipsFromFromJSON(json['shipsFrom']),
+		'paymentTermsOffered': json['paymentTermsOffered'],
+		'directoryListed': json['directoryListed'],
+		'invoicingEnabled': json['invoicingEnabled'],
+		'invoiceSettings': !exists(json, 'invoiceSettings') ? undefined : GetWholesaleOverviewResponseDataProfileInvoiceSettingsFromJSON(json['invoiceSettings']),
+		'brandsCarried': json['brandsCarried'],
+		'yearFounded': json['yearFounded'] ?? undefined,
+		'minFirstOrderCents': json['minFirstOrderCents'] ?? undefined,
+		'minReorderCents': json['minReorderCents'] ?? undefined,
+		'buyerRequirements': !exists(json, 'buyerRequirements') ? undefined : GetWholesaleProfileResponseDataBuyerRequirementsFromJSON(json['buyerRequirements']),
+		'tradeRewardsBps': json['tradeRewardsBps'] ?? undefined,
+		'acceptsFunding': json['acceptsFunding'],
+		'saved': json['saved'],
+		'legacyStoreless': json['legacyStoreless'],
+		'invoiceSettingsResolved': GetWholesaleOverviewResponseDataProfileInvoiceSettingsResolvedFromJSON(json['invoiceSettingsResolved']),
+	};
 }
-
 export function GetWholesaleProfileResponseDataToJSON(value?: GetWholesaleProfileResponseData | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'id': value.id,
-    'createdAt': (value.createdAt.toISOString()),
-    'updatedAt': (value.updatedAt.toISOString()),
-    'storefrontId': value.storefrontId,
-    'minOrderQuantity': value.minOrderQuantity,
-    'sellerUserId': value.sellerUserId,
-    'contactEmail': value.contactEmail,
-    'minOrderCents': value.minOrderCents,
-    'tagline': value.tagline,
-    'logoUrl': value.logoUrl,
-    'bannerUrl': value.bannerUrl,
-    'returnPolicy': value.returnPolicy,
-    'shippingPresetId': value.shippingPresetId,
-    'returnPresetId': value.returnPresetId,
-    'paymentPresetId': value.paymentPresetId,
-    'requiresBusinessVerification': value.requiresBusinessVerification,
-    'directoryCategories': value.directoryCategories,
-    'shipsFromRegion': value.shipsFromRegion,
-    'directoryBlurb': value.directoryBlurb,
-    'casePack': value.casePack,
-    'leadTimeDays': value.leadTimeDays,
-    'priceVisibility': value.priceVisibility,
-    'maxPerOrder': value.maxPerOrder,
-    'backorder': value.backorder,
-    'companyName': value.companyName,
-    'shipsFrom': GetWholesaleOverviewResponseDataProfileShipsFromToJSON(value.shipsFrom),
-    'paymentTermsOffered': value.paymentTermsOffered,
-    'directoryListed': value.directoryListed,
-    'invoicingEnabled': value.invoicingEnabled,
-    'invoiceSettings': GetWholesaleOverviewResponseDataProfileInvoiceSettingsToJSON(value.invoiceSettings),
-    'brandsCarried': value.brandsCarried,
-    'yearFounded': value.yearFounded,
-    'minFirstOrderCents': value.minFirstOrderCents,
-    'minReorderCents': value.minReorderCents,
-    'buyerRequirements': GetWholesaleProfileResponseDataBuyerRequirementsToJSON(value.buyerRequirements),
-    'tradeRewardsBps': value.tradeRewardsBps,
-    'acceptsFunding': value.acceptsFunding,
-    'saved': value.saved,
-    'legacyStoreless': value.legacyStoreless,
-    'invoiceSettingsResolved': GetWholesaleOverviewResponseDataProfileInvoiceSettingsResolvedToJSON(value.invoiceSettingsResolved),
-  };
+	if (value == null) return value;
+	return {
+		'id': value.id,
+		'createdAt': (value.createdAt.toISOString()),
+		'updatedAt': (value.updatedAt.toISOString()),
+		'storefrontId': value.storefrontId,
+		'minOrderQuantity': value.minOrderQuantity,
+		'sellerUserId': value.sellerUserId,
+		'contactEmail': value.contactEmail,
+		'minOrderCents': value.minOrderCents,
+		'tagline': value.tagline,
+		'logoUrl': value.logoUrl,
+		'bannerUrl': value.bannerUrl,
+		'returnPolicy': value.returnPolicy,
+		'shippingPresetId': value.shippingPresetId,
+		'returnPresetId': value.returnPresetId,
+		'paymentPresetId': value.paymentPresetId,
+		'requiresBusinessVerification': value.requiresBusinessVerification,
+		'directoryCategories': value.directoryCategories,
+		'shipsFromRegion': value.shipsFromRegion,
+		'directoryBlurb': value.directoryBlurb,
+		'casePack': value.casePack,
+		'leadTimeDays': value.leadTimeDays,
+		'priceVisibility': value.priceVisibility,
+		'maxPerOrder': value.maxPerOrder,
+		'backorder': value.backorder,
+		'companyName': value.companyName,
+		'shipsFrom': GetWholesaleOverviewResponseDataProfileShipsFromToJSON(value.shipsFrom),
+		'paymentTermsOffered': value.paymentTermsOffered,
+		'directoryListed': value.directoryListed,
+		'invoicingEnabled': value.invoicingEnabled,
+		'invoiceSettings': GetWholesaleOverviewResponseDataProfileInvoiceSettingsToJSON(value.invoiceSettings),
+		'brandsCarried': value.brandsCarried,
+		'yearFounded': value.yearFounded,
+		'minFirstOrderCents': value.minFirstOrderCents,
+		'minReorderCents': value.minReorderCents,
+		'buyerRequirements': GetWholesaleProfileResponseDataBuyerRequirementsToJSON(value.buyerRequirements),
+		'tradeRewardsBps': value.tradeRewardsBps,
+		'acceptsFunding': value.acceptsFunding,
+		'saved': value.saved,
+		'legacyStoreless': value.legacyStoreless,
+		'invoiceSettingsResolved': GetWholesaleOverviewResponseDataProfileInvoiceSettingsResolvedToJSON(value.invoiceSettingsResolved),
+	};
 }
-

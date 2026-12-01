@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  CreateBuyerGiftCardRedeemResponseData,
-  CreateBuyerGiftCardRedeemResponseDataFromJSON,
-  CreateBuyerGiftCardRedeemResponseDataFromJSONTyped,
-  CreateBuyerGiftCardRedeemResponseDataToJSON,
-} from './CreateBuyerGiftCardRedeemResponseData.ts';
-
+import { CreateBuyerGiftCardRedeemResponseData, CreateBuyerGiftCardRedeemResponseDataFromJSON, CreateBuyerGiftCardRedeemResponseDataToJSON } from './CreateBuyerGiftCardRedeemResponseData.ts';
 export interface CreateBuyerGiftCardRedeemResponse {
-  data: CreateBuyerGiftCardRedeemResponseData;
+	data: CreateBuyerGiftCardRedeemResponseData;
 }
-
 export function CreateBuyerGiftCardRedeemResponseFromJSON(json: any): CreateBuyerGiftCardRedeemResponse {
-  return CreateBuyerGiftCardRedeemResponseFromJSONTyped(json, false);
+	return CreateBuyerGiftCardRedeemResponseFromJSONTyped(json, false);
 }
-
 export function CreateBuyerGiftCardRedeemResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateBuyerGiftCardRedeemResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': CreateBuyerGiftCardRedeemResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': CreateBuyerGiftCardRedeemResponseDataFromJSON(json['data']),
+	};
 }
-
 export function CreateBuyerGiftCardRedeemResponseToJSON(value?: CreateBuyerGiftCardRedeemResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': CreateBuyerGiftCardRedeemResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': CreateBuyerGiftCardRedeemResponseDataToJSON(value.data),
+	};
 }
-

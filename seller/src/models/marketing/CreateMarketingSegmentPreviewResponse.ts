@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  CreateMarketingSegmentPreviewResponseData,
-  CreateMarketingSegmentPreviewResponseDataFromJSON,
-  CreateMarketingSegmentPreviewResponseDataFromJSONTyped,
-  CreateMarketingSegmentPreviewResponseDataToJSON,
-} from './CreateMarketingSegmentPreviewResponseData.ts';
-
+import { CreateMarketingSegmentPreviewResponseData, CreateMarketingSegmentPreviewResponseDataFromJSON, CreateMarketingSegmentPreviewResponseDataToJSON } from './CreateMarketingSegmentPreviewResponseData.ts';
 export interface CreateMarketingSegmentPreviewResponse {
-  data: CreateMarketingSegmentPreviewResponseData;
+	data: CreateMarketingSegmentPreviewResponseData;
 }
-
 export function CreateMarketingSegmentPreviewResponseFromJSON(json: any): CreateMarketingSegmentPreviewResponse {
-  return CreateMarketingSegmentPreviewResponseFromJSONTyped(json, false);
+	return CreateMarketingSegmentPreviewResponseFromJSONTyped(json, false);
 }
-
 export function CreateMarketingSegmentPreviewResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateMarketingSegmentPreviewResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': CreateMarketingSegmentPreviewResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': CreateMarketingSegmentPreviewResponseDataFromJSON(json['data']),
+	};
 }
-
 export function CreateMarketingSegmentPreviewResponseToJSON(value?: CreateMarketingSegmentPreviewResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': CreateMarketingSegmentPreviewResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': CreateMarketingSegmentPreviewResponseDataToJSON(value.data),
+	};
 }
-

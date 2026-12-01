@@ -1,32 +1,18 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateWorldExperiencePlaytesterRequest {
-  handle: string;
+	handle: string;
 }
-
 export function CreateWorldExperiencePlaytesterRequestFromJSON(json: any): CreateWorldExperiencePlaytesterRequest {
-  return CreateWorldExperiencePlaytesterRequestFromJSONTyped(json, false);
+	return CreateWorldExperiencePlaytesterRequestFromJSONTyped(json, false);
 }
-
 export function CreateWorldExperiencePlaytesterRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateWorldExperiencePlaytesterRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'handle': json['handle'],
-  };
+	if (json == null) return json;
+	return {
+		'handle': json['handle'],
+	};
 }
-
 export function CreateWorldExperiencePlaytesterRequestToJSON(value?: CreateWorldExperiencePlaytesterRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'handle': value.handle,
-  };
+	if (value == null) return value;
+	return {
+		'handle': value.handle,
+	};
 }
-

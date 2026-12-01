@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  CreateBuyerWishlistInviteResponseData,
-  CreateBuyerWishlistInviteResponseDataFromJSON,
-  CreateBuyerWishlistInviteResponseDataFromJSONTyped,
-  CreateBuyerWishlistInviteResponseDataToJSON,
-} from './CreateBuyerWishlistInviteResponseData.ts';
-
+import { CreateBuyerWishlistInviteResponseData, CreateBuyerWishlistInviteResponseDataFromJSON, CreateBuyerWishlistInviteResponseDataToJSON } from './CreateBuyerWishlistInviteResponseData.ts';
 export interface CreateBuyerWishlistInviteResponse {
-  data: CreateBuyerWishlistInviteResponseData;
+	data: CreateBuyerWishlistInviteResponseData;
 }
-
 export function CreateBuyerWishlistInviteResponseFromJSON(json: any): CreateBuyerWishlistInviteResponse {
-  return CreateBuyerWishlistInviteResponseFromJSONTyped(json, false);
+	return CreateBuyerWishlistInviteResponseFromJSONTyped(json, false);
 }
-
 export function CreateBuyerWishlistInviteResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateBuyerWishlistInviteResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': CreateBuyerWishlistInviteResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': CreateBuyerWishlistInviteResponseDataFromJSON(json['data']),
+	};
 }
-
 export function CreateBuyerWishlistInviteResponseToJSON(value?: CreateBuyerWishlistInviteResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': CreateBuyerWishlistInviteResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': CreateBuyerWishlistInviteResponseDataToJSON(value.data),
+	};
 }
-

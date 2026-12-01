@@ -1,48 +1,29 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  GetVaultMarketGradingOrderResponseOrderTrackingSendIn,
-  GetVaultMarketGradingOrderResponseOrderTrackingSendInFromJSON,
-  GetVaultMarketGradingOrderResponseOrderTrackingSendInFromJSONTyped,
-  GetVaultMarketGradingOrderResponseOrderTrackingSendInToJSON,
-} from './GetVaultMarketGradingOrderResponseOrderTrackingSendIn.ts';
-
+import { exists } from '../../runtime.ts';
+import { GetVaultMarketGradingOrderResponseOrderTrackingSendIn, GetVaultMarketGradingOrderResponseOrderTrackingSendInFromJSON, GetVaultMarketGradingOrderResponseOrderTrackingSendInToJSON } from './GetVaultMarketGradingOrderResponseOrderTrackingSendIn.ts';
 export interface GetVaultMarketGradingOrderResponseOrderTracking {
-  sendIn?: GetVaultMarketGradingOrderResponseOrderTrackingSendIn | null;
-  graderOrderNumber?: string | null;
-  toGrader?: string | null;
-  backToVault?: string | null;
+	sendIn?: GetVaultMarketGradingOrderResponseOrderTrackingSendIn | null;
+	graderOrderNumber?: string | null;
+	toGrader?: string | null;
+	backToVault?: string | null;
 }
-
 export function GetVaultMarketGradingOrderResponseOrderTrackingFromJSON(json: any): GetVaultMarketGradingOrderResponseOrderTracking {
-  return GetVaultMarketGradingOrderResponseOrderTrackingFromJSONTyped(json, false);
+	return GetVaultMarketGradingOrderResponseOrderTrackingFromJSONTyped(json, false);
 }
-
 export function GetVaultMarketGradingOrderResponseOrderTrackingFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetVaultMarketGradingOrderResponseOrderTracking {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'sendIn': !exists(json, 'sendIn') ? undefined : GetVaultMarketGradingOrderResponseOrderTrackingSendInFromJSON(json['sendIn']),
-    'graderOrderNumber': !exists(json, 'graderOrderNumber') ? undefined : json['graderOrderNumber'],
-    'toGrader': !exists(json, 'toGrader') ? undefined : json['toGrader'],
-    'backToVault': !exists(json, 'backToVault') ? undefined : json['backToVault'],
-  };
+	if (json == null) return json;
+	return {
+		'sendIn': !exists(json, 'sendIn') ? undefined : GetVaultMarketGradingOrderResponseOrderTrackingSendInFromJSON(json['sendIn']),
+		'graderOrderNumber': json['graderOrderNumber'] ?? undefined,
+		'toGrader': json['toGrader'] ?? undefined,
+		'backToVault': json['backToVault'] ?? undefined,
+	};
 }
-
 export function GetVaultMarketGradingOrderResponseOrderTrackingToJSON(value?: GetVaultMarketGradingOrderResponseOrderTracking | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'sendIn': GetVaultMarketGradingOrderResponseOrderTrackingSendInToJSON(value.sendIn),
-    'graderOrderNumber': value.graderOrderNumber,
-    'toGrader': value.toGrader,
-    'backToVault': value.backToVault,
-  };
+	if (value == null) return value;
+	return {
+		'sendIn': GetVaultMarketGradingOrderResponseOrderTrackingSendInToJSON(value.sendIn),
+		'graderOrderNumber': value.graderOrderNumber,
+		'toGrader': value.toGrader,
+		'backToVault': value.backToVault,
+	};
 }
-

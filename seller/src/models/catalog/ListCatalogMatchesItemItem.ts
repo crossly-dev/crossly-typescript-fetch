@@ -1,41 +1,27 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface ListCatalogMatchesItemItem {
-  title: string;
-  imageUrl?: string | null;
-  brand?: string | null;
-  size?: string | null;
+	title: string;
+	imageUrl?: string | null;
+	brand?: string | null;
+	size?: string | null;
 }
-
 export function ListCatalogMatchesItemItemFromJSON(json: any): ListCatalogMatchesItemItem {
-  return ListCatalogMatchesItemItemFromJSONTyped(json, false);
+	return ListCatalogMatchesItemItemFromJSONTyped(json, false);
 }
-
 export function ListCatalogMatchesItemItemFromJSONTyped(json: any, ignoreDiscriminator: boolean): ListCatalogMatchesItemItem {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'title': json['title'],
-    'imageUrl': !exists(json, 'imageUrl') ? undefined : json['imageUrl'],
-    'brand': !exists(json, 'brand') ? undefined : json['brand'],
-    'size': !exists(json, 'size') ? undefined : json['size'],
-  };
+	if (json == null) return json;
+	return {
+		'title': json['title'],
+		'imageUrl': json['imageUrl'] ?? undefined,
+		'brand': json['brand'] ?? undefined,
+		'size': json['size'] ?? undefined,
+	};
 }
-
 export function ListCatalogMatchesItemItemToJSON(value?: ListCatalogMatchesItemItem | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'title': value.title,
-    'imageUrl': value.imageUrl,
-    'brand': value.brand,
-    'size': value.size,
-  };
+	if (value == null) return value;
+	return {
+		'title': value.title,
+		'imageUrl': value.imageUrl,
+		'brand': value.brand,
+		'size': value.size,
+	};
 }
-

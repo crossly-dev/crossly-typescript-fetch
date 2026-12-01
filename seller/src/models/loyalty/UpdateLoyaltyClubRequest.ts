@@ -1,48 +1,28 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  UpdateLoyaltyClubRequestTiers,
-  UpdateLoyaltyClubRequestTiersFromJSON,
-  UpdateLoyaltyClubRequestTiersFromJSONTyped,
-  UpdateLoyaltyClubRequestTiersToJSON,
-} from './UpdateLoyaltyClubRequestTiers.ts';
-
+import { UpdateLoyaltyClubRequestTiers, UpdateLoyaltyClubRequestTiersFromJSON, UpdateLoyaltyClubRequestTiersToJSON } from './UpdateLoyaltyClubRequestTiers.ts';
 export interface UpdateLoyaltyClubRequest {
-  name: string;
-  tiers: Array<UpdateLoyaltyClubRequestTiers>;
-  description?: string | null;
-  active?: boolean;
+	name: string;
+	tiers: Array<UpdateLoyaltyClubRequestTiers>;
+	description?: string | null;
+	active?: boolean;
 }
-
 export function UpdateLoyaltyClubRequestFromJSON(json: any): UpdateLoyaltyClubRequest {
-  return UpdateLoyaltyClubRequestFromJSONTyped(json, false);
+	return UpdateLoyaltyClubRequestFromJSONTyped(json, false);
 }
-
 export function UpdateLoyaltyClubRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpdateLoyaltyClubRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'name': json['name'],
-    'tiers': ((json['tiers'] as Array<any>).map(UpdateLoyaltyClubRequestTiersFromJSON)),
-    'description': !exists(json, 'description') ? undefined : json['description'],
-    'active': !exists(json, 'active') ? undefined : json['active'],
-  };
+	if (json == null) return json;
+	return {
+		'name': json['name'],
+		'tiers': ((json['tiers'] as Array<any>).map(UpdateLoyaltyClubRequestTiersFromJSON)),
+		'description': json['description'] ?? undefined,
+		'active': json['active'] ?? undefined,
+	};
 }
-
 export function UpdateLoyaltyClubRequestToJSON(value?: UpdateLoyaltyClubRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'name': value.name,
-    'tiers': ((value.tiers as Array<any>).map(UpdateLoyaltyClubRequestTiersToJSON)),
-    'description': value.description,
-    'active': value.active,
-  };
+	if (value == null) return value;
+	return {
+		'name': value.name,
+		'tiers': ((value.tiers as Array<any>).map(UpdateLoyaltyClubRequestTiersToJSON)),
+		'description': value.description,
+		'active': value.active,
+	};
 }
-

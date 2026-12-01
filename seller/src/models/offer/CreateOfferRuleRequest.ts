@@ -1,48 +1,28 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  CreateOfferRuleRequestConfig,
-  CreateOfferRuleRequestConfigFromJSON,
-  CreateOfferRuleRequestConfigFromJSONTyped,
-  CreateOfferRuleRequestConfigToJSON,
-} from './CreateOfferRuleRequestConfig.ts';
-
+import { CreateOfferRuleRequestConfig, CreateOfferRuleRequestConfigFromJSON, CreateOfferRuleRequestConfigToJSON } from './CreateOfferRuleRequestConfig.ts';
 export interface CreateOfferRuleRequest {
-  platform: string;
-  config: CreateOfferRuleRequestConfig;
-  name?: string;
-  active?: boolean;
+	platform: string;
+	config: CreateOfferRuleRequestConfig;
+	name?: string;
+	active?: boolean;
 }
-
 export function CreateOfferRuleRequestFromJSON(json: any): CreateOfferRuleRequest {
-  return CreateOfferRuleRequestFromJSONTyped(json, false);
+	return CreateOfferRuleRequestFromJSONTyped(json, false);
 }
-
 export function CreateOfferRuleRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateOfferRuleRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'platform': json['platform'],
-    'config': CreateOfferRuleRequestConfigFromJSON(json['config']),
-    'name': !exists(json, 'name') ? undefined : json['name'],
-    'active': !exists(json, 'active') ? undefined : json['active'],
-  };
+	if (json == null) return json;
+	return {
+		'platform': json['platform'],
+		'config': CreateOfferRuleRequestConfigFromJSON(json['config']),
+		'name': json['name'] ?? undefined,
+		'active': json['active'] ?? undefined,
+	};
 }
-
 export function CreateOfferRuleRequestToJSON(value?: CreateOfferRuleRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'platform': value.platform,
-    'config': CreateOfferRuleRequestConfigToJSON(value.config),
-    'name': value.name,
-    'active': value.active,
-  };
+	if (value == null) return value;
+	return {
+		'platform': value.platform,
+		'config': CreateOfferRuleRequestConfigToJSON(value.config),
+		'name': value.name,
+		'active': value.active,
+	};
 }
-

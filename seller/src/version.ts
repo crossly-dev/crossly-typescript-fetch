@@ -1,2 +1,2 @@
 // Written by codegen/integrations/extras/typescript-fetch/finish.mjs from package.json.
-export const SDK_VERSION = '0.4.0';
+export const SDK_VERSION = '0.4.1';

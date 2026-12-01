@@ -1,32 +1,18 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface ListVaultMarketSupplyDeclaredValuesItem {
-  inventoryItemId: string;
+	inventoryItemId: string;
 }
-
 export function ListVaultMarketSupplyDeclaredValuesItemFromJSON(json: any): ListVaultMarketSupplyDeclaredValuesItem {
-  return ListVaultMarketSupplyDeclaredValuesItemFromJSONTyped(json, false);
+	return ListVaultMarketSupplyDeclaredValuesItemFromJSONTyped(json, false);
 }
-
 export function ListVaultMarketSupplyDeclaredValuesItemFromJSONTyped(json: any, ignoreDiscriminator: boolean): ListVaultMarketSupplyDeclaredValuesItem {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'inventoryItemId': json['inventoryItemId'],
-  };
+	if (json == null) return json;
+	return {
+		'inventoryItemId': json['inventoryItemId'],
+	};
 }
-
 export function ListVaultMarketSupplyDeclaredValuesItemToJSON(value?: ListVaultMarketSupplyDeclaredValuesItem | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'inventoryItemId': value.inventoryItemId,
-  };
+	if (value == null) return value;
+	return {
+		'inventoryItemId': value.inventoryItemId,
+	};
 }
-

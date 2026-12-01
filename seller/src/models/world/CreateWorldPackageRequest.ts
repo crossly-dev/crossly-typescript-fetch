@@ -1,51 +1,32 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  CreateWorldPackageRequestFrom,
-  CreateWorldPackageRequestFromFromJSON,
-  CreateWorldPackageRequestFromFromJSONTyped,
-  CreateWorldPackageRequestFromToJSON,
-} from './CreateWorldPackageRequestFrom.ts';
-
+import { exists } from '../../runtime.ts';
+import { CreateWorldPackageRequestFrom, CreateWorldPackageRequestFromFromJSON, CreateWorldPackageRequestFromToJSON } from './CreateWorldPackageRequestFrom.ts';
 export interface CreateWorldPackageRequest {
-  name: string;
-  description?: string;
-  notes?: string;
-  node?: any | null;
-  from?: CreateWorldPackageRequestFrom;
+	name: string;
+	description?: string;
+	notes?: string;
+	node?: any | null;
+	from?: CreateWorldPackageRequestFrom;
 }
-
 export function CreateWorldPackageRequestFromJSON(json: any): CreateWorldPackageRequest {
-  return CreateWorldPackageRequestFromJSONTyped(json, false);
+	return CreateWorldPackageRequestFromJSONTyped(json, false);
 }
-
 export function CreateWorldPackageRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateWorldPackageRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'name': json['name'],
-    'description': !exists(json, 'description') ? undefined : json['description'],
-    'notes': !exists(json, 'notes') ? undefined : json['notes'],
-    'node': !exists(json, 'node') ? undefined : json['node'],
-    'from': !exists(json, 'from') ? undefined : CreateWorldPackageRequestFromFromJSON(json['from']),
-  };
+	if (json == null) return json;
+	return {
+		'name': json['name'],
+		'description': json['description'] ?? undefined,
+		'notes': json['notes'] ?? undefined,
+		'node': json['node'] ?? undefined,
+		'from': !exists(json, 'from') ? undefined : CreateWorldPackageRequestFromFromJSON(json['from']),
+	};
 }
-
 export function CreateWorldPackageRequestToJSON(value?: CreateWorldPackageRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'name': value.name,
-    'description': value.description,
-    'notes': value.notes,
-    'node': value.node,
-    'from': CreateWorldPackageRequestFromToJSON(value.from),
-  };
+	if (value == null) return value;
+	return {
+		'name': value.name,
+		'description': value.description,
+		'notes': value.notes,
+		'node': value.node,
+		'from': CreateWorldPackageRequestFromToJSON(value.from),
+	};
 }
-

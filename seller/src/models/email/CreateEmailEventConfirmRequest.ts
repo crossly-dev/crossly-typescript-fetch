@@ -1,32 +1,18 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateEmailEventConfirmRequest {
-  platformListingDbId?: string;
+	platformListingDbId?: string;
 }
-
 export function CreateEmailEventConfirmRequestFromJSON(json: any): CreateEmailEventConfirmRequest {
-  return CreateEmailEventConfirmRequestFromJSONTyped(json, false);
+	return CreateEmailEventConfirmRequestFromJSONTyped(json, false);
 }
-
 export function CreateEmailEventConfirmRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateEmailEventConfirmRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'platformListingDbId': !exists(json, 'platformListingDbId') ? undefined : json['platformListingDbId'],
-  };
+	if (json == null) return json;
+	return {
+		'platformListingDbId': json['platformListingDbId'] ?? undefined,
+	};
 }
-
 export function CreateEmailEventConfirmRequestToJSON(value?: CreateEmailEventConfirmRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'platformListingDbId': value.platformListingDbId,
-  };
+	if (value == null) return value;
+	return {
+		'platformListingDbId': value.platformListingDbId,
+	};
 }
-

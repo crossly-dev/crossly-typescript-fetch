@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  GetWorldExperiencePlaceStudioScriptResponseData,
-  GetWorldExperiencePlaceStudioScriptResponseDataFromJSON,
-  GetWorldExperiencePlaceStudioScriptResponseDataFromJSONTyped,
-  GetWorldExperiencePlaceStudioScriptResponseDataToJSON,
-} from './GetWorldExperiencePlaceStudioScriptResponseData.ts';
-
+import { GetWorldExperiencePlaceStudioScriptResponseData, GetWorldExperiencePlaceStudioScriptResponseDataFromJSON, GetWorldExperiencePlaceStudioScriptResponseDataToJSON } from './GetWorldExperiencePlaceStudioScriptResponseData.ts';
 export interface GetWorldExperiencePlaceStudioScriptResponse {
-  data: GetWorldExperiencePlaceStudioScriptResponseData;
+	data: GetWorldExperiencePlaceStudioScriptResponseData;
 }
-
 export function GetWorldExperiencePlaceStudioScriptResponseFromJSON(json: any): GetWorldExperiencePlaceStudioScriptResponse {
-  return GetWorldExperiencePlaceStudioScriptResponseFromJSONTyped(json, false);
+	return GetWorldExperiencePlaceStudioScriptResponseFromJSONTyped(json, false);
 }
-
 export function GetWorldExperiencePlaceStudioScriptResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetWorldExperiencePlaceStudioScriptResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': GetWorldExperiencePlaceStudioScriptResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': GetWorldExperiencePlaceStudioScriptResponseDataFromJSON(json['data']),
+	};
 }
-
 export function GetWorldExperiencePlaceStudioScriptResponseToJSON(value?: GetWorldExperiencePlaceStudioScriptResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': GetWorldExperiencePlaceStudioScriptResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': GetWorldExperiencePlaceStudioScriptResponseDataToJSON(value.data),
+	};
 }
-

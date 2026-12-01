@@ -1,32 +1,18 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateBuyerProtectionPlanCancelResponseData {
-  refundCents: number;
+	refundCents: number;
 }
-
 export function CreateBuyerProtectionPlanCancelResponseDataFromJSON(json: any): CreateBuyerProtectionPlanCancelResponseData {
-  return CreateBuyerProtectionPlanCancelResponseDataFromJSONTyped(json, false);
+	return CreateBuyerProtectionPlanCancelResponseDataFromJSONTyped(json, false);
 }
-
 export function CreateBuyerProtectionPlanCancelResponseDataFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateBuyerProtectionPlanCancelResponseData {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'refundCents': json['refundCents'],
-  };
+	if (json == null) return json;
+	return {
+		'refundCents': json['refundCents'],
+	};
 }
-
 export function CreateBuyerProtectionPlanCancelResponseDataToJSON(value?: CreateBuyerProtectionPlanCancelResponseData | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'refundCents': value.refundCents,
-  };
+	if (value == null) return value;
+	return {
+		'refundCents': value.refundCents,
+	};
 }
-

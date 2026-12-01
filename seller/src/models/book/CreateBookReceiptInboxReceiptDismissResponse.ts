@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  CreateBookReceiptInboxReceiptAcceptResponseDataReceipt,
-  CreateBookReceiptInboxReceiptAcceptResponseDataReceiptFromJSON,
-  CreateBookReceiptInboxReceiptAcceptResponseDataReceiptFromJSONTyped,
-  CreateBookReceiptInboxReceiptAcceptResponseDataReceiptToJSON,
-} from './CreateBookReceiptInboxReceiptAcceptResponseDataReceipt.ts';
-
+import { CreateBookReceiptInboxReceiptAcceptResponseDataReceipt, CreateBookReceiptInboxReceiptAcceptResponseDataReceiptFromJSON, CreateBookReceiptInboxReceiptAcceptResponseDataReceiptToJSON } from './CreateBookReceiptInboxReceiptAcceptResponseDataReceipt.ts';
 export interface CreateBookReceiptInboxReceiptDismissResponse {
-  data: CreateBookReceiptInboxReceiptAcceptResponseDataReceipt;
+	data: CreateBookReceiptInboxReceiptAcceptResponseDataReceipt;
 }
-
 export function CreateBookReceiptInboxReceiptDismissResponseFromJSON(json: any): CreateBookReceiptInboxReceiptDismissResponse {
-  return CreateBookReceiptInboxReceiptDismissResponseFromJSONTyped(json, false);
+	return CreateBookReceiptInboxReceiptDismissResponseFromJSONTyped(json, false);
 }
-
 export function CreateBookReceiptInboxReceiptDismissResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateBookReceiptInboxReceiptDismissResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': CreateBookReceiptInboxReceiptAcceptResponseDataReceiptFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': CreateBookReceiptInboxReceiptAcceptResponseDataReceiptFromJSON(json['data']),
+	};
 }
-
 export function CreateBookReceiptInboxReceiptDismissResponseToJSON(value?: CreateBookReceiptInboxReceiptDismissResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': CreateBookReceiptInboxReceiptAcceptResponseDataReceiptToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': CreateBookReceiptInboxReceiptAcceptResponseDataReceiptToJSON(value.data),
+	};
 }
-

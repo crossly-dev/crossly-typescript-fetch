@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  GetWorldExperienceDatastoreEntryResponseData,
-  GetWorldExperienceDatastoreEntryResponseDataFromJSON,
-  GetWorldExperienceDatastoreEntryResponseDataFromJSONTyped,
-  GetWorldExperienceDatastoreEntryResponseDataToJSON,
-} from './GetWorldExperienceDatastoreEntryResponseData.ts';
-
+import { GetWorldExperienceDatastoreEntryResponseData, GetWorldExperienceDatastoreEntryResponseDataFromJSON, GetWorldExperienceDatastoreEntryResponseDataToJSON } from './GetWorldExperienceDatastoreEntryResponseData.ts';
 export interface GetWorldExperienceDatastoreEntryResponse {
-  data: GetWorldExperienceDatastoreEntryResponseData;
+	data: GetWorldExperienceDatastoreEntryResponseData;
 }
-
 export function GetWorldExperienceDatastoreEntryResponseFromJSON(json: any): GetWorldExperienceDatastoreEntryResponse {
-  return GetWorldExperienceDatastoreEntryResponseFromJSONTyped(json, false);
+	return GetWorldExperienceDatastoreEntryResponseFromJSONTyped(json, false);
 }
-
 export function GetWorldExperienceDatastoreEntryResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetWorldExperienceDatastoreEntryResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': GetWorldExperienceDatastoreEntryResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': GetWorldExperienceDatastoreEntryResponseDataFromJSON(json['data']),
+	};
 }
-
 export function GetWorldExperienceDatastoreEntryResponseToJSON(value?: GetWorldExperienceDatastoreEntryResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': GetWorldExperienceDatastoreEntryResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': GetWorldExperienceDatastoreEntryResponseDataToJSON(value.data),
+	};
 }
-

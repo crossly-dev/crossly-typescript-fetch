@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  GetMarketProductResponseData,
-  GetMarketProductResponseDataFromJSON,
-  GetMarketProductResponseDataFromJSONTyped,
-  GetMarketProductResponseDataToJSON,
-} from './GetMarketProductResponseData.ts';
-
+import { GetMarketProductResponseData, GetMarketProductResponseDataFromJSON, GetMarketProductResponseDataToJSON } from './GetMarketProductResponseData.ts';
 export interface GetMarketProductResponse {
-  data: GetMarketProductResponseData;
+	data: GetMarketProductResponseData;
 }
-
 export function GetMarketProductResponseFromJSON(json: any): GetMarketProductResponse {
-  return GetMarketProductResponseFromJSONTyped(json, false);
+	return GetMarketProductResponseFromJSONTyped(json, false);
 }
-
 export function GetMarketProductResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetMarketProductResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': GetMarketProductResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': GetMarketProductResponseDataFromJSON(json['data']),
+	};
 }
-
 export function GetMarketProductResponseToJSON(value?: GetMarketProductResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': GetMarketProductResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': GetMarketProductResponseDataToJSON(value.data),
+	};
 }
-

@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  ListEventPolicyDecisionsItem,
-  ListEventPolicyDecisionsItemFromJSON,
-  ListEventPolicyDecisionsItemFromJSONTyped,
-  ListEventPolicyDecisionsItemToJSON,
-} from './ListEventPolicyDecisionsItem.ts';
-
+import { ListEventPolicyDecisionsItem, ListEventPolicyDecisionsItemFromJSON, ListEventPolicyDecisionsItemToJSON } from './ListEventPolicyDecisionsItem.ts';
 export interface CreateEventPolicyDecisionConfirmResponseData {
-  decision: ListEventPolicyDecisionsItem;
+	decision: ListEventPolicyDecisionsItem;
 }
-
 export function CreateEventPolicyDecisionConfirmResponseDataFromJSON(json: any): CreateEventPolicyDecisionConfirmResponseData {
-  return CreateEventPolicyDecisionConfirmResponseDataFromJSONTyped(json, false);
+	return CreateEventPolicyDecisionConfirmResponseDataFromJSONTyped(json, false);
 }
-
 export function CreateEventPolicyDecisionConfirmResponseDataFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateEventPolicyDecisionConfirmResponseData {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'decision': ListEventPolicyDecisionsItemFromJSON(json['decision']),
-  };
+	if (json == null) return json;
+	return {
+		'decision': ListEventPolicyDecisionsItemFromJSON(json['decision']),
+	};
 }
-
 export function CreateEventPolicyDecisionConfirmResponseDataToJSON(value?: CreateEventPolicyDecisionConfirmResponseData | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'decision': ListEventPolicyDecisionsItemToJSON(value.decision),
-  };
+	if (value == null) return value;
+	return {
+		'decision': ListEventPolicyDecisionsItemToJSON(value.decision),
+	};
 }
-

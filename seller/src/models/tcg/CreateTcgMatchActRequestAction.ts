@@ -1,32 +1,18 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateTcgMatchActRequestAction {
-  t: string;
+	t: string;
 }
-
 export function CreateTcgMatchActRequestActionFromJSON(json: any): CreateTcgMatchActRequestAction {
-  return CreateTcgMatchActRequestActionFromJSONTyped(json, false);
+	return CreateTcgMatchActRequestActionFromJSONTyped(json, false);
 }
-
 export function CreateTcgMatchActRequestActionFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateTcgMatchActRequestAction {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    't': json['t'],
-  };
+	if (json == null) return json;
+	return {
+		't': json['t'],
+	};
 }
-
 export function CreateTcgMatchActRequestActionToJSON(value?: CreateTcgMatchActRequestAction | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    't': value.t,
-  };
+	if (value == null) return value;
+	return {
+		't': value.t,
+	};
 }
-

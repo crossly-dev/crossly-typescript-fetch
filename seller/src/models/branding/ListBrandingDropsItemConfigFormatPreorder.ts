@@ -1,35 +1,21 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface ListBrandingDropsItemConfigFormatPreorder {
-  shipBy: string;
-  depositBps?: number | null;
+	shipBy: string;
+	depositBps?: number | null;
 }
-
 export function ListBrandingDropsItemConfigFormatPreorderFromJSON(json: any): ListBrandingDropsItemConfigFormatPreorder {
-  return ListBrandingDropsItemConfigFormatPreorderFromJSONTyped(json, false);
+	return ListBrandingDropsItemConfigFormatPreorderFromJSONTyped(json, false);
 }
-
 export function ListBrandingDropsItemConfigFormatPreorderFromJSONTyped(json: any, ignoreDiscriminator: boolean): ListBrandingDropsItemConfigFormatPreorder {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'shipBy': json['shipBy'],
-    'depositBps': !exists(json, 'depositBps') ? undefined : json['depositBps'],
-  };
+	if (json == null) return json;
+	return {
+		'shipBy': json['shipBy'],
+		'depositBps': json['depositBps'] ?? undefined,
+	};
 }
-
 export function ListBrandingDropsItemConfigFormatPreorderToJSON(value?: ListBrandingDropsItemConfigFormatPreorder | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'shipBy': value.shipBy,
-    'depositBps': value.depositBps,
-  };
+	if (value == null) return value;
+	return {
+		'shipBy': value.shipBy,
+		'depositBps': value.depositBps,
+	};
 }
-

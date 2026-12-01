@@ -1,60 +1,30 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  ListSpatialDeedListingsItem,
-  ListSpatialDeedListingsItemFromJSON,
-  ListSpatialDeedListingsItemFromJSONTyped,
-  ListSpatialDeedListingsItemToJSON,
-} from './ListSpatialDeedListingsItem.ts';
-import {
-  Pagination,
-  PaginationFromJSON,
-  PaginationFromJSONTyped,
-  PaginationToJSON,
-} from '../common/Pagination.ts';
-
-/**
- * The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint.
- */
+import { exists } from '../../runtime.ts';
+import { ListSpatialDeedListingsItem, ListSpatialDeedListingsItemFromJSON, ListSpatialDeedListingsItemToJSON } from './ListSpatialDeedListingsItem.ts';
+import { Pagination, PaginationFromJSON, PaginationToJSON } from '../common/Pagination.ts';
+/** The canonical collection envelope. The array is ALWAYS under `data`, never under the noun — so one accessor works for every list endpoint. */
 export interface ListSpatialDeedListingsResponse {
-  /**
-   * The rows.
-   */
-  data: Array<ListSpatialDeedListingsItem>;
-  pagination?: Pagination;
-  /**
-   * Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
-   */
-  meta?: { [key: string]: object; };
+	/** The rows. */
+	data: Array<ListSpatialDeedListingsItem>;
+	pagination?: Pagination;
+	/** Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty. */
+	meta?: { [key: string]: object; };
 }
-
 export function ListSpatialDeedListingsResponseFromJSON(json: any): ListSpatialDeedListingsResponse {
-  return ListSpatialDeedListingsResponseFromJSONTyped(json, false);
+	return ListSpatialDeedListingsResponseFromJSONTyped(json, false);
 }
-
 export function ListSpatialDeedListingsResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): ListSpatialDeedListingsResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': ((json['data'] as Array<any>).map(ListSpatialDeedListingsItemFromJSON)),
-    'pagination': !exists(json, 'pagination') ? undefined : PaginationFromJSON(json['pagination']),
-    'meta': !exists(json, 'meta') ? undefined : json['meta'],
-  };
+	if (json == null) return json;
+	return {
+		'data': ((json['data'] as Array<any>).map(ListSpatialDeedListingsItemFromJSON)),
+		'pagination': !exists(json, 'pagination') ? undefined : PaginationFromJSON(json['pagination']),
+		'meta': json['meta'] ?? undefined,
+	};
 }
-
 export function ListSpatialDeedListingsResponseToJSON(value?: ListSpatialDeedListingsResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': ((value.data as Array<any>).map(ListSpatialDeedListingsItemToJSON)),
-    'pagination': PaginationToJSON(value.pagination),
-    'meta': value.meta,
-  };
+	if (value == null) return value;
+	return {
+		'data': ((value.data as Array<any>).map(ListSpatialDeedListingsItemToJSON)),
+		'pagination': PaginationToJSON(value.pagination),
+		'meta': value.meta,
+	};
 }
-

@@ -1,32 +1,18 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateBuyerRentalReturnShippedRequest {
-  photos?: Array<string>;
+	photos?: Array<string>;
 }
-
 export function CreateBuyerRentalReturnShippedRequestFromJSON(json: any): CreateBuyerRentalReturnShippedRequest {
-  return CreateBuyerRentalReturnShippedRequestFromJSONTyped(json, false);
+	return CreateBuyerRentalReturnShippedRequestFromJSONTyped(json, false);
 }
-
 export function CreateBuyerRentalReturnShippedRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateBuyerRentalReturnShippedRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'photos': !exists(json, 'photos') ? undefined : json['photos'],
-  };
+	if (json == null) return json;
+	return {
+		'photos': json['photos'] ?? undefined,
+	};
 }
-
 export function CreateBuyerRentalReturnShippedRequestToJSON(value?: CreateBuyerRentalReturnShippedRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'photos': value.photos,
-  };
+	if (value == null) return value;
+	return {
+		'photos': value.photos,
+	};
 }
-

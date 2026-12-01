@@ -1,35 +1,21 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface GetBuyerCatalogListingRentalResponseDataOptionsPhotosOut {
-  count: number;
-  guidance?: string | null;
+	count: number;
+	guidance?: string | null;
 }
-
 export function GetBuyerCatalogListingRentalResponseDataOptionsPhotosOutFromJSON(json: any): GetBuyerCatalogListingRentalResponseDataOptionsPhotosOut {
-  return GetBuyerCatalogListingRentalResponseDataOptionsPhotosOutFromJSONTyped(json, false);
+	return GetBuyerCatalogListingRentalResponseDataOptionsPhotosOutFromJSONTyped(json, false);
 }
-
 export function GetBuyerCatalogListingRentalResponseDataOptionsPhotosOutFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetBuyerCatalogListingRentalResponseDataOptionsPhotosOut {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'count': json['count'],
-    'guidance': !exists(json, 'guidance') ? undefined : json['guidance'],
-  };
+	if (json == null) return json;
+	return {
+		'count': json['count'],
+		'guidance': json['guidance'] ?? undefined,
+	};
 }
-
 export function GetBuyerCatalogListingRentalResponseDataOptionsPhotosOutToJSON(value?: GetBuyerCatalogListingRentalResponseDataOptionsPhotosOut | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'count': value.count,
-    'guidance': value.guidance,
-  };
+	if (value == null) return value;
+	return {
+		'count': value.count,
+		'guidance': value.guidance,
+	};
 }
-

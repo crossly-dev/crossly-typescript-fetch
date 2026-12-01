@@ -1,35 +1,21 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface ListDetectedEventRulesItemThenItem {
-  type: string;
-  params?: any | null;
+	type: string;
+	params?: any | null;
 }
-
 export function ListDetectedEventRulesItemThenItemFromJSON(json: any): ListDetectedEventRulesItemThenItem {
-  return ListDetectedEventRulesItemThenItemFromJSONTyped(json, false);
+	return ListDetectedEventRulesItemThenItemFromJSONTyped(json, false);
 }
-
 export function ListDetectedEventRulesItemThenItemFromJSONTyped(json: any, ignoreDiscriminator: boolean): ListDetectedEventRulesItemThenItem {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'type': json['type'],
-    'params': !exists(json, 'params') ? undefined : json['params'],
-  };
+	if (json == null) return json;
+	return {
+		'type': json['type'],
+		'params': json['params'] ?? undefined,
+	};
 }
-
 export function ListDetectedEventRulesItemThenItemToJSON(value?: ListDetectedEventRulesItemThenItem | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'type': value.type,
-    'params': value.params,
-  };
+	if (value == null) return value;
+	return {
+		'type': value.type,
+		'params': value.params,
+	};
 }
-

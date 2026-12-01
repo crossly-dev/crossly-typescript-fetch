@@ -1,32 +1,18 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateBrandingEventMessageResponseData {
-  recipients: number;
+	recipients: number;
 }
-
 export function CreateBrandingEventMessageResponseDataFromJSON(json: any): CreateBrandingEventMessageResponseData {
-  return CreateBrandingEventMessageResponseDataFromJSONTyped(json, false);
+	return CreateBrandingEventMessageResponseDataFromJSONTyped(json, false);
 }
-
 export function CreateBrandingEventMessageResponseDataFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateBrandingEventMessageResponseData {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'recipients': json['recipients'],
-  };
+	if (json == null) return json;
+	return {
+		'recipients': json['recipients'],
+	};
 }
-
 export function CreateBrandingEventMessageResponseDataToJSON(value?: CreateBrandingEventMessageResponseData | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'recipients': value.recipients,
-  };
+	if (value == null) return value;
+	return {
+		'recipients': value.recipients,
+	};
 }
-

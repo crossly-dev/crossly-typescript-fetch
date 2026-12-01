@@ -1,32 +1,18 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface GetTaxonomyRequiredFieldResponseInlineAspects {
-  selectionOnly: boolean;
+	selectionOnly: boolean;
 }
-
 export function GetTaxonomyRequiredFieldResponseInlineAspectsFromJSON(json: any): GetTaxonomyRequiredFieldResponseInlineAspects {
-  return GetTaxonomyRequiredFieldResponseInlineAspectsFromJSONTyped(json, false);
+	return GetTaxonomyRequiredFieldResponseInlineAspectsFromJSONTyped(json, false);
 }
-
 export function GetTaxonomyRequiredFieldResponseInlineAspectsFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetTaxonomyRequiredFieldResponseInlineAspects {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'selectionOnly': json['selectionOnly'],
-  };
+	if (json == null) return json;
+	return {
+		'selectionOnly': json['selectionOnly'],
+	};
 }
-
 export function GetTaxonomyRequiredFieldResponseInlineAspectsToJSON(value?: GetTaxonomyRequiredFieldResponseInlineAspects | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'selectionOnly': value.selectionOnly,
-  };
+	if (value == null) return value;
+	return {
+		'selectionOnly': value.selectionOnly,
+	};
 }
-

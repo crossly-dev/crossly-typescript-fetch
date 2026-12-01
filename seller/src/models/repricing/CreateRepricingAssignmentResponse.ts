@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  ListRepricingAssignmentsItem,
-  ListRepricingAssignmentsItemFromJSON,
-  ListRepricingAssignmentsItemFromJSONTyped,
-  ListRepricingAssignmentsItemToJSON,
-} from './ListRepricingAssignmentsItem.ts';
-
+import { ListRepricingAssignmentsItem, ListRepricingAssignmentsItemFromJSON, ListRepricingAssignmentsItemToJSON } from './ListRepricingAssignmentsItem.ts';
 export interface CreateRepricingAssignmentResponse {
-  data: ListRepricingAssignmentsItem;
+	data: ListRepricingAssignmentsItem;
 }
-
 export function CreateRepricingAssignmentResponseFromJSON(json: any): CreateRepricingAssignmentResponse {
-  return CreateRepricingAssignmentResponseFromJSONTyped(json, false);
+	return CreateRepricingAssignmentResponseFromJSONTyped(json, false);
 }
-
 export function CreateRepricingAssignmentResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateRepricingAssignmentResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': ListRepricingAssignmentsItemFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': ListRepricingAssignmentsItemFromJSON(json['data']),
+	};
 }
-
 export function CreateRepricingAssignmentResponseToJSON(value?: CreateRepricingAssignmentResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': ListRepricingAssignmentsItemToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': ListRepricingAssignmentsItemToJSON(value.data),
+	};
 }
-

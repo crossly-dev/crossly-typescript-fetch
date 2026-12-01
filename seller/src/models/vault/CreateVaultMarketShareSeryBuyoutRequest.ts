@@ -1,35 +1,21 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateVaultMarketShareSeryBuyoutRequest {
-  offerCents: number;
-  requestId?: any | null;
+	offerCents: number;
+	requestId?: any | null;
 }
-
 export function CreateVaultMarketShareSeryBuyoutRequestFromJSON(json: any): CreateVaultMarketShareSeryBuyoutRequest {
-  return CreateVaultMarketShareSeryBuyoutRequestFromJSONTyped(json, false);
+	return CreateVaultMarketShareSeryBuyoutRequestFromJSONTyped(json, false);
 }
-
 export function CreateVaultMarketShareSeryBuyoutRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateVaultMarketShareSeryBuyoutRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'offerCents': json['offerCents'],
-    'requestId': !exists(json, 'requestId') ? undefined : json['requestId'],
-  };
+	if (json == null) return json;
+	return {
+		'offerCents': json['offerCents'],
+		'requestId': json['requestId'] ?? undefined,
+	};
 }
-
 export function CreateVaultMarketShareSeryBuyoutRequestToJSON(value?: CreateVaultMarketShareSeryBuyoutRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'offerCents': value.offerCents,
-    'requestId': value.requestId,
-  };
+	if (value == null) return value;
+	return {
+		'offerCents': value.offerCents,
+		'requestId': value.requestId,
+	};
 }
-

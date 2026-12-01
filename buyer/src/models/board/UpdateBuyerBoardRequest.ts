@@ -1,38 +1,24 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface UpdateBuyerBoardRequest {
-  title?: string;
-  description?: string;
-  isPublic?: boolean;
+	title?: string;
+	description?: string;
+	isPublic?: boolean;
 }
-
 export function UpdateBuyerBoardRequestFromJSON(json: any): UpdateBuyerBoardRequest {
-  return UpdateBuyerBoardRequestFromJSONTyped(json, false);
+	return UpdateBuyerBoardRequestFromJSONTyped(json, false);
 }
-
 export function UpdateBuyerBoardRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpdateBuyerBoardRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'title': !exists(json, 'title') ? undefined : json['title'],
-    'description': !exists(json, 'description') ? undefined : json['description'],
-    'isPublic': !exists(json, 'isPublic') ? undefined : json['isPublic'],
-  };
+	if (json == null) return json;
+	return {
+		'title': json['title'] ?? undefined,
+		'description': json['description'] ?? undefined,
+		'isPublic': json['isPublic'] ?? undefined,
+	};
 }
-
 export function UpdateBuyerBoardRequestToJSON(value?: UpdateBuyerBoardRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'title': value.title,
-    'description': value.description,
-    'isPublic': value.isPublic,
-  };
+	if (value == null) return value;
+	return {
+		'title': value.title,
+		'description': value.description,
+		'isPublic': value.isPublic,
+	};
 }
-

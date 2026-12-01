@@ -1,56 +1,36 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface GetBuyerVaultMarketOptionRiskResponseTotal {
-  /**
-   * Contracts-equivalent of the underlying (units).
-   */
-  delta: number;
-  gamma: number;
-  vegaPerPoint: number;
-  thetaPerDay: number;
-  /**
-   * Delta x spot: the dollar exposure to a 1x move, cents.
-   */
-  deltaCents: number;
-  /**
-   * P&L for a 1% move from gamma alone: 0.5 x gamma x (1% spot)^2, cents.
-   */
-  gammaPerPctCents: number;
+	/** Contracts-equivalent of the underlying (units). */
+	delta: number;
+	gamma: number;
+	vegaPerPoint: number;
+	thetaPerDay: number;
+	/** Delta x spot: the dollar exposure to a 1x move, cents. */
+	deltaCents: number;
+	/** P&L for a 1% move from gamma alone: 0.5 x gamma x (1% spot)^2, cents. */
+	gammaPerPctCents: number;
 }
-
 export function GetBuyerVaultMarketOptionRiskResponseTotalFromJSON(json: any): GetBuyerVaultMarketOptionRiskResponseTotal {
-  return GetBuyerVaultMarketOptionRiskResponseTotalFromJSONTyped(json, false);
+	return GetBuyerVaultMarketOptionRiskResponseTotalFromJSONTyped(json, false);
 }
-
 export function GetBuyerVaultMarketOptionRiskResponseTotalFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetBuyerVaultMarketOptionRiskResponseTotal {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'delta': json['delta'],
-    'gamma': json['gamma'],
-    'vegaPerPoint': json['vegaPerPoint'],
-    'thetaPerDay': json['thetaPerDay'],
-    'deltaCents': json['deltaCents'],
-    'gammaPerPctCents': json['gammaPerPctCents'],
-  };
+	if (json == null) return json;
+	return {
+		'delta': json['delta'],
+		'gamma': json['gamma'],
+		'vegaPerPoint': json['vegaPerPoint'],
+		'thetaPerDay': json['thetaPerDay'],
+		'deltaCents': json['deltaCents'],
+		'gammaPerPctCents': json['gammaPerPctCents'],
+	};
 }
-
 export function GetBuyerVaultMarketOptionRiskResponseTotalToJSON(value?: GetBuyerVaultMarketOptionRiskResponseTotal | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'delta': value.delta,
-    'gamma': value.gamma,
-    'vegaPerPoint': value.vegaPerPoint,
-    'thetaPerDay': value.thetaPerDay,
-    'deltaCents': value.deltaCents,
-    'gammaPerPctCents': value.gammaPerPctCents,
-  };
+	if (value == null) return value;
+	return {
+		'delta': value.delta,
+		'gamma': value.gamma,
+		'vegaPerPoint': value.vegaPerPoint,
+		'thetaPerDay': value.thetaPerDay,
+		'deltaCents': value.deltaCents,
+		'gammaPerPctCents': value.gammaPerPctCents,
+	};
 }
-

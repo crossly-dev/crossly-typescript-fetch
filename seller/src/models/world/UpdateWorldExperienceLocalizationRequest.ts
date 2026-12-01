@@ -1,32 +1,18 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface UpdateWorldExperienceLocalizationRequest {
-  locales: { [key: string]: any; };
+	locales: { [key: string]: any; };
 }
-
 export function UpdateWorldExperienceLocalizationRequestFromJSON(json: any): UpdateWorldExperienceLocalizationRequest {
-  return UpdateWorldExperienceLocalizationRequestFromJSONTyped(json, false);
+	return UpdateWorldExperienceLocalizationRequestFromJSONTyped(json, false);
 }
-
 export function UpdateWorldExperienceLocalizationRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpdateWorldExperienceLocalizationRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'locales': json['locales'],
-  };
+	if (json == null) return json;
+	return {
+		'locales': json['locales'],
+	};
 }
-
 export function UpdateWorldExperienceLocalizationRequestToJSON(value?: UpdateWorldExperienceLocalizationRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'locales': value.locales,
-  };
+	if (value == null) return value;
+	return {
+		'locales': value.locales,
+	};
 }
-

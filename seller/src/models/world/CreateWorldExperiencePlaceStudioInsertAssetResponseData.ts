@@ -1,48 +1,28 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  CreateToolboxAssetUseResponseDataCredits,
-  CreateToolboxAssetUseResponseDataCreditsFromJSON,
-  CreateToolboxAssetUseResponseDataCreditsFromJSONTyped,
-  CreateToolboxAssetUseResponseDataCreditsToJSON,
-} from '../toolbox/CreateToolboxAssetUseResponseDataCredits.ts';
-
+import { CreateToolboxAssetUseResponseDataCredits, CreateToolboxAssetUseResponseDataCreditsFromJSON, CreateToolboxAssetUseResponseDataCreditsToJSON } from '../toolbox/CreateToolboxAssetUseResponseDataCredits.ts';
 export interface CreateWorldExperiencePlaceStudioInsertAssetResponseData {
-  version: number;
-  credits: Array<CreateToolboxAssetUseResponseDataCredits>;
-  seq?: number | null;
-  paths: Array<string>;
+	version: number;
+	credits: Array<CreateToolboxAssetUseResponseDataCredits>;
+	seq?: number | null;
+	paths: Array<string>;
 }
-
 export function CreateWorldExperiencePlaceStudioInsertAssetResponseDataFromJSON(json: any): CreateWorldExperiencePlaceStudioInsertAssetResponseData {
-  return CreateWorldExperiencePlaceStudioInsertAssetResponseDataFromJSONTyped(json, false);
+	return CreateWorldExperiencePlaceStudioInsertAssetResponseDataFromJSONTyped(json, false);
 }
-
 export function CreateWorldExperiencePlaceStudioInsertAssetResponseDataFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateWorldExperiencePlaceStudioInsertAssetResponseData {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'version': json['version'],
-    'credits': ((json['credits'] as Array<any>).map(CreateToolboxAssetUseResponseDataCreditsFromJSON)),
-    'seq': !exists(json, 'seq') ? undefined : json['seq'],
-    'paths': json['paths'],
-  };
+	if (json == null) return json;
+	return {
+		'version': json['version'],
+		'credits': ((json['credits'] as Array<any>).map(CreateToolboxAssetUseResponseDataCreditsFromJSON)),
+		'seq': json['seq'] ?? undefined,
+		'paths': json['paths'],
+	};
 }
-
 export function CreateWorldExperiencePlaceStudioInsertAssetResponseDataToJSON(value?: CreateWorldExperiencePlaceStudioInsertAssetResponseData | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'version': value.version,
-    'credits': ((value.credits as Array<any>).map(CreateToolboxAssetUseResponseDataCreditsToJSON)),
-    'seq': value.seq,
-    'paths': value.paths,
-  };
+	if (value == null) return value;
+	return {
+		'version': value.version,
+		'credits': ((value.credits as Array<any>).map(CreateToolboxAssetUseResponseDataCreditsToJSON)),
+		'seq': value.seq,
+		'paths': value.paths,
+	};
 }
-

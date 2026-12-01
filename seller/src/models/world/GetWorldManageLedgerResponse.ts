@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  GetWorldManageLedgerResponseData,
-  GetWorldManageLedgerResponseDataFromJSON,
-  GetWorldManageLedgerResponseDataFromJSONTyped,
-  GetWorldManageLedgerResponseDataToJSON,
-} from './GetWorldManageLedgerResponseData.ts';
-
+import { GetWorldManageLedgerResponseData, GetWorldManageLedgerResponseDataFromJSON, GetWorldManageLedgerResponseDataToJSON } from './GetWorldManageLedgerResponseData.ts';
 export interface GetWorldManageLedgerResponse {
-  data: GetWorldManageLedgerResponseData;
+	data: GetWorldManageLedgerResponseData;
 }
-
 export function GetWorldManageLedgerResponseFromJSON(json: any): GetWorldManageLedgerResponse {
-  return GetWorldManageLedgerResponseFromJSONTyped(json, false);
+	return GetWorldManageLedgerResponseFromJSONTyped(json, false);
 }
-
 export function GetWorldManageLedgerResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetWorldManageLedgerResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': GetWorldManageLedgerResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': GetWorldManageLedgerResponseDataFromJSON(json['data']),
+	};
 }
-
 export function GetWorldManageLedgerResponseToJSON(value?: GetWorldManageLedgerResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': GetWorldManageLedgerResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': GetWorldManageLedgerResponseDataToJSON(value.data),
+	};
 }
-

@@ -1,41 +1,27 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface ListProfileStatsItemPerPlatform {
-  platform: string;
-  text: string;
-  value?: number | null;
-  share: number;
+	platform: string;
+	text: string;
+	value?: number | null;
+	share: number;
 }
-
 export function ListProfileStatsItemPerPlatformFromJSON(json: any): ListProfileStatsItemPerPlatform {
-  return ListProfileStatsItemPerPlatformFromJSONTyped(json, false);
+	return ListProfileStatsItemPerPlatformFromJSONTyped(json, false);
 }
-
 export function ListProfileStatsItemPerPlatformFromJSONTyped(json: any, ignoreDiscriminator: boolean): ListProfileStatsItemPerPlatform {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'platform': json['platform'],
-    'text': json['text'],
-    'value': !exists(json, 'value') ? undefined : json['value'],
-    'share': json['share'],
-  };
+	if (json == null) return json;
+	return {
+		'platform': json['platform'],
+		'text': json['text'],
+		'value': json['value'] ?? undefined,
+		'share': json['share'],
+	};
 }
-
 export function ListProfileStatsItemPerPlatformToJSON(value?: ListProfileStatsItemPerPlatform | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'platform': value.platform,
-    'text': value.text,
-    'value': value.value,
-    'share': value.share,
-  };
+	if (value == null) return value;
+	return {
+		'platform': value.platform,
+		'text': value.text,
+		'value': value.value,
+		'share': value.share,
+	};
 }
-

@@ -1,35 +1,21 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface UpdateVaultMarketSupplyDepositRequest {
-  autoListBps?: number | null;
-  lendWhenIdle?: boolean;
+	autoListBps?: number | null;
+	lendWhenIdle?: boolean;
 }
-
 export function UpdateVaultMarketSupplyDepositRequestFromJSON(json: any): UpdateVaultMarketSupplyDepositRequest {
-  return UpdateVaultMarketSupplyDepositRequestFromJSONTyped(json, false);
+	return UpdateVaultMarketSupplyDepositRequestFromJSONTyped(json, false);
 }
-
 export function UpdateVaultMarketSupplyDepositRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpdateVaultMarketSupplyDepositRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'autoListBps': !exists(json, 'autoListBps') ? undefined : json['autoListBps'],
-    'lendWhenIdle': !exists(json, 'lendWhenIdle') ? undefined : json['lendWhenIdle'],
-  };
+	if (json == null) return json;
+	return {
+		'autoListBps': json['autoListBps'] ?? undefined,
+		'lendWhenIdle': json['lendWhenIdle'] ?? undefined,
+	};
 }
-
 export function UpdateVaultMarketSupplyDepositRequestToJSON(value?: UpdateVaultMarketSupplyDepositRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'autoListBps': value.autoListBps,
-    'lendWhenIdle': value.lendWhenIdle,
-  };
+	if (value == null) return value;
+	return {
+		'autoListBps': value.autoListBps,
+		'lendWhenIdle': value.lendWhenIdle,
+	};
 }
-

@@ -1,35 +1,21 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface GetProfileResponseDataDraftContactEmail {
-  enabled: boolean;
-  address?: string | null;
+	enabled: boolean;
+	address?: string | null;
 }
-
 export function GetProfileResponseDataDraftContactEmailFromJSON(json: any): GetProfileResponseDataDraftContactEmail {
-  return GetProfileResponseDataDraftContactEmailFromJSONTyped(json, false);
+	return GetProfileResponseDataDraftContactEmailFromJSONTyped(json, false);
 }
-
 export function GetProfileResponseDataDraftContactEmailFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetProfileResponseDataDraftContactEmail {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'enabled': json['enabled'],
-    'address': !exists(json, 'address') ? undefined : json['address'],
-  };
+	if (json == null) return json;
+	return {
+		'enabled': json['enabled'],
+		'address': json['address'] ?? undefined,
+	};
 }
-
 export function GetProfileResponseDataDraftContactEmailToJSON(value?: GetProfileResponseDataDraftContactEmail | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'enabled': value.enabled,
-    'address': value.address,
-  };
+	if (value == null) return value;
+	return {
+		'enabled': value.enabled,
+		'address': value.address,
+	};
 }
-

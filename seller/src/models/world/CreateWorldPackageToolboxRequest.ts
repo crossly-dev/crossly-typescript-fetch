@@ -1,38 +1,24 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateWorldPackageToolboxRequest {
-  priceCents?: number;
-  tags?: Array<string>;
-  notes?: string;
+	priceCents?: number;
+	tags?: Array<string>;
+	notes?: string;
 }
-
 export function CreateWorldPackageToolboxRequestFromJSON(json: any): CreateWorldPackageToolboxRequest {
-  return CreateWorldPackageToolboxRequestFromJSONTyped(json, false);
+	return CreateWorldPackageToolboxRequestFromJSONTyped(json, false);
 }
-
 export function CreateWorldPackageToolboxRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateWorldPackageToolboxRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'priceCents': !exists(json, 'priceCents') ? undefined : json['priceCents'],
-    'tags': !exists(json, 'tags') ? undefined : json['tags'],
-    'notes': !exists(json, 'notes') ? undefined : json['notes'],
-  };
+	if (json == null) return json;
+	return {
+		'priceCents': json['priceCents'] ?? undefined,
+		'tags': json['tags'] ?? undefined,
+		'notes': json['notes'] ?? undefined,
+	};
 }
-
 export function CreateWorldPackageToolboxRequestToJSON(value?: CreateWorldPackageToolboxRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'priceCents': value.priceCents,
-    'tags': value.tags,
-    'notes': value.notes,
-  };
+	if (value == null) return value;
+	return {
+		'priceCents': value.priceCents,
+		'tags': value.tags,
+		'notes': value.notes,
+	};
 }
-

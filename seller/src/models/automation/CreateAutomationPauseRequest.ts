@@ -1,32 +1,18 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateAutomationPauseRequest {
-  until?: string | null;
+	until?: string | null;
 }
-
 export function CreateAutomationPauseRequestFromJSON(json: any): CreateAutomationPauseRequest {
-  return CreateAutomationPauseRequestFromJSONTyped(json, false);
+	return CreateAutomationPauseRequestFromJSONTyped(json, false);
 }
-
 export function CreateAutomationPauseRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateAutomationPauseRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'until': !exists(json, 'until') ? undefined : json['until'],
-  };
+	if (json == null) return json;
+	return {
+		'until': json['until'] ?? undefined,
+	};
 }
-
 export function CreateAutomationPauseRequestToJSON(value?: CreateAutomationPauseRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'until': value.until,
-  };
+	if (value == null) return value;
+	return {
+		'until': value.until,
+	};
 }
-

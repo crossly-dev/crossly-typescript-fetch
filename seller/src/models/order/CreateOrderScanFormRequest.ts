@@ -1,38 +1,22 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateOrderScanFormRequest {
-  /**
-   * Omit for every label not yet on a form.
-   */
-  orderIds?: Array<string>;
-  shipDate?: string;
+	/** Omit for every label not yet on a form. */
+	orderIds?: Array<string>;
+	shipDate?: string;
 }
-
 export function CreateOrderScanFormRequestFromJSON(json: any): CreateOrderScanFormRequest {
-  return CreateOrderScanFormRequestFromJSONTyped(json, false);
+	return CreateOrderScanFormRequestFromJSONTyped(json, false);
 }
-
 export function CreateOrderScanFormRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateOrderScanFormRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'orderIds': !exists(json, 'orderIds') ? undefined : json['orderIds'],
-    'shipDate': !exists(json, 'shipDate') ? undefined : json['shipDate'],
-  };
+	if (json == null) return json;
+	return {
+		'orderIds': json['orderIds'] ?? undefined,
+		'shipDate': json['shipDate'] ?? undefined,
+	};
 }
-
 export function CreateOrderScanFormRequestToJSON(value?: CreateOrderScanFormRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'orderIds': value.orderIds,
-    'shipDate': value.shipDate,
-  };
+	if (value == null) return value;
+	return {
+		'orderIds': value.orderIds,
+		'shipDate': value.shipDate,
+	};
 }
-

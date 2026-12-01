@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  GetWorldAvatarLookResponseData,
-  GetWorldAvatarLookResponseDataFromJSON,
-  GetWorldAvatarLookResponseDataFromJSONTyped,
-  GetWorldAvatarLookResponseDataToJSON,
-} from './GetWorldAvatarLookResponseData.ts';
-
+import { GetWorldAvatarLookResponseData, GetWorldAvatarLookResponseDataFromJSON, GetWorldAvatarLookResponseDataToJSON } from './GetWorldAvatarLookResponseData.ts';
 export interface GetWorldAvatarLookResponse {
-  data: GetWorldAvatarLookResponseData;
+	data: GetWorldAvatarLookResponseData;
 }
-
 export function GetWorldAvatarLookResponseFromJSON(json: any): GetWorldAvatarLookResponse {
-  return GetWorldAvatarLookResponseFromJSONTyped(json, false);
+	return GetWorldAvatarLookResponseFromJSONTyped(json, false);
 }
-
 export function GetWorldAvatarLookResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetWorldAvatarLookResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': GetWorldAvatarLookResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': GetWorldAvatarLookResponseDataFromJSON(json['data']),
+	};
 }
-
 export function GetWorldAvatarLookResponseToJSON(value?: GetWorldAvatarLookResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': GetWorldAvatarLookResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': GetWorldAvatarLookResponseDataToJSON(value.data),
+	};
 }
-

@@ -1,41 +1,27 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface UpdateBrandingDropRequest {
-  name?: string;
-  description?: string | null;
-  coverImageUrl?: string | null;
-  config?: { [key: string]: any; };
+	name?: string;
+	description?: string | null;
+	coverImageUrl?: string | null;
+	config?: { [key: string]: any; };
 }
-
 export function UpdateBrandingDropRequestFromJSON(json: any): UpdateBrandingDropRequest {
-  return UpdateBrandingDropRequestFromJSONTyped(json, false);
+	return UpdateBrandingDropRequestFromJSONTyped(json, false);
 }
-
 export function UpdateBrandingDropRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpdateBrandingDropRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'name': !exists(json, 'name') ? undefined : json['name'],
-    'description': !exists(json, 'description') ? undefined : json['description'],
-    'coverImageUrl': !exists(json, 'coverImageUrl') ? undefined : json['coverImageUrl'],
-    'config': !exists(json, 'config') ? undefined : json['config'],
-  };
+	if (json == null) return json;
+	return {
+		'name': json['name'] ?? undefined,
+		'description': json['description'] ?? undefined,
+		'coverImageUrl': json['coverImageUrl'] ?? undefined,
+		'config': json['config'] ?? undefined,
+	};
 }
-
 export function UpdateBrandingDropRequestToJSON(value?: UpdateBrandingDropRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'name': value.name,
-    'description': value.description,
-    'coverImageUrl': value.coverImageUrl,
-    'config': value.config,
-  };
+	if (value == null) return value;
+	return {
+		'name': value.name,
+		'description': value.description,
+		'coverImageUrl': value.coverImageUrl,
+		'config': value.config,
+	};
 }
-

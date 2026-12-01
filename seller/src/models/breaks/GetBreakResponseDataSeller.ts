@@ -1,35 +1,21 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface GetBreakResponseDataSeller {
-  username?: string | null;
-  displayName?: string | null;
+	username?: string | null;
+	displayName?: string | null;
 }
-
 export function GetBreakResponseDataSellerFromJSON(json: any): GetBreakResponseDataSeller {
-  return GetBreakResponseDataSellerFromJSONTyped(json, false);
+	return GetBreakResponseDataSellerFromJSONTyped(json, false);
 }
-
 export function GetBreakResponseDataSellerFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetBreakResponseDataSeller {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'username': !exists(json, 'username') ? undefined : json['username'],
-    'displayName': !exists(json, 'displayName') ? undefined : json['displayName'],
-  };
+	if (json == null) return json;
+	return {
+		'username': json['username'] ?? undefined,
+		'displayName': json['displayName'] ?? undefined,
+	};
 }
-
 export function GetBreakResponseDataSellerToJSON(value?: GetBreakResponseDataSeller | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'username': value.username,
-    'displayName': value.displayName,
-  };
+	if (value == null) return value;
+	return {
+		'username': value.username,
+		'displayName': value.displayName,
+	};
 }
-

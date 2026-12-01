@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  CreateWorldWorkPostingApplyResponseData,
-  CreateWorldWorkPostingApplyResponseDataFromJSON,
-  CreateWorldWorkPostingApplyResponseDataFromJSONTyped,
-  CreateWorldWorkPostingApplyResponseDataToJSON,
-} from './CreateWorldWorkPostingApplyResponseData.ts';
-
+import { CreateWorldWorkPostingApplyResponseData, CreateWorldWorkPostingApplyResponseDataFromJSON, CreateWorldWorkPostingApplyResponseDataToJSON } from './CreateWorldWorkPostingApplyResponseData.ts';
 export interface CreateWorldWorkPostingApplyResponse {
-  data: CreateWorldWorkPostingApplyResponseData;
+	data: CreateWorldWorkPostingApplyResponseData;
 }
-
 export function CreateWorldWorkPostingApplyResponseFromJSON(json: any): CreateWorldWorkPostingApplyResponse {
-  return CreateWorldWorkPostingApplyResponseFromJSONTyped(json, false);
+	return CreateWorldWorkPostingApplyResponseFromJSONTyped(json, false);
 }
-
 export function CreateWorldWorkPostingApplyResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateWorldWorkPostingApplyResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': CreateWorldWorkPostingApplyResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': CreateWorldWorkPostingApplyResponseDataFromJSON(json['data']),
+	};
 }
-
 export function CreateWorldWorkPostingApplyResponseToJSON(value?: CreateWorldWorkPostingApplyResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': CreateWorldWorkPostingApplyResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': CreateWorldWorkPostingApplyResponseDataToJSON(value.data),
+	};
 }
-

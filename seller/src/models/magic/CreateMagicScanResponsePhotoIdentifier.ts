@@ -1,11 +1,5 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  CreateMagicScanResponsePhotoIdentifierIdentifier,
-  CreateMagicScanResponsePhotoIdentifierIdentifierFromJSON,
-  CreateMagicScanResponsePhotoIdentifierIdentifierFromJSONTyped,
-  CreateMagicScanResponsePhotoIdentifierIdentifierToJSON,
-} from './CreateMagicScanResponsePhotoIdentifierIdentifier.ts';
-
+import { exists } from '../../runtime.ts';
+import { CreateMagicScanResponsePhotoIdentifierIdentifier, CreateMagicScanResponsePhotoIdentifierIdentifierFromJSON, CreateMagicScanResponsePhotoIdentifierIdentifierToJSON } from './CreateMagicScanResponsePhotoIdentifierIdentifier.ts';
 /**
  * A checksummed identifier established from the photo itself, or null.
  * 
@@ -23,53 +17,35 @@ import {
  * product's identity, which is worse than no identifier at all.
  */
 export interface CreateMagicScanResponsePhotoIdentifier {
-  identifier: CreateMagicScanResponsePhotoIdentifierIdentifier;
-  source: CreateMagicScanResponsePhotoIdentifierSourceEnum;
-  /**
-   * 0–1. What it is depends on `source`; see the rungs below.
-   */
-  confidence: number;
-  /**
-   * Human-readable, for a UI that has to explain why it prefilled a field.
-   */
-  reason: string;
+	identifier: CreateMagicScanResponsePhotoIdentifierIdentifier;
+	source: CreateMagicScanResponsePhotoIdentifierSourceEnum;
+	/** 0–1. What it is depends on `source`; see the rungs below. */
+	confidence: number;
+	/** Human-readable, for a UI that has to explain why it prefilled a field. */
+	reason: string;
 }
-
 export enum CreateMagicScanResponsePhotoIdentifierSourceEnum {
-  Ocr = 'ocr',
-  VisualOffsite = 'visual_offsite'
+	Ocr = 'ocr',
+	VisualOffsite = 'visual_offsite'
 }
-
 export function CreateMagicScanResponsePhotoIdentifierFromJSON(json: any): CreateMagicScanResponsePhotoIdentifier {
-  return CreateMagicScanResponsePhotoIdentifierFromJSONTyped(json, false);
+	return CreateMagicScanResponsePhotoIdentifierFromJSONTyped(json, false);
 }
-
 export function CreateMagicScanResponsePhotoIdentifierFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateMagicScanResponsePhotoIdentifier {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'identifier': CreateMagicScanResponsePhotoIdentifierIdentifierFromJSON(json['identifier']),
-    'source': json['source'],
-    'confidence': json['confidence'],
-    'reason': json['reason'],
-  };
+	if (json == null) return json;
+	return {
+		'identifier': CreateMagicScanResponsePhotoIdentifierIdentifierFromJSON(json['identifier']),
+		'source': json['source'],
+		'confidence': json['confidence'],
+		'reason': json['reason'],
+	};
 }
-
 export function CreateMagicScanResponsePhotoIdentifierToJSON(value?: CreateMagicScanResponsePhotoIdentifier | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'identifier': CreateMagicScanResponsePhotoIdentifierIdentifierToJSON(value.identifier),
-    'source': value.source,
-    'confidence': value.confidence,
-    'reason': value.reason,
-  };
+	if (value == null) return value;
+	return {
+		'identifier': CreateMagicScanResponsePhotoIdentifierIdentifierToJSON(value.identifier),
+		'source': value.source,
+		'confidence': value.confidence,
+		'reason': value.reason,
+	};
 }
-

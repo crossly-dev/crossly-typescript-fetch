@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  GetWorldTrialLeaderboardResponseData,
-  GetWorldTrialLeaderboardResponseDataFromJSON,
-  GetWorldTrialLeaderboardResponseDataFromJSONTyped,
-  GetWorldTrialLeaderboardResponseDataToJSON,
-} from './GetWorldTrialLeaderboardResponseData.ts';
-
+import { GetWorldTrialLeaderboardResponseData, GetWorldTrialLeaderboardResponseDataFromJSON, GetWorldTrialLeaderboardResponseDataToJSON } from './GetWorldTrialLeaderboardResponseData.ts';
 export interface GetWorldTrialLeaderboardResponse {
-  data: GetWorldTrialLeaderboardResponseData;
+	data: GetWorldTrialLeaderboardResponseData;
 }
-
 export function GetWorldTrialLeaderboardResponseFromJSON(json: any): GetWorldTrialLeaderboardResponse {
-  return GetWorldTrialLeaderboardResponseFromJSONTyped(json, false);
+	return GetWorldTrialLeaderboardResponseFromJSONTyped(json, false);
 }
-
 export function GetWorldTrialLeaderboardResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetWorldTrialLeaderboardResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': GetWorldTrialLeaderboardResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': GetWorldTrialLeaderboardResponseDataFromJSON(json['data']),
+	};
 }
-
 export function GetWorldTrialLeaderboardResponseToJSON(value?: GetWorldTrialLeaderboardResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': GetWorldTrialLeaderboardResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': GetWorldTrialLeaderboardResponseDataToJSON(value.data),
+	};
 }
-

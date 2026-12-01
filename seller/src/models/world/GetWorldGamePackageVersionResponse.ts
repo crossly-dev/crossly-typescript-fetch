@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  GetWorldGamePackageVersionResponseData,
-  GetWorldGamePackageVersionResponseDataFromJSON,
-  GetWorldGamePackageVersionResponseDataFromJSONTyped,
-  GetWorldGamePackageVersionResponseDataToJSON,
-} from './GetWorldGamePackageVersionResponseData.ts';
-
+import { GetWorldGamePackageVersionResponseData, GetWorldGamePackageVersionResponseDataFromJSON, GetWorldGamePackageVersionResponseDataToJSON } from './GetWorldGamePackageVersionResponseData.ts';
 export interface GetWorldGamePackageVersionResponse {
-  data: GetWorldGamePackageVersionResponseData;
+	data: GetWorldGamePackageVersionResponseData;
 }
-
 export function GetWorldGamePackageVersionResponseFromJSON(json: any): GetWorldGamePackageVersionResponse {
-  return GetWorldGamePackageVersionResponseFromJSONTyped(json, false);
+	return GetWorldGamePackageVersionResponseFromJSONTyped(json, false);
 }
-
 export function GetWorldGamePackageVersionResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetWorldGamePackageVersionResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': GetWorldGamePackageVersionResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': GetWorldGamePackageVersionResponseDataFromJSON(json['data']),
+	};
 }
-
 export function GetWorldGamePackageVersionResponseToJSON(value?: GetWorldGamePackageVersionResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': GetWorldGamePackageVersionResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': GetWorldGamePackageVersionResponseDataToJSON(value.data),
+	};
 }
-

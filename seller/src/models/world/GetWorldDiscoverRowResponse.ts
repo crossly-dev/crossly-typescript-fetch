@@ -1,39 +1,19 @@
-import { exists, mapValues } from '../../runtime.ts';
-import {
-  GetWorldDiscoverRowResponseData,
-  GetWorldDiscoverRowResponseDataFromJSON,
-  GetWorldDiscoverRowResponseDataFromJSONTyped,
-  GetWorldDiscoverRowResponseDataToJSON,
-} from './GetWorldDiscoverRowResponseData.ts';
-
+import { GetWorldDiscoverRowResponseData, GetWorldDiscoverRowResponseDataFromJSON, GetWorldDiscoverRowResponseDataToJSON } from './GetWorldDiscoverRowResponseData.ts';
 export interface GetWorldDiscoverRowResponse {
-  data: GetWorldDiscoverRowResponseData;
+	data: GetWorldDiscoverRowResponseData;
 }
-
 export function GetWorldDiscoverRowResponseFromJSON(json: any): GetWorldDiscoverRowResponse {
-  return GetWorldDiscoverRowResponseFromJSONTyped(json, false);
+	return GetWorldDiscoverRowResponseFromJSONTyped(json, false);
 }
-
 export function GetWorldDiscoverRowResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetWorldDiscoverRowResponse {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'data': GetWorldDiscoverRowResponseDataFromJSON(json['data']),
-  };
+	if (json == null) return json;
+	return {
+		'data': GetWorldDiscoverRowResponseDataFromJSON(json['data']),
+	};
 }
-
 export function GetWorldDiscoverRowResponseToJSON(value?: GetWorldDiscoverRowResponse | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'data': GetWorldDiscoverRowResponseDataToJSON(value.data),
-  };
+	if (value == null) return value;
+	return {
+		'data': GetWorldDiscoverRowResponseDataToJSON(value.data),
+	};
 }
-

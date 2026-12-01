@@ -1,35 +1,21 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface GetVaultMarketPredictionLimitResponseHold {
-  until: string;
-  reason?: string | null;
+	until: string;
+	reason?: string | null;
 }
-
 export function GetVaultMarketPredictionLimitResponseHoldFromJSON(json: any): GetVaultMarketPredictionLimitResponseHold {
-  return GetVaultMarketPredictionLimitResponseHoldFromJSONTyped(json, false);
+	return GetVaultMarketPredictionLimitResponseHoldFromJSONTyped(json, false);
 }
-
 export function GetVaultMarketPredictionLimitResponseHoldFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetVaultMarketPredictionLimitResponseHold {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'until': json['until'],
-    'reason': !exists(json, 'reason') ? undefined : json['reason'],
-  };
+	if (json == null) return json;
+	return {
+		'until': json['until'],
+		'reason': json['reason'] ?? undefined,
+	};
 }
-
 export function GetVaultMarketPredictionLimitResponseHoldToJSON(value?: GetVaultMarketPredictionLimitResponseHold | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'until': value.until,
-    'reason': value.reason,
-  };
+	if (value == null) return value;
+	return {
+		'until': value.until,
+		'reason': value.reason,
+	};
 }
-

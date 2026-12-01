@@ -1,35 +1,21 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateOrderBulkDeleteRequest {
-  orderIds: Array<string>;
-  hardDelete?: boolean;
+	orderIds: Array<string>;
+	hardDelete?: boolean;
 }
-
 export function CreateOrderBulkDeleteRequestFromJSON(json: any): CreateOrderBulkDeleteRequest {
-  return CreateOrderBulkDeleteRequestFromJSONTyped(json, false);
+	return CreateOrderBulkDeleteRequestFromJSONTyped(json, false);
 }
-
 export function CreateOrderBulkDeleteRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateOrderBulkDeleteRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'orderIds': json['orderIds'],
-    'hardDelete': !exists(json, 'hardDelete') ? undefined : json['hardDelete'],
-  };
+	if (json == null) return json;
+	return {
+		'orderIds': json['orderIds'],
+		'hardDelete': json['hardDelete'] ?? undefined,
+	};
 }
-
 export function CreateOrderBulkDeleteRequestToJSON(value?: CreateOrderBulkDeleteRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'orderIds': value.orderIds,
-    'hardDelete': value.hardDelete,
-  };
+	if (value == null) return value;
+	return {
+		'orderIds': value.orderIds,
+		'hardDelete': value.hardDelete,
+	};
 }
-

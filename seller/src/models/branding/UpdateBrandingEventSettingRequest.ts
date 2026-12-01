@@ -1,35 +1,21 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface UpdateBrandingEventSettingRequest {
-  config: { [key: string]: any; };
-  tiers?: Array<any>;
+	config: { [key: string]: any; };
+	tiers?: Array<any>;
 }
-
 export function UpdateBrandingEventSettingRequestFromJSON(json: any): UpdateBrandingEventSettingRequest {
-  return UpdateBrandingEventSettingRequestFromJSONTyped(json, false);
+	return UpdateBrandingEventSettingRequestFromJSONTyped(json, false);
 }
-
 export function UpdateBrandingEventSettingRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpdateBrandingEventSettingRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'config': json['config'],
-    'tiers': !exists(json, 'tiers') ? undefined : json['tiers'],
-  };
+	if (json == null) return json;
+	return {
+		'config': json['config'],
+		'tiers': json['tiers'] ?? undefined,
+	};
 }
-
 export function UpdateBrandingEventSettingRequestToJSON(value?: UpdateBrandingEventSettingRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'config': value.config,
-    'tiers': value.tiers,
-  };
+	if (value == null) return value;
+	return {
+		'config': value.config,
+		'tiers': value.tiers,
+	};
 }
-

@@ -1,39 +1,24 @@
-import { exists, mapValues } from '../../runtime.ts';
 export interface CreateWorldExperienceAccessRequest {
-  visibility: CreateWorldExperienceAccessRequestVisibilityEnum;
+	visibility: CreateWorldExperienceAccessRequestVisibilityEnum;
 }
-
 export enum CreateWorldExperienceAccessRequestVisibilityEnum {
-  Private = 'private',
-  Unlisted = 'unlisted',
-  Public = 'public',
-  Friends = 'friends'
+	Private = 'private',
+	Unlisted = 'unlisted',
+	Public = 'public',
+	Friends = 'friends'
 }
-
 export function CreateWorldExperienceAccessRequestFromJSON(json: any): CreateWorldExperienceAccessRequest {
-  return CreateWorldExperienceAccessRequestFromJSONTyped(json, false);
+	return CreateWorldExperienceAccessRequestFromJSONTyped(json, false);
 }
-
 export function CreateWorldExperienceAccessRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateWorldExperienceAccessRequest {
-  if ((json === undefined) || (json === null)) {
-    return json;
-  }
-  return {
-    
-    'visibility': json['visibility'],
-  };
+	if (json == null) return json;
+	return {
+		'visibility': json['visibility'],
+	};
 }
-
 export function CreateWorldExperienceAccessRequestToJSON(value?: CreateWorldExperienceAccessRequest | null): any {
-  if (value === undefined) {
-    return undefined;
-  }
-  if (value === null) {
-    return null;
-  }
-  return {
-    
-    'visibility': value.visibility,
-  };
+	if (value == null) return value;
+	return {
+		'visibility': value.visibility,
+	};
 }
-
