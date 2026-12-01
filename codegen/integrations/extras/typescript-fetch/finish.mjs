@@ -101,8 +101,89 @@ put(
 );
 let index = readFileSync(join(dir, 'src', 'index.ts'), 'utf8');
 for (const m of ['./version', './crossly', './webhooks', './webhooks-middleware']) {
-  const line = `export * from '${m}';`;
-  if (!index.includes(line)) index = `${index.trimEnd()}\n${line}\n`;
+  if (!index.includes(`export * from '${m}';`) && !index.includes(`export * from '${m}.ts';`))
+    index = `${index.trimEnd()}\nexport * from '${m}.ts';\n`;
 }
 put('src/index.ts', index);
-console.log(`finished ${api} (${pkg.name}@${pkg.version})`);
+
+// 3b. JSR's "fast check" wants an explicit type on every exported symbol (no slow types); the 5.4.0 runtime.ts
+// leaves these few to inference.
+let runtimeTs = readFileSync(join(dir, 'src', 'runtime.ts'), 'utf8');
+for (const [from, to] of [
+  ['export const BASE_PATH = ', 'export const BASE_PATH: string = '],
+  ['constructor(protected configuration = new Configuration())', 'constructor(protected configuration: Configuration = new Configuration())'],
+  ['(this: T, ...middlewares: Middleware[]) {', '(this: T, ...middlewares: Middleware[]): T {'],
+  ["(this: T, ...preMiddlewares: Array<Middleware['pre']>) {", "(this: T, ...preMiddlewares: Array<Middleware['pre']>): T {"],
+  ["(this: T, ...postMiddlewares: Array<Middleware['post']>) {", "(this: T, ...postMiddlewares: Array<Middleware['post']>): T {"],
+  ['export function exists(json: any, key: string) {', 'export function exists(json: any, key: string): boolean {'],
+  ['export function mapValues(data: any, fn: (item: any) => any) {', 'export function mapValues(data: any, fn: (item: any) => any): any {'],
+]) {
+  if (runtimeTs.includes(from)) runtimeTs = runtimeTs.replace(from, to);
+  else if (!runtimeTs.includes(to)) console.warn(`finish.mjs (${api}): runtime.ts no longer has \`${from}\` (JSR slow types?)`);
+}
+put('src/runtime.ts', runtimeTs);
+
+// 4. JSR (jsr.io) publishes the TypeScript source itself, and resolves imports the way Deno does: a relative
+// specifier must name the file. Rewrite every `from './x'` to './x.ts' (or './x/index.ts' for a folder);
+// tsconfig's rewriteRelativeImportExtensions turns them back into './x.js' in the npm build.
+const srcDir = join(dir, 'src');
+const SPEC = /^(\s*(?:import|export|\})[^'"\n]*?\bfrom\s+)(['"])(\.{1,2}\/[^'"\n]+)\2/gm;
+// JSR caps a package version at 20 MB of files, and the seller client's source is ~28 MB, mostly generator
+// boilerplate: the same spec banner (and tslint/eslint pragmas) atop all ~7000 files, JSDoc that only restates
+// the TypeScript (`@type {string}`, `@memberof X`, `@export`, `@interface X`, `@enum`) and 4-space indentation.
+// Drop those and indent by 2; descriptions stay (~18.5 MB). Only a file that still has the banner (fresh from the
+// generator) is slimmed, which keeps the re-indent from running twice.
+const BANNER =
+  /^\/\* tslint:disable \*\/\r?\n\/\* eslint-disable \*\/\r?\n\/\*\*\r?\n \* Crossly (?:Seller|Buyer) API\r?\n[\s\S]*?\* Do not edit the class manually\.\r?\n \*\/\r?\n\s*/;
+const slim = (text) =>
+  !BANNER.test(text)
+    ? text
+    : text
+        .replace(BANNER, '')
+        .replace(/^[ \t]*\*[ \t]*@(?:type|memberof|export|interface|enum)\b.*\r?\n/gm, '')
+        .replace(/^[ \t]*\/\*\*\r?\n(?:[ \t]*\*[ \t]*\r?\n)*[ \t]*\*\/\r?\n/gm, '')
+        .replace(/^((?: {4})+)/gm, (s) => ' '.repeat(s.length / 2));
+let rewritten = 0;
+const walk = (d) => {
+  for (const e of readdirSync(d, { withFileTypes: true })) {
+    const p = join(d, e.name);
+    if (e.isDirectory()) walk(p);
+    else if (e.name.endsWith('.ts')) {
+      const before = readFileSync(p, 'utf8');
+      const after = slim(before).replace(SPEC, (all, head, q, spec) => {
+        if (/\.(ts|js|mjs|json)$/.test(spec)) return all;
+        const target = resolve(dirname(p), spec);
+        const fixed = existsSync(`${target}.ts`)
+          ? `${spec}.ts`
+          : existsSync(join(target, 'index.ts'))
+            ? `${spec.replace(/\/$/, '')}/index.ts`
+            : die(`${p}: cannot resolve import '${spec}'`);
+        return `${head}${q}${fixed}${q}`;
+      });
+      if (after !== before) {
+        writeFileSync(p, after);
+        rewritten++;
+      }
+    }
+  }
+};
+walk(srcDir);
+if (rewritten) console.log(`slimmed and added .ts extensions to imports in ${rewritten} file(s)`);
+const ts2 = JSON.parse(readFileSync(join(dir, 'tsconfig.json'), 'utf8'));
+if (ts2.compilerOptions.rewriteRelativeImportExtensions !== true) {
+  ts2.compilerOptions.rewriteRelativeImportExtensions = true;
+  put('tsconfig.json', `${JSON.stringify(ts2, null, 2)}\n`);
+}
+
+// 5. jsr.json: the same version, published from source (README and LICENSE beside it).
+const license = join(dir, '..', 'LICENSE');
+if (existsSync(license)) put('LICENSE', readFileSync(license, 'utf8'));
+const jsr = {
+  name: api === 'seller' ? '@crossly/fetch' : '@crossly/fetch-buyer',
+  version: pkg.version,
+  license: 'MIT',
+  exports: './src/index.ts',
+  publish: { include: ['src/**/*.ts', 'README.md', 'LICENSE'] },
+};
+put('jsr.json', `${JSON.stringify(jsr, null, 2)}\n`);
+console.log(`finished ${api} (${pkg.name}@${pkg.version}, jsr ${jsr.name})`);

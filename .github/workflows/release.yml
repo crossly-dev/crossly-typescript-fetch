@@ -151,7 +151,21 @@ jobs:
         run: |
           npm install -g npm@11
           for f in dist/*.tgz; do
+            # ./ prefix: a bare "dist/x.tgz" is read as GitHub shorthand (an ssh clone).
             npm publish "./$f" --access public --provenance
+          done
+      # JSR (jsr.io) publishes the TypeScript source, so it needs the tagged tree (finish.mjs wrote each package's
+      # jsr.json). OIDC through the job's id-token: write; the packages are linked to this repository on jsr.io.
+      - uses: actions/checkout@v7
+        if: vars.PUBLISH_JSR == 'true'
+        with:
+          ref: ${{ needs.regen.outputs.tag }}
+          path: tree
+      - name: publish to JSR (OIDC, provenance)
+        if: vars.PUBLISH_JSR == 'true'
+        run: |
+          for c in seller buyer; do
+            (cd "tree/$c" && npx -y jsr@0.14.3 publish)
           done
       - name: GitHub Release
         env:

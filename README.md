@@ -26,7 +26,7 @@ Crossly account. A 401 from a call that looks right usually means the other clie
 ## First call
 
 ```ts
-import { ListingsApi, createConfiguration } from '@crossly/fetch'; // Deno: 'npm:@crossly/fetch'
+import { ListingsApi, createConfiguration } from '@crossly/fetch'; // Deno: 'jsr:@crossly/fetch'
 
 // Retries 429/5xx with backoff (honouring Retry-After), adds an Idempotency-Key to POST/PATCH,
 // 30 s per-attempt timeout, User-Agent crossly-typescript-fetch/<version>.
@@ -67,7 +67,7 @@ test vectors every language's port is checked against on each build.
 ## Runtimes
 
 No Node APIs and no runtime dependencies: only `fetch`, `Request`/`Response` and Web Crypto. It runs on
-Cloudflare Workers, Deno (`npm:@crossly/fetch`), Bun, Node 18+ and browsers. For Node-first code with
+Cloudflare Workers, Deno, Bun, Node 18+ and browsers. It is on [JSR](https://jsr.io/@crossly/fetch) too (`deno add jsr:@crossly/fetch`, buyer `jsr:@crossly/fetch-buyer`). For Node-first code with
 resource-style methods there is also [`@crossly/sdk`](https://github.com/crossly-dev/crossly-sdk).
 
 ## Client helpers

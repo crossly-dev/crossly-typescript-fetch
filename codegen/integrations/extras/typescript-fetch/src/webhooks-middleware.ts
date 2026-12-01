@@ -90,7 +90,10 @@ export const HONO_EVENT_KEY = 'crosslyEvent';
  *       return c.body(null, 204);
  *     });
  */
-export function honoWebhook(secret: string, options?: VerifyOptions) {
+export function honoWebhook(
+  secret: string,
+  options?: VerifyOptions,
+): (c: HonoLikeContext, next: () => Promise<void>) => Promise<Response | void> {
   return async (c: HonoLikeContext, next: () => Promise<void>): Promise<Response | void> => {
     let event: WebhookEvent;
     try {
